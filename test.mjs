@@ -63,6 +63,14 @@ try{
   if(!Array.isArray(sample)||sample.length!==9||sample.some(n=>n<1)||JSON.parse(q).bad||JSON.parse(q).oldBrand) throw new Error('Question validation failed');
   await ev("window.__game.openQuiz&&window.__game.openQuiz()"); await sleep(600);
   console.log('quiz open:',await ev("document.body.classList.contains('quizzing')+' | '+document.getElementById('qText').textContent.slice(0,80)"));
+  // Station help: coasting slowly up to the platform with no button held stops the train and opens the dock question.
+  await ev("localStorage.clear()"); await send('Page.navigate',{url}); await sleep(500);
+  for(let i=0;i<120&&!(await ev("!!window.__game&&!document.getElementById('go').disabled"));i++) await sleep(250);
+  await ev("document.getElementById('go').click()"); await sleep(300);
+  await ev("(()=>{const g=window.__game,st=g.ST[g.G.target];g.G.s=((st.s-28)%g.L+g.L)%g.L;g.G.v=5})()"); await sleep(9000);
+  const docked=await ev("document.body.classList.contains('quizzing')");
+  console.log('coasting stop at the platform:',docked);
+  if(!docked) throw new Error('Station help did not stop a coasting train');
   if(shot){ await ev("location.reload()"); await sleep(4000); await ev("document.getElementById('go').click()"); await sleep(3500);
     const r=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(shot,Buffer.from(r.data,'base64')); console.log('shot',shot); }
   console.log('errors:',errs.length,errs.slice(0,8));

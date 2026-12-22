@@ -1101,6 +1101,7 @@ renderer.setPixelRatio(maxPR());
 renderer.outputEncoding=T.sRGBEncoding;
 renderer.toneMapping=T.ACESFilmicToneMapping;
 renderer.toneMappingExposure=0.82;
+renderer.debug.checkShaderErrors=false;   /* reading back each shader's log stalls loading */
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=T.PCFSoftShadowMap;
 /* The shadow picture is redrawn only on frames where something that casts a shadow has moved or changed (see shadowTick), not on every frame. */
@@ -1116,7 +1117,10 @@ const rnd=()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,
 const lerp=(a,b,t)=>a+(b-a)*t;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const sstep=(a,b,x)=>{ const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
-const hash2=(i,j)=>{ const n=Math.sin(i*127.1+j*311.7)*43758.5453; return n-Math.floor(n); };
+/* Building the land and painting the textures asks for the same few noise points millions of times, so each one is worked out once and kept. Same numbers as before, much quicker to load. */
+const HASH_N=1024, HASH_LO=-256, HASH=new Float64Array(HASH_N*HASH_N).fill(-1);
+const hashRaw=(i,j)=>{ const n=Math.sin(i*127.1+j*311.7)*43758.5453; return n-Math.floor(n); };
+const hash2=(i,j)=>{ const a=i-HASH_LO, b=j-HASH_LO; if(a<0||b<0||a>=HASH_N||b>=HASH_N) return hashRaw(i,j); const k=b*HASH_N+a; let v=HASH[k]; if(v<0) v=HASH[k]=hashRaw(i,j); return v; };
 function vnoise(x,y){ const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
   return lerp(lerp(hash2(i,j),hash2(i+1,j),u),lerp(hash2(i,j+1),hash2(i+1,j+1),u),v); }
 function fbm(x,y,o){ o=o||4; let a=.5,s=0,n=0; for(let k=0;k<o;k++){ s+=a*vnoise(x,y); n+=a; x=x*2.03+11.3; y=y*2.03+4.7; a*=.5; } return s/n; }
@@ -9686,7 +9690,9 @@ function step(dt){
   if(Math.abs(G.v)>.5) G.v-=9.8*Math.sin(loco.userData.pitch||0)*.3*dt;
   // Bearing resistance and curve drag rise with the length of the consist.
   const drag=.03+.002*Math.max(0,nCars()-4)+Math.min(.05,(G.curv||0)*sp*.42);
-  const dec=(drag+.0005*sp*sp+G.brake*brakeMax+(G.estop||0))*dt; if(Math.abs(G.v)<=dec){ G.v=0; G.estop=0; } else G.v-=Math.sign(G.v)*dec;
+  /* Station help: let go of Go at a gentle speed beside the target platform and the train eases to a stand, so a young engineer does not roll away from the stop. Fast arrivals still need the Brake. */
+  const settle=!locked&&!input.power&&!input.brake&&sp<7&&Math.abs(wrap(G.s-ST[G.target].s))<=32?.9:0;
+  const dec=(drag+.0005*sp*sp+G.brake*brakeMax+(G.estop||0)+settle)*dt; if(Math.abs(G.v)<=dec){ G.v=0; G.estop=0; } else G.v-=Math.sign(G.v)*dec;
   /* a diamond the freight is using: the train is brought to a stand short of it, however the controls are held */
   if(G.v>IXL.vHi||G.v<IXL.vLo){ G.v=clamp(G.v,IXL.vLo,IXL.vHi); if(IXL.red&&G.time-(IXL.saidT||-99)>20&&!locked){ IXL.saidT=G.time; toast('Red signal: wait for Express 77 to clear the crossing.'); } }
   G.acc+=((G.v-v0)/Math.max(dt,.001)-G.acc)*Math.min(1,dt*3);
@@ -9804,7 +9810,7 @@ function step(dt){
     /* keep the camera above the ground. Beside the mountain line the ground height is worked out in 2 m steps along the track (about half a metre each on the climb), and a camera riding on it jumped at every step.
        The ground is now read at four spots half a metre apart along the direction of travel and averaged, which turns the steps into a slope, and the result is eased. */
     { const cx=camera.position.x, cz=camera.position.z, ux=Math.cos(psi), uz=-Math.sin(psi); let gh=0; for(let k=-1.5;k<2;k++) gh+=terrainH(cx+ux*k*.5,cz+uz*k*.5); gh=Math.max(gh/4,-2)+2.4;
-      cam.gh=cam.gh===undefined?gh:cam.gh+(gh-cam.gh)*(1-Math.exp(-dt*12)); if(camera.position.y<cam.gh) camera.position.y=cam.gh; }
+      cam.gh=cam.gh===undefined?gh:cam.gh+(gh-cam.gh)*(1-Math.exp(-dt*(gh>cam.gh?12:2.5)));   /* quick to climb over a hill, gentle coming down: a fast drop jolted the long Train view */ if(camera.position.y<cam.gh) camera.position.y=cam.gh; }
     camera.up.set(0,1,0); camera.lookAt(tmp); }
   /* ---------- living railroad tick: tunnel, crossings, AI train, switch vanes, wildlife, lights & snow ---------- */
   // 1. Switch target vanes smoothly rotate 90 degrees when thrown

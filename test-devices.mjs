@@ -56,12 +56,15 @@ const COVER=`()=>{ const vw=innerWidth,vh=innerHeight,g=2,W=Math.ceil(vw/g),Hh=M
 
 try{
   let tabs; for(let i=0;i<40;i++){ await sleep(250); try{ tabs=await (await fetch(`http://127.0.0.1:${CDP}/json`)).json(); if(tabs.length) break; }catch{} }
-  const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+  let ws;
   let id=0; const pend=new Map(); let errs=[], offsite=[];
-  ws.onmessage=e=>{ const m=JSON.parse(e.data); if(m.id&&pend.has(m.id)){ pend.get(m.id)(m.result||m.error); pend.delete(m.id); }
+  const onMessage=e=>{ const m=JSON.parse(e.data); if(m.id&&pend.has(m.id)){ pend.get(m.id)(m.result||m.error); pend.delete(m.id); }
     if(m.method==='Runtime.exceptionThrown') errs.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
     if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error') errs.push('console: '+m.params.args.map(a=>a.value||a.description).join(' '));
     if(m.method==='Network.requestWillBeSent'){ const u=m.params.request.url; if(!u.startsWith(BASE)&&!/^(data|blob|about):/.test(u)) offsite.push(u); } };
+  // Each device gets its own tab: touch input left over from the device before could swallow the next one's touches.
+  const openTab=async target=>{ const old=ws; ws=new WebSocket(target.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r); ws.onmessage=onMessage; old?.close(); };
+  await openTab(tabs.find(t=>t.type==='page')); let tabId=tabs.find(t=>t.type==='page').id;
   const send=(method,params={})=>new Promise(r=>{ pend.set(++id,r); ws.send(JSON.stringify({id,method,params})); });
   const ev=async x=>{ const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true}); if(r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text); return r.result?.value; };
   const layout=(ids,opts)=>ev(`(${LAYOUT})(${JSON.stringify(ids)},${JSON.stringify(opts||{})})`);
@@ -79,10 +82,11 @@ try{
   const up=async()=>{await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(100);};
   const until=async(expr,ms=6000)=>{ for(let t=0;t<ms;t+=100){ if(await ev(expr)) return true; await sleep(100); } return false; };
   const shot=async name=>{ if(!shotDir) return; fs.mkdirSync(shotDir,{recursive:true}); const r=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(path.join(shotDir,name+'.png'),Buffer.from(r.data,'base64')); };
-  await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable');
-  await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.FSQ_ANALYTICS={provider:'debug'};"});
+  const freshTab=async()=>{ const t=await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`,{method:'PUT'})).json(); await openTab(t); await fetch(`http://127.0.0.1:${CDP}/json/close/${tabId}`); tabId=t.id;
+    await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable'); await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.FSQ_ANALYTICS={provider:'debug'};"}); };
 
   for(const d of DEVICES){ const tag=d.name.toLowerCase().replace(/\W+/g,'-'); errs=[]; offsite=[];
+    await freshTab();
     console.log(`\n${d.name} (${d.w}x${d.h}${d.touch?', touch':''})`);
     const reduced=d.name==='Small phone landscape';
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:reduced?'reduce':'no-preference'}]});
