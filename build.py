@@ -59,7 +59,7 @@ head=f'''<!doctype html>
 <meta property="og:title" content="Full Steam Quest">
 <meta property="og:description" content="{DESC}">
 <meta property="og:url" content="{BASE}play.html">
-<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image" content="{BASE}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,6 +90,16 @@ for k,v in [('{{BASE}}',BASE),('{{DESC}}',DESC),('{{ANALYTICS}}',analytics_head(
     h=h.replace(k,v)
 assert '{{' not in h
 open('docs/index.html','w',encoding='utf8').write(h)
+
+# Today's five. The questions in docs/daily/ come from tools/make-daily.mjs, which reads them out of the built game.
+d=open('today.html',encoding='utf8').read()
+for k,v in [('{{BASE}}',BASE),('{{ANALYTICS}}',analytics_head())]:
+    assert k in d, k
+    d=d.replace(k,v)
+assert '{{' not in d
+open('docs/today.html','w',encoding='utf8').write(d)
+import shutil as _sh
+for f in ('daily.js','daily.css'): _sh.copyfile(f,'docs/'+f)
 
 # 404 page. Pages serves it for any missing path, at any depth, so every link in it is absolute.
 open('docs/404.html','w',encoding='utf8').write(f"""<!doctype html>
@@ -124,7 +134,7 @@ open('docs/app.webmanifest','w',encoding='utf8').write(_json.dumps({"name":"Full
 open('docs/robots.txt','w',encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 import datetime, os
 today=datetime.date.today().isoformat()
-open('docs/sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in ('','play.html','parents.html'))+'</urlset>\n')
+open('docs/sitemap.xml','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in ('','play.html','today.html','parents.html'))+'</urlset>\n')
 
 # Custom domain: Pages reads docs/CNAME. It is written only when BASE is not the github.io address, because
 # once it is there github.io redirects to the custom domain, which must already be bought and pointed at Pages.

@@ -55,6 +55,7 @@ Search the file for one of these names to find the list for a subject:
 | `GRAMMAR_NEW` | Reading: grammar |
 | `SCI_NEW` | Science |
 | `HIST_GEO_NEW` | History and geography |
+| `K8_BANKS`, `K8_MORE` | Kindergarten, 1st, 4th, 5th, 6th and 7th grade, by grade and subject. These rows stop after the hint: no level and no id |
 
 A question is one row in the list. Copy a row that is already there and change the words:
 
@@ -79,14 +80,14 @@ Math questions that use random numbers (like `7 + 8 = ?`) are small functions fu
 
 ## Report a bug on your device
 
-[Open a "bug on my device" issue](https://github.com/nicholaskmurphy/full-steam-quest/issues/new/choose). I need the device, the browser, and what you saw. A screenshot helps a lot. The game is tested at seven screen sizes in headless Chrome, which is not the same as an old iPad in a kid's hands.
+[Open a "bug on my device" issue](https://github.com/nicholaskmurphy/full-steam-quest/issues/new/choose). I need the device, the browser, and what you saw. A screenshot helps a lot. The game is tested at eight screen sizes in headless Chrome, which is not the same as an old iPad in a kid's hands.
 
 ## Working on the code
 
 There is no install step. You need Python 3 to build the site, and Node 22 or newer plus Chrome to run the tests.
 
-- `game.html` is the whole game: markup, styles, three.js scene, sounds and questions. It is about 8,000 lines.
-- `home.html` is the home page template.
+- `game.html` is the whole game: markup, styles, three.js scene, sounds and questions. It is about 11,000 lines.
+- `home.html` is the home page template. `today.html`, `daily.js` and `daily.css` are Today's five.
 - `docs/` is the built site that GitHub Pages serves. `docs/parents.html` is written by hand.
 
 Build:
@@ -104,7 +105,9 @@ node test.mjs file://$PWD/docs/play.html
 node test-devices.mjs
 ```
 
-`test.mjs` loads the game, starts it, builds every engine, generates 1,500 questions and prints what it found, including any JavaScript errors. `test-devices.mjs` serves `docs/` on a local port and plays the game at seven screen sizes. It fails on a JavaScript error, a clipped or overlapping panel, a touch target under 44px, a cookie, or any request that leaves the site.
+If you changed a question, also run `node tools/make-daily.mjs` so Today's five picks it up.
+
+`test.mjs` loads the game, starts it, builds every engine, generates 1,500 questions and prints what it found, including any JavaScript errors. `test-devices.mjs` serves `docs/` on a local port and plays the game at eight screen sizes. It fails on a JavaScript error, a clipped or overlapping panel, a touch target under 44px, a cookie, or any request that leaves the site.
 
 Both scripts start Google Chrome in headless mode. To use a different Chromium build, set `CHROME=/path/to/chrome`. To run more than one at a time, give each its own `CDP_PORT`.
 

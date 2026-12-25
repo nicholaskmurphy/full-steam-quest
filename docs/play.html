@@ -16,7 +16,7 @@
 <meta property="og:title" content="Full Steam Quest">
 <meta property="og:description" content="A free 3D train game a dad built for his second grader, with K to 8 grade levels. Drive to the platform, answer a question to load the freight, and deliver it. Real railroad signals and whistle codes, open source, one file, no ads, no accounts and no tracking.">
 <meta property="og:url" content="https://fullsteamquest.com/play.html">
-<meta property="og:image" content="https://fullsteamquest.com/og.png">
+<meta property="og:image" content="https://fullsteamquest.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -791,6 +791,27 @@ body.quizzing #dial,body.shopping #dial{display:none}
 #mmGrid #lgBtn{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 5v15'/%3E%3C/svg%3E")}
 #mmGrid #fsBtn{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6'/%3E%3C/svg%3E")}
 #mmGrid #tellBtn{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2'/%3E%3C/svg%3E")}
+/* ---------- photo mode ---------- */
+body.photo :is(#strip,#drivePad,#bHorn,#ctx,#minimap,#viewTag,#cabWipers,#switch,#calm,#dial,#toast,#moreMenu){visibility:hidden!important}
+body.photo canvas{touch-action:none;cursor:grab} body.photo canvas:active{cursor:grabbing}
+#photoBar{position:fixed;z-index:24;left:50%;bottom:calc(16px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:999px;background:rgba(8,20,28,.72);border:1px solid #98b9c54a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#photoBar[hidden],#photoOut[hidden],#photoTip[hidden]{display:none}
+#photoBar button{min-width:64px;min-height:52px;padding:4px 10px;border-radius:26px;border:1px solid transparent;background:transparent;color:var(--ink);font:700 13px/1.1 var(--display);letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+#photoBar button:hover{background:rgba(255,255,255,.12)} #photoBar button:focus-visible,#photoOut button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#photoBar button b{display:block;font-size:19px;line-height:1.15}
+#photoBar #phShoot{width:66px;min-width:66px;height:66px;padding:0;border-radius:50%;background:#fff6e2;border:5px solid #0b1a24;box-shadow:0 0 0 3px #fff6e2;margin:3px 8px}
+#photoBar #phShoot:active{background:var(--amber)}
+#photoTip{position:fixed;z-index:24;left:50%;top:calc(18px + var(--st));transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:rgba(8,20,28,.72);color:var(--ink);font:600 15px var(--body);white-space:nowrap;pointer-events:none}
+#photoFlash{position:fixed;inset:0;z-index:23;background:#fff;opacity:0;pointer-events:none} #photoFlash.go{animation:phFlash .38s ease-out} @keyframes phFlash{0%{opacity:.85}100%{opacity:0}}
+#photoOut{position:fixed;inset:0;z-index:27;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(14px + var(--st)) calc(14px + var(--sr)) calc(14px + var(--sb)) calc(14px + var(--sl));box-sizing:border-box;background:rgba(4,12,18,.86)}
+#photoImg{max-width:100%;max-height:calc(100% - 110px);min-height:0;border:6px solid #fff6e2;box-sizing:border-box;box-shadow:0 18px 50px #000a;transform:rotate(-1deg)} body.calm #photoImg{transform:none}
+#photoOut div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#photoOut button{min-height:50px;padding:10px 20px;border-radius:8px;border:1px solid #98b9c58a;background:#213947;color:var(--ink);font:700 16px var(--display);letter-spacing:.03em;cursor:pointer} #photoOut #phSave,#photoOut #phShare:not([hidden]){background:var(--amber);border-color:var(--amber);color:#14202a} #photoOut #phShare:not([hidden])+#phSave{background:#213947;border-color:#98b9c58a;color:var(--ink)}
+#phNote{min-height:1.3em;margin:0;color:#bacfd6;font:500 15px var(--body)}
+@media(max-width:420px){#photoBar{gap:4px;padding:6px 8px}#photoBar button{min-width:58px;padding:4px 6px}#photoBar #phShoot{margin:3px 4px}}
+#mmGrid #photoBtn{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M3 4h18v16H3ZM3 17l5-6 4 5 3-3 6 5M16 8.500h.1'/%3E%3C/svg%3E")}
+#mmGrid #litBtn{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11Z'/%3E%3C/svg%3E")}
+#mmGrid #litBtn[aria-pressed=true]{border-color:#ffc56e}
 /* Keep the controls for the current screen, including its exit, clear of the driving HUD. */
 body:has(> #moreMenu:not([hidden]),> .veil:not([hidden]),> #shop:not([hidden])) :is(#dial,#drivePad,#bHorn,#ctx,#minimap,#viewTag,#cabWipers,#switch,#calm){visibility:hidden}
 body:has(> .veil:not([hidden]),> #shop:not([hidden])) :is(#strip,#moreMenu,#toast){visibility:hidden}
@@ -827,6 +848,7 @@ body:has(> #tell:not([hidden])) > .veil:not(#tell){visibility:hidden}
   #helpers,#trainPick{padding: max(8px,var(--st)) 8px max(8px,var(--sb))}
   #helpers .card{padding:10px}
 }
+@media(max-height:620px) and (min-height:521px){#moreMenu{padding:8px}#moreMenu #mmGrid{gap:5px}#moreMenu #mmGrid button{min-height:44px}#moreMenu #mmHead{margin:0 4px 5px}}
 @media(max-width:720px) and (min-height:521px){
   #shop{width:100%;height:clamp(385px,63%,530px);max-height:85%;padding:10px 10px max(10px,var(--sb))}
 }
@@ -872,6 +894,8 @@ body:has(> #tell:not([hidden])) > .veil:not(#tell){visibility:hidden}
     <button id="locoNow" type="button" title="Pick any train (L)">Pick a train</button>
     <button id="bView" type="button" title="Change the view (V)"><span id="viewLbl">Chase view</span></button>
     <button id="skyBtn" type="button" title="Change sky and weather (T)">Day</button>
+    <button id="photoBtn" type="button" title="Photo mode (P)">Photo mode</button>
+    <button id="litBtn" type="button" aria-pressed="false" title="Holiday lights on the train and stations">Lights: off</button>
     <button id="bRev" type="button" title="Change direction (R)">Reverse</button>
     <button id="rideBtn" type="button" aria-pressed="false" title="Drive with the questions off">Just ride: off</button>
     <button id="mute" type="button">Sound on</button>
@@ -893,6 +917,19 @@ body:has(> #tell:not([hidden])) > .veil:not(#tell){visibility:hidden}
     <g id="wpL" transform="translate(275,-6)"><rect x="-3" y="0" width="6" height="225" rx="3" fill="rgba(16,18,20,.65)"/><rect x="-5" y="105" width="10" height="128" rx="4" fill="rgba(10,12,14,.8)"/></g>
     <g id="wpR" transform="translate(725,-6)"><rect x="-3" y="0" width="6" height="225" rx="3" fill="rgba(16,18,20,.65)"/><rect x="-5" y="105" width="10" height="128" rx="4" fill="rgba(10,12,14,.8)"/></g>
   </svg>
+</div>
+<div id="photoTip" hidden>Drag to look around. Pinch or scroll to zoom.</div>
+<div id="photoFlash" aria-hidden="true"></div>
+<div id="photoBar" role="group" aria-label="Photo mode" hidden>
+  <button id="phSky" type="button" aria-label="Change the sky"><b aria-hidden="true">⛅</b><span>Day</span></button>
+  <button id="phLit" type="button" aria-pressed="false"><b aria-hidden="true">💡</b><span>Lights off</span></button>
+  <button id="phShoot" type="button" aria-label="Take the picture"></button>
+  <button id="phX" type="button"><b aria-hidden="true">🚂</b><span>Drive</span></button>
+</div>
+<div id="photoOut" role="dialog" aria-label="Your picture" hidden>
+  <img id="photoImg" alt="The picture you just took of your train">
+  <div><button id="phShare" type="button" hidden>Share</button><button id="phSave" type="button">Save picture</button><button id="phAgain" type="button">Take another</button></div>
+  <p id="phNote" role="status"></p>
 </div>
 <div id="trainPick" class="veil" hidden>
   <div class="tpCard" role="dialog" aria-label="Pick a train">
@@ -1236,9 +1273,9 @@ const mGrille=std({color:0x8a8a88,map:grilleTex,roughness:.7,metalness:.6});
 const mHand=std({color:0xc9c3b2,roughness:.6,metalness:.3});
 const mRailTop=std({color:0xd9d5cd,roughness:.22,metalness:1,side:T.DoubleSide});
 const mRailSide=std({color:0x4c3327,roughness:.92,metalness:.25,side:T.DoubleSide});
-const mBallast=new T.MeshLambertMaterial({color:col(0xa8a298),map:ballastTex,side:T.DoubleSide});
-const mTie=new T.MeshLambertMaterial({color:col(0x3b2f27),map:grimeTex});
-const mDirt=new T.MeshLambertMaterial({color:col(0x6f6452),map:ballastTex,side:T.DoubleSide});
+const mBallast=new T.MeshLambertMaterial({color:new T.Color(1.12,1.07,1.0),map:ballastTex,side:T.DoubleSide});
+const mTie=new T.MeshLambertMaterial({color:col(0x55463a),map:grimeTex});
+const mDirt=new T.MeshLambertMaterial({color:new T.Color(.86,.74,.55),map:ballastTex,side:T.DoubleSide});
 const mConcrete=std({color:0xb9b5ac,map:concreteTex,roughness:.92,metalness:0,side:T.DoubleSide});
 const mConcPlain=std({color:0xb4b0a6,map:grimeTex,roughness:.9,metalness:0});
 const mWall=std({color:0xb7bcbd,map:corrWallTex,bumpMap:corrWallTex,bumpScale:.03,roughness:.6,metalness:.5});
@@ -1256,6 +1293,20 @@ const mCabIn=std({color:0x4b5148,map:grimeTex,roughness:.85,metalness:.1});
 const mSeat=std({color:0x2a2420,roughness:.9,metalness:0});
 const contColors=[0x8a2f22,0x1f4d73,0x2f5d3a,0x8c8b86,0xb46a1c,0x3b3f45];
 const mCont=contColors.map(c=>std({color:c,map:corrTex,bumpMap:corrTex,bumpScale:.035,roughness:.62,metalness:.45}));
+
+/* ---------- lying snow ----------
+   In the Snow sky, white settles on whatever faces up: the ground, boughs, roofs, rocks and the ballast between the rails. Every snowy material shares the one amount in SNOW,
+   so changing the weather is a single number and nothing is rebuilt. a is how much a full snowfall covers (2 hides the thing: grass and flowers are buried), lo and hi are how level a surface must be to hold it. */
+const SNOW={value:0};
+function snowy(mat,a,lo,hi){ const ua={value:a}, ur={value:new T.Vector3(lo===undefined?.25:lo,hi===undefined?.7:hi,mat.side===T.DoubleSide?1:0)};
+  mat.onBeforeCompile=sh=>{ sh.uniforms.uSnow=SNOW; sh.uniforms.uSnowA=ua; sh.uniforms.uSnowR=ur;
+    sh.vertexShader='varying float vSnUp; varying vec2 vSnP;\n'+sh.vertexShader
+      .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\n vSnUp=dot(normalize(transformedNormal),(viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz);')
+      .replace('#include <project_vertex>','#include <project_vertex>\n vec4 snW=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n snW=instanceMatrix*snW;\n#endif\n vSnP=(modelMatrix*snW).xz;');
+    sh.fragmentShader='uniform float uSnow; uniform float uSnowA; uniform vec3 uSnowR; varying float vSnUp; varying vec2 vSnP;\nfloat snH(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }\nfloat snN(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(snH(i),snH(i+vec2(1.0,0.0)),f.x),mix(snH(i+vec2(0.0,1.0)),snH(i+vec2(1.0,1.0)),f.x),f.y); }\n'+sh.fragmentShader
+      .replace('#include <color_fragment>','#include <color_fragment>\n if(uSnow>0.0){ float up=mix(vSnUp,abs(vSnUp),uSnowR.z), n=snN(vSnP*.35)*.6+snN(vSnP*1.7)*.4; if(uSnowA>1.5&&uSnow>.5) discard; float sn=smoothstep(uSnowR.x,uSnowR.y,up+(n-.5)*.3)*uSnowA*uSnow; sn*=mix(1.0,smoothstep(.16,.5,n+uSnowA*.35),.75); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.67,.77)*(.9+.14*n),clamp(sn,0.0,1.0)); }'); };
+  return mat; }
+snowy(mBallast,.62,.2,.6); snowy(mTie,.5,.6,.95); snowy(mDirt,.9,.2,.6); snowy(mConcrete,.72,.7,.95); snowy(mConcPlain,.8,.7,.95); snowy(mRoofB,1,.25,.6); snowy(mWood,.75,.7,.95); snowy(mGantry,.8,.7,.95);
 
 /* ---------- geometry builder (merges by material) ---------- */
 class Builder{
@@ -1413,19 +1464,20 @@ function terrainH(x,z){ const r=Math.hypot(x,z), d=r-Rt(Math.atan2(z,x)), ad=Mat
   // the mountain: the ground follows the pass track for a level valley floor either side, then climbs into ridges that are tallest by the summit, and fades back into the plain farther out and beside the main line
   { const dm=mtNear(x,z); if(dm<330){ const y=MT.ny, M=y-.35+MT.nq*(1+1.1*fbm(x/90+3,z/90+8,3))*sstep(45,150,dm)+MT.nq*.05*(fbm(x/22+5,z/22+1,3)-.5)*sstep(30,60,dm); h=lerp(h,lerp(M,h,sstep(150,330,dm)),sstep(42,90,ad)); } }
   return h; }
-const gcA=col(0x485f3e),gcB=col(0x92905b),gcR=col(0x6f6a62),gcM=col(0x5a5040),gcF=col(0x3c4a2c),gcS=col(0xe9edf0),gcK=col(0x4f4b46);
+const gcA=col(0x485f3e),gcB=col(0x92905b),gcR=col(0x6f6a62),gcM=col(0x5a5040),gcF=col(0x5b6e41),gcS=col(0xe9edf0),gcK=col(0x4f4b46);
 const gcR2=col(0x7d7468), gcR3=col(0x5a534a), gcT=new T.Color();
 function groundColor(x,z,h,c,sl){ sl=sl||0; c.copy(gcA).lerp(gcB,sstep(.3,.7,fbm(x/110,z/110,3))); c.lerp(gcF,sstep(30,90,h)*.7);
   const rk=fbm(x/60,z/60,2); c.lerp(gcR,sstep(150,300,h)*(.4+.6*rk)); c.lerp(gcK,sstep(250,380,h)*sstep(.45,.7,rk)*.8);
   if(sl>.3){ gcT.copy(gcR2).lerp(gcR3,sstep(.35,.65,fbm(h/9+x/400,z/400+h/23,3))); c.lerp(gcT,sstep(.36,.8,sl)*sstep(6,45,h)); }
   c.lerp(gcS,sstep(330,470,h+rk*110)*(1-sstep(.7,1.2,sl)*.85));
   if(h<-.4) c.lerp(gcM,sstep(.4,2.5,-h)); return c; }
+const mWater=std({color:0x1f4350,roughness:.07,metalness:.35});
 { const SZ=7000,SEG=300,g=new T.PlaneGeometry(SZ,SZ,SEG,SEG); g.rotateX(-PI/2);
   const p=g.attributes.position,cols=new Float32Array(p.count*3),c=new T.Color();
   for(let i=0;i<p.count;i++){ const x=p.getX(i),z=p.getZ(i),h=terrainH(x,z); p.setY(i,h); groundColor(x,z,h,c,h>6?Math.hypot(terrainH(x+12,z)-h,terrainH(x,z+12)-h)/12:0); cols[i*3]=c.r; cols[i*3+1]=c.g; cols[i*3+2]=c.b; }
   g.setAttribute('color',new T.BufferAttribute(cols,3)); g.computeVertexNormals();
-  const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,map:groundTex,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:3})); m.receiveShadow=true; scene.add(m);
-  const water=new T.Mesh(new T.CircleGeometry(300,48),std({color:0x1a2b33,roughness:.07,metalness:.35})); water.rotation.x=-PI/2; water.position.y=-2; scene.add(water); }
+  const m=new T.Mesh(g,snowy(new T.MeshLambertMaterial({color:new T.Color(1.12,1.14,1.02),vertexColors:true,map:groundTex,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:3}),1,.45,.85)); m.receiveShadow=true; scene.add(m);
+  const water=new T.Mesh(new T.CircleGeometry(300,48),mWater); water.rotation.x=-PI/2; water.position.y=-2; scene.add(water); }
 
 /* ---------- stations, crossings, tunnel & parallel passing track ---------- */
 const PASS_LAT=8.8;
@@ -1552,7 +1604,7 @@ function bandH(x,z,lat,flat){ if(flat||Math.abs(lat-PASS_LAT)<3.6) return .03; c
       groundColor(x,z,0,ct); c.lerp(ct,sstep(34,44,al)); colr.push(c.r,c.g,c.b); } }
   for(let i=0;i<stepN;i++) for(let j=0;j<cols-1;j++){ const a=i*cols+j,b=a+cols; idx.push(a,b,a+1,a+1,b,b+1); }
   const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(pos,3)); g.setAttribute('color',new T.Float32BufferAttribute(colr,3)); g.setAttribute('uv',new T.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
-  const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,map:groundTex})); m.receiveShadow=true; scene.add(m);
+  const m=new T.Mesh(g,snowy(new T.MeshLambertMaterial({color:new T.Color(1.15,1.17,1.05),vertexColors:true,map:groundTex}),1,.3,.8)); m.receiveShadow=true; scene.add(m);
   // grass tufts
   const gTex=canvasTex(256,128,(cx,w,h)=>{ for(let i=0;i<460;i++){ const x=rnd()*w, hh=h*(.3+rnd()*.7), lean=(rnd()-.5)*46; cx.strokeStyle='hsl('+(48+rnd()*40)+','+(18+rnd()*22)+'%,'+(15+rnd()*20)+'%)'; cx.lineWidth=1+rnd()*2.2; cx.beginPath(); cx.moveTo(x,h); cx.quadraticCurveTo(x+lean*.3,h-hh*.6,x+lean,h-hh); cx.stroke(); } });
   const qp=[],qu=[],qn=[]; for(const ax of [0,1,2]){ const an=ax*PI/3, cs=Math.cos(an)*.5, sn=Math.sin(an)*.5, v=[[-cs,0,-sn],[cs,0,sn],[cs,1,sn],[-cs,1,-sn]], u=[[0,0],[1,0],[1,1],[0,1]];
@@ -1561,18 +1613,18 @@ function bandH(x,z,lat,flat){ if(flat||Math.abs(lat-PASS_LAT)<3.6) return .03; c
   const tufts=[]; for(let i=0;i<72000;i++){ const s=rnd()*L, lat=(rnd()<.5?-1:1)*(5.4+Math.pow(rnd(),1.4)*38); if((lat<0&&nearStation(s,-150,80))||Math.abs(lat-PASS_LAT)<3.1||nearCross(s,8.5)||(inTunnelRange(s,8)&&lat>-14&&lat<21)) continue; frame(s,F); const x=F.p.x+F.n.x*lat, z=F.p.z+F.n.z*lat; if(fbm(x/18,z/18,2)<.43||brDist(x,z)<3.4) continue; tufts.push(x,bandH(x,z,lat,false),z); }
   const tn=tufts.length/3, m4=new T.Matrix4(), q=new T.Quaternion(), e=new T.Euler(), tint=new T.Color(), tl=[];
   for(let i=0;i<tn;i++){ e.set(0,rnd()*PI,0); q.setFromEuler(e); const w=.3+rnd()*.7, x=tufts[i*3], y=tufts[i*3+1]-.03, z=tufts[i*3+2], m=new T.Matrix4().compose(new V3(x,y,z),q,new V3(w,.13+rnd()*.4,w)), v=.6+rnd()*.4; tl.push({x,y,z,m,c:new T.Color(v*(.95+rnd()*.2),v,v*(.7+rnd()*.3))}); }
-  scatter(qg,new T.MeshLambertMaterial({map:gTex,alphaTest:.4}),tl,{cell:110,pad:2,far:170});
+  scatter(qg,snowy(new T.MeshLambertMaterial({map:gTex,alphaTest:.4,color:new T.Color(1.35,1.4,1.1)}),2,0,.3),tl,{cell:110,pad:2,far:170});
   { const fTex=canvasTex(64,64,(cx,w,h)=>{ for(let i=0;i<9;i++){ const x=8+rnd()*48, y=6+rnd()*26; cx.strokeStyle='rgba(70,96,40,.95)'; cx.lineWidth=1.5; cx.beginPath(); cx.moveTo(x+(rnd()-.5)*8,h); cx.lineTo(x,y); cx.stroke(); cx.fillStyle=['#e8c53a','#f1efe6','#9a7fc4','#e8c53a'][i%4]; cx.beginPath(); cx.arc(x,y,3+rnd()*2,0,7); cx.fill(); } });
     const fl=[]; for(let i=0;i<16000;i++){ const s=rnd()*L, lat=(rnd()<.5?-1:1)*(6+rnd()*36); if((lat<0&&nearStation(s,-150,80))||Math.abs(lat-PASS_LAT)<3.1||nearCross(s,8.5)||(inTunnelRange(s,8)&&lat>-14&&lat<21)) continue; frame(s,F); const x=F.p.x+F.n.x*lat, z=F.p.z+F.n.z*lat; if(fbm(x/26+50,z/26+3,2)<.6||brDist(x,z)<3.4) continue; fl.push(x,bandH(x,z,lat,false),z); }
     const fll=[]; for(let i=0;i<fl.length/3;i++){ e.set(0,rnd()*PI,0); q.setFromEuler(e); const w=.3+rnd()*.3, x=fl[i*3], y=fl[i*3+1]-.02, z=fl[i*3+2]; fll.push({x,y,z,m:new T.Matrix4().compose(new V3(x,y,z),q,new V3(w,.3+rnd()*.3,w))}); }
-    scatter(qg,new T.MeshLambertMaterial({map:fTex,alphaTest:.5}),fll,{cell:110,pad:2,far:150}); }
+    scatter(qg,snowy(new T.MeshLambertMaterial({map:fTex,alphaTest:.5}),2,0,.3),fll,{cell:110,pad:2,far:150}); }
   // rocks
   const rg=new T.SphereGeometry(1,14,10), rp=rg.attributes.position; for(let i=0;i<rp.count;i++){ const x=rp.getX(i),y=rp.getY(i),z=rp.getZ(i), kk=.6+.5*fbm(x*1.4+y*.9+7,z*1.4-y*.7+3,3)+.12*vnoise(x*5+y*3,z*5-y*2); rp.setXYZ(i,x*kk,y*kk*.62,z*kk); } rg.computeVertexNormals();
   const rocks=[]; for(let i=0;i<420;i++){ const s=rnd()*L, lat=(rnd()<.5?-1:1)*(7+rnd()*37); if((lat<0&&nearStation(s,-150,80))||Math.abs(lat-PASS_LAT)<4.2||nearCross(s,11)||(inTunnelRange(s,10)&&lat>-16&&lat<23)) continue; frame(s,F); const x=F.p.x+F.n.x*lat, z=F.p.z+F.n.z*lat; if(brDist(x,z)<6) continue; rocks.push(x,bandH(x,z,lat,false),z,.25+Math.pow(rnd(),2.2)*1.5); }
   for(let i=0;i<500;i++){ const r=260+Math.sqrt(rnd())*1300, a=rnd()*PI*2, x=r*Math.cos(a), z=r*Math.sin(a), h=terrainH(x,z); if(h<4) continue; rocks.push(x,h,z,.6+rnd()*2.8); }
   const rn=rocks.length/4, rl=[];
   for(let i=0;i<rn;i++){ const sc=rocks[i*4+3]; e.set(rnd()*.5,rnd()*6.28,rnd()*.5); q.setFromEuler(e); const x=rocks[i*4], y=rocks[i*4+1]+sc*.12, z=rocks[i*4+2]; rl.push({x,y,z,m:new T.Matrix4().compose(new V3(x,y,z),q,new V3(sc*(.8+rnd()*.6),sc*(.6+rnd()*.5),sc*(.8+rnd()*.6)))}); }
-  scatter(rg,new T.MeshLambertMaterial({color:col(0x7d776d),map:grimeTex}),rl,{cast:false,recv:true,pad:6});
+  scatter(rg,snowy(new T.MeshLambertMaterial({color:col(0x8d877c),map:grimeTex}),.95,.3,.7),rl,{cast:false,recv:true,pad:6});
   // wire fence along the right-of-way
   const fpos=[]; const wires=[]; let prev=null;
   for(let s=0;s<L;s+=3.6){ if(nearStation(s,-150,80)||nearCross(s,12)||inTunnelRange(s,14)){ prev=null; continue; } frame(s,F); const x=F.p.x-F.n.x*12.2, z=F.p.z-F.n.z*12.2, y=bandH(x,z,-12.2,false); fpos.push(x,y,z);
@@ -1626,7 +1678,7 @@ function bandH(x,z,lat,flat){ if(flat||Math.abs(lat-PASS_LAT)<3.6) return .03; c
       const V=[[px-ux-vx,py+cy-uy-vy,pz-uz-vz,0,0],[px+ux-vx,py+cy+uy-vy,pz+uz-vz,1,0],[px+ux+vx,py+cy+uy+vy,pz+uz+vz,1,1],[px-ux+vx,py+cy-uy+vy,pz-uz+vz,0,1]];
       for(const k of [0,1,2,0,2,3,0,2,1,0,3,2]){ const v=V[k]; P.push(v[0],v[1],v[2]); Nn.push(nx,ny,nz); U.push(v[3],v[4]); } }
     return mkGeo(P,Nn,U); }
-  const folMat=new T.MeshLambertMaterial({map:folTex,alphaTest:.4}), boughMat=new T.MeshLambertMaterial({map:boughTex,alphaTest:.35}), leafMat=new T.MeshLambertMaterial({map:leafTex,alphaTest:.4});
+  const folMat=snowy(new T.MeshLambertMaterial({map:folTex,alphaTest:.4,color:new T.Color(1.6,1.5,1.2)}),.56,.35,.8), boughMat=snowy(new T.MeshLambertMaterial({map:boughTex,alphaTest:.35,color:new T.Color(1.7,1.55,1.25)}),.58,.45,.9), leafMat=snowy(new T.MeshLambertMaterial({map:leafTex,alphaTest:.4,color:new T.Color(1.35,1.4,1.1)}),.8,.05,.6);
   const barkMat=new T.MeshLambertMaterial({color:col(0x3a2c21)}), bark2=new T.MeshLambertMaterial({color:col(0xa69f90)});
   const tg=new T.CylinderGeometry(.004,.022,1,6); tg.translate(0,.5,0); const tg2=new T.CylinderGeometry(.011,.03,.62,6); tg2.translate(0,.31,0);
   const m4=new T.Matrix4(), q=new T.Quaternion(), e=new T.Euler(), tint=new T.Color();
@@ -3820,7 +3872,7 @@ const CROSSINGS=[
   {name:'Timber Creek Road',s:CROSS_S[1],veh:'truck',gate:0,active:false,bonusDone:false,bellT:0,gates:[],glows:[],fans:[]},
   {name:'Pine Ridge Road',s:CROSS_S[2],veh:'fire',gate:0,active:false,bonusDone:false,bellT:0,gates:[],glows:[],fans:[]}
 ];
-{ const mAsph=new T.MeshLambertMaterial({color:col(0x303235),map:grimeTex});
+{ const mAsph=snowy(new T.MeshLambertMaterial({color:col(0x303235),map:grimeTex}),.55,.6,.95);
   const mRoadY=new T.MeshBasicMaterial({color:0xe8be32}), mRoadW=new T.MeshBasicMaterial({color:0xf0eee6});
   const mGateR=std({color:0xd82820,roughness:.45,metalness:.1}), mGateW=std({color:0xf4f2ea,roughness:.5,metalness:.05});
   const mRedOff=std({color:0x320808,roughness:.3,metalness:.2}), mRedOn=new T.MeshBasicMaterial({color:0xff2820});
@@ -3916,7 +3968,7 @@ const CROSSINGS=[
 }
 
 /* ---------- Eagle Rock Twin-Bore Granite Tunnel (s = 810..872, 9.2m headroom for ALL 21 locos!) ---------- */
-{ const tb=new Builder(), mGran=new T.MeshLambertMaterial({color:col(0x6d6962),map:concreteTex});
+{ const tb=new Builder(), mGran=snowy(new T.MeshLambertMaterial({color:col(0x6d6962),map:concreteTex}),.95,.3,.7);
   const mDarkR=new T.MeshLambertMaterial({color:col(0x46423d),map:concreteTex});
   const mArchT=new T.MeshLambertMaterial({color:col(0x523f2c),map:grimeTex});
   const mKey=std({color:0x969187,map:concreteTex,roughness:.88,metalness:0});
@@ -3972,7 +4024,7 @@ const CROSSINGS=[
   }
   tb.build(scene,true,true);
   // Multi-tiered conifers perched naturally on top of Eagle Rock Tunnel ridge!
-  const tPineM=new T.MeshLambertMaterial({color:col(0x274121)}), tPineM2=new T.MeshLambertMaterial({color:col(0x1f361a)});
+  const tPineM=snowy(new T.MeshLambertMaterial({color:col(0x35562c)}),.8,.2,.6), tPineM2=snowy(new T.MeshLambertMaterial({color:col(0x2c4a24)}),.8,.2,.6);
   const pb=new Builder();
   for(let i=0;i<16;i++){
     const f=(i+.5)/16, s2=a+5+f*(b2-a-10), lz=-6+((i*7)%19), hR=H_WALL+R_ARCH+2.6+Math.sin(f*PI)*7.2;
@@ -4195,6 +4247,7 @@ function placeVehicle(o,s,half){ frame(s+half,F1); frame(s-half,F2); o.position.
 
 /* ---------- sky, light ---------- */
 const sunDir=new V3(-.62,.42,-.5).normalize();
+const lightDir=sunDir.clone();   // where the light comes from now: the sun high or low, or the moon (setSky)
 const horizon=new T.Color(.72,.79,.86);
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{sunDir:{value:sunDir}},
   vertexShader:'varying vec3 vDir; void main(){ vDir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_Position.z=gl_Position.w; }',   // z=w pins the sky to the very back, so it can never win a depth tie against far mountains
@@ -4224,9 +4277,17 @@ let skyDrawMat=skyMat;
   scene.environment=pm.fromScene(es,0,1,500).texture; pm.dispose();
   try{ const crt=new T.WebGLCubeRenderTarget(1024,{generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,encoding:T.sRGBEncoding});
     const cc=new T.CubeCamera(1,500,crt); cc.update(renderer,es);
-    skyDrawMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:{tSky:{value:crt.texture},uTint:{value:new T.Color(1,1,1)},uHoriz:{value:new T.Color(.72,.79,.86)},uNight:{value:0},uSnow:{value:0}},
+    skyDrawMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:{tSky:{value:crt.texture},uTint:{value:new T.Color(1,1,1)},uHoriz:{value:new T.Color(.72,.79,.86)},uNight:{value:0},uSnow:{value:0},uSet:{value:0},uSun:{value:new V3(0,1,0)}},
       vertexShader:'varying vec3 vDir; void main(){ vDir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_Position.z=gl_Position.w; }',
-      fragmentShader:'uniform samplerCube tSky; uniform vec3 uTint; uniform vec3 uHoriz; uniform float uNight; uniform float uSnow; varying vec3 vDir; void main(){ vec3 d=normalize(vDir); vec3 c=textureCube(tSky,d).rgb*uTint; float h=clamp(d.y*2.4,0.0,1.0); c=mix(c,mix(uHoriz,vec3(.02,.04,.11),h),uNight*.88); c=mix(c,mix(vec3(.74,.79,.84),vec3(.58,.64,.71),h),uSnow*.62); gl_FragColor=vec4(c,1.0); }'});
+      fragmentShader:['uniform samplerCube tSky; uniform vec3 uTint; uniform vec3 uHoriz; uniform float uNight; uniform float uSnow; uniform float uSet; uniform vec3 uSun; varying vec3 vDir;',
+       'void main(){ vec3 d=normalize(vDir); vec3 raw=textureCube(tSky,d).rgb, c=raw*uTint; float h=clamp(d.y*2.4,0.0,1.0), up=max(d.y,0.0);',
+       /* where the baked sky is cloud: cloud is close to grey, clear sky is blue */
+       ' float cl=smoothstep(.62,.95,raw.r/max(raw.b,.01))*smoothstep(.03,.2,d.y);',
+       /* golden hour: amber round the sun, rose on the far side, dusk blue overhead, and clouds lit from below */
+       ' if(uSet>0.0){ float sd=max(dot(d,uSun),0.0), side=.5+.5*dot(normalize(d.xz+vec2(1e-4)),normalize(uSun.xz)); vec3 lowc=mix(vec3(.80,.56,.60),vec3(1.0,.70,.36),smoothstep(.15,.95,side)), mid=mix(vec3(.52,.50,.68),vec3(.93,.66,.50),smoothstep(.3,1.0,side)), top=vec3(.24,.34,.60);',
+       '  vec3 g=mix(lowc,mid,smoothstep(0.0,.24,up)); g=mix(g,top,smoothstep(.16,.72,up)); g+=vec3(1.0,.62,.25)*pow(sd,8.0)*.34; vec3 cc=mix(vec3(.60,.45,.55),mix(vec3(.98,.66,.56),vec3(1.0,.82,.56),side),smoothstep(.45,.95,raw.g)); g=mix(g,cc,cl*.82); g+=vec3(1.0,.88,.62)*(pow(sd,420.0)*1.3+pow(sd,60.0)*.28); c=mix(c,g,uSet); }',
+       ' if(uNight>0.0){ vec3 ng=mix(uHoriz,vec3(.025,.05,.14),h); ng+=vec3(.42,.5,.68)*cl*raw.g*.17; ng+=vec3(.5,.6,.85)*pow(max(dot(d,uSun),0.0),24.0)*.3; c=mix(c,ng,uNight); }',
+       ' c=mix(c,mix(vec3(.80,.85,.91),vec3(.60,.69,.80),h)+cl*(raw.g-.72)*.22,uSnow); gl_FragColor=vec4(c,1.0); }'].join('\n')});
     skyMat.dispose(); }catch(_){}
   eg.dispose(); }
 const sky=new T.Mesh(new T.BoxGeometry(10000,10000,10000),skyDrawMat); sky.renderOrder=1000; sky.frustumCulled=false; scene.add(sky);
@@ -4242,10 +4303,10 @@ const fireLight=new T.PointLight(0xff6a18,0,15,1.8); scene.add(fireLight);
 /* Starfield + Moon (Night mode) and Drifting Snowfall (Snow mode) */
 const SKY={mode:0,names:['Day','Sunset','Night','Snow'],
   cfg:[
-    {sunCol:[1,.87,.69],sunI:2.35,hSky:[.57,.76,1],hGrd:[.29,.28,.24],hI:.53,fog:[.56,.71,.85],fogD:.00112,exp:.82,tint:[1,1,1],horiz:[.72,.79,.86],night:0,snow:0,glow:.2,hl:0,beam:.55},
-    {sunCol:[1,.54,.24],sunI:2.1,hSky:[.85,.46,.34],hGrd:[.24,.16,.14],hI:.42,fog:[.76,.47,.34],fogD:.00126,exp:.78,tint:[1.08,.68,.54],horiz:[.76,.47,.34],night:.12,snow:0,glow:.82,hl:2.2,beam:.85},
-    {sunCol:[.36,.48,.78],sunI:.38,hSky:[.14,.2,.38],hGrd:[.05,.06,.1],hI:.32,fog:[.04,.06,.12],fogD:.00048,exp:.88,tint:[.18,.22,.34],horiz:[.05,.07,.14],night:.92,snow:0,glow:1.0,hl:5.2,beam:1.15},
-    {sunCol:[.88,.93,1.0],sunI:1.55,hSky:[.75,.82,.9],hGrd:[.52,.56,.6],hI:.62,fog:[.78,.82,.87],fogD:.00148,exp:.86,tint:[.92,.95,1.0],horiz:[.78,.82,.87],night:0,snow:.85,glow:.55,hl:1.8,beam:.78}
+    {sunCol:[1,.92,.78],sunI:2.75,hSky:[.62,.79,1],hGrd:[.44,.42,.32],hI:.98,fog:[.70,.82,.93],fogD:.00078,exp:.9,tint:[1.02,1.03,1.05],horiz:[.72,.79,.86],night:0,snow:0,set:0,dir:[-.62,.56,-.5],glow:.2,hl:0,beam:.4},
+    {sunCol:[1,.63,.31],sunI:3.3,hSky:[.84,.72,.78],hGrd:[.5,.34,.24],hI:.92,fog:[.90,.69,.70],fogD:.00092,exp:.9,tint:[1,1,1],horiz:[.76,.47,.34],night:0,snow:0,set:1,dir:[-.62,.27,-.5],glow:.82,hl:1.5,beam:.8},
+    {sunCol:[.5,.62,1],sunI:1.15,hSky:[.28,.36,.56],hGrd:[.11,.12,.17],hI:.85,fog:[.1,.145,.25],fogD:.0006,exp:.98,tint:[.18,.22,.34],horiz:[.115,.165,.285],night:1,snow:0,set:0,dir:[1600,1450,1500],glow:1.0,hl:3.7,beam:1.1},
+    {sunCol:[1,.93,.84],sunI:1.5,hSky:[.68,.8,1],hGrd:[.5,.56,.68],hI:.62,fog:[.75,.81,.88],fogD:.00098,exp:.8,tint:[.92,.95,1.0],horiz:[.78,.82,.87],night:0,snow:.8,set:0,dir:[-.62,.42,-.5],glow:.34,hl:1.1,beam:.72}
   ],stars:null,moon:null,snowPts:null};
 { // 340 stars + glowing moon (only visible in Night mode)
   const sp=new Float32Array(340*3);
@@ -4266,12 +4327,13 @@ function setSky(m,quiet){
   sun.color.setRGB(c.sunCol[0],c.sunCol[1],c.sunCol[2]); sun.intensity=c.sunI;
   hemiLight.color.setRGB(c.hSky[0],c.hSky[1],c.hSky[2]); hemiLight.groundColor.setRGB(c.hGrd[0],c.hGrd[1],c.hGrd[2]); hemiLight.intensity=c.hI;
   horizon.setRGB(c.fog[0],c.fog[1],c.fog[2]); scene.fog.color.copy(horizon); scene.fog.density=c.fogD;
-  renderer.toneMappingExposure=c.exp;
+  renderer.toneMappingExposure=c.exp; lightDir.set(c.dir[0],c.dir[1],c.dir[2]).normalize(); if(skyDrawMat.uniforms&&skyDrawMat.uniforms.uSun) skyDrawMat.uniforms.uSun.value.copy(lightDir);
+  SNOW.value=c.snow?1:0; mWater.color.copy(col(c.snow?0x9fb9c6:c.set?0x5a4a4c:0x1f4350)); mWater.roughness=c.snow?.34:.07;
   if(skyDrawMat.uniforms&&skyDrawMat.uniforms.uTint){
     skyDrawMat.uniforms.uTint.value.setRGB(c.tint[0],c.tint[1],c.tint[2]);
     skyDrawMat.uniforms.uHoriz.value.setRGB(c.horiz[0],c.horiz[1],c.horiz[2]);
     skyDrawMat.uniforms.uNight.value=c.night;
-    skyDrawMat.uniforms.uSnow.value=c.snow;
+    skyDrawMat.uniforms.uSnow.value=c.snow; skyDrawMat.uniforms.uSet.value=c.set;
   }
   SKY.stars.visible=SKY.mode===2; SKY.moon.visible=SKY.mode===2; SKY.snowPts.visible=SKY.mode===3;
   for(const gl of ST_GLOWS) gl.material.opacity=c.glow;
@@ -4418,7 +4480,7 @@ const SHOP=[
  {key:'driver',tab:'Driver',note:'Rides on the open engines (The Sunbeam, Little Kettle, and T. rex Express).',items:[['Engineer','Striped cap, overalls and a red neckerchief',0],['Steam fireman','Flat cap, goggles and soot. Made for the Titan.',60],['Conductor','Navy coat, gold buttons and a moustache. Made for the Northern Star.',60],['Zombie driver','Green skin and a wild eye. Made for the Zombie Freight.',80],['Sparkle knight','Shining helmet with a rainbow plume. Made for the Unicorn Express.',80],['Army sergeant','Steel helmet and olive uniform. Made for the Army Transport.',80],['Dino explorer','Safari hat, binoculars and a tooth necklace. Made for the T. rex Express.',80],['Top hat engineer','Tall hat, side whiskers and a bow tie, from 1829. Made for the Sunbeam.',60]]}
 ];
 const P={xp:0,own:{},sel:{}};
-const H={readFirst:true,autoRead:false,fewer:false,bigText:false,calm:false,breaks:true,nudge:true,repairs:false,twoP:false,thanks:false,focusGoal:true,tapContinue:true,three:false,keepStreak:true,autoLong:false,pauseClock:false,coolMac:false,arcade:false,musicOff:true,musicLoud:false,justRide:false};
+const H={readFirst:true,autoRead:false,fewer:false,bigText:false,calm:false,breaks:true,nudge:true,repairs:false,twoP:false,thanks:false,focusGoal:true,tapContinue:true,three:false,keepStreak:true,autoLong:false,pauseClock:false,coolMac:false,arcade:false,musicOff:true,musicLoud:false,justRide:false,lights:false,lightsSet:false};
 function resetP(){ P.xp=0; P.total=0; P.streak=0; P.meter=0; P.turn=0; P.grade=2; P.fixed=[]; P.adapt={}; P.srs=[]; P.qn=0;   /* adapt: level per subject; srs: review queue; qn: how many questions he has answered */ SHOP.forEach(c=>{ P.own[c.key]=[0]; P.sel[c.key]=0; }); P.own.loco=[0,1,23]; P.sel.loco=1; }   // every game starts on the Titan steam engine, already owned
 resetP();
 function loadP(o){ resetP(); if(!o||typeof o!=='object') return; const bbNew=!o.bb, bbPaid=bbNew&&o.own&&Array.isArray(o.own.loco)&&o.own.loco.includes(1); P.xp=Math.max(0,o.xp|0); P.total=Math.max(P.xp,o.total|0); P.streak=Math.max(0,o.streak|0); P.meter=clamp(o.meter|0,0,4); P.turn=o.turn===1?1:0; if(Array.isArray(o.fixed)) P.fixed=[...new Set(o.fixed.filter(k=>typeof k==='string'))].slice(0,12); P.adapt=cleanAdapt(o.adapt); P.srs=cleanSrs(o.srs); P.qn=Math.max(0,o.qn|0);   /* a save from before these existed simply starts at level 1 with an empty review list */ if(o.help&&typeof o.help==='object') for(const k in H) if(typeof o.help[k]==='boolean') H[k]=o.help[k]; if(!o.help||typeof o.help.arcade!=='boolean') H.arcade=true;   /* a game saved before the real-railroad change keeps its turbo, dinosaur and volcano until someone turns them off */ if(!o.rp) H.repairs=false; /* breakdowns are off unless turned back on in Helpers */
@@ -4522,6 +4584,7 @@ function syncUnits(){ const n=nUnits(), l=LC;
     if(l.extra.length<n-1){ const ud=l.grp.userData; if(ud.flags) ud.flags.visible=false; ud.glows.forEach(g=>{ g.visible=false; }); if(ud.beams) ud.beams.forEach(b=>{ b.visible=false; }); if(ud.fpOnly) ud.fpOnly.visible=false; if(ud.fpHide) ud.fpHide.visible=true; DRV.visible=false;
       while(l.extra.length<n-1){ const e={g:weld(cloneQuiet(l.grp))}, tg=l.grp===steam.eng?steam.tender:l.tender&&l.tender.grp; scene.add(e.g); if(tg){ e.t=weld(cloneQuiet(tg)); scene.add(e.t); } l.extra.push(e); } } }
   for(const o of LOCOS) o.extra.forEach((e,i)=>{ const v=o===l&&i<n-1; e.g.visible=v; if(e.t) e.t.visible=v; }); }
+let photoOn=false;
 const showCaboose=()=>!LC.noCaboose&&G.cargo[0]!==CARGO.findIndex(c=>c[0]==='coach');
 function applyLook(){ shDirty=true; PUFF.stale=true;
   const li=P.sel.loco; LC=ensureLoco(li); loco=LC.grp;
@@ -4545,7 +4608,7 @@ function applyLook(){ shDirty=true; PUFF.stale=true;
   for(const l of LOCOS) if(l.grp&&l.grp.userData.flags) l.grp.userData.flags.visible=P.sel.flag===1;
   $('xpNum').textContent=P.xp; $('shopXP').textContent=P.xp; $('shopBtn').classList.toggle('can',SHOP.some(canBuy)); $('tallyNum').textContent=G.deliveries;
   const rk=rankOf(P.total), nx=RANKS[rk+1]; $('rankName').textContent=RANKS[rk][1]; $('rankFill').style.width=(nx?clamp((P.total-RANKS[rk][0])/(nx[0]-RANKS[rk][0]),0,1)*100:100)+'%';
-  [...$('bonusPips').children].forEach((el,i)=>el.classList.toggle('on',i<P.meter)); updateLocoBar(); }
+  [...$('bonusPips').children].forEach((el,i)=>el.classList.toggle('on',i<P.meter)); updateLocoBar(); holSync(); }
 const LOCO_META=[
   ['🚆','Diesel 8884','#8b281c'],
   ['🚂','Titan 8884','#2a2d32'],
@@ -5828,7 +5891,7 @@ const K8_MATH={
  0:[
   ()=>{ const n=ri(3,12); return {q:'How many train cars are shown?',a:n,choices:optsN(n,[n-1,n+1,n+2,Math.max(1,n-2)]),art:k8SvgCars(n),kind:'kCount',why:'Count each car one by one: there are '+n+' cars.'}; },
   ()=>{ const a=ri(1,5), b=ri(1,5); return {q:a+' + '+b+' = ?',a:a+b,choices:optsN(a+b,[a+b-1,a+b+1,a+b+2]),kind:'kAdd',why:'Put '+a+' and '+b+' together to make '+(a+b)+'.'}; },
-  ()=>{ const a=ri(4,10), b=ri(1,a-1); return {q:'A train has '+a+' cars. '+b+' cars uncouple. How many are left?',a:a-b,choices:optsN(a-b,[a-b+1,a-b-1,a+b]),kind:'kSub',why:a+' take away '+b+' leaves '+(a-b)+'.'}; },
+  ()=>{ const a=ri(4,10), b=ri(1,a-1); return {q:'A train has '+a+' cars. '+b+(b===1?' car uncouples.':' cars uncouple.')+' How many are left?',a:a-b,choices:optsN(a-b,[a-b+1,a-b-1,a+b]),kind:'kSub',why:a+' take away '+b+' leaves '+(a-b)+'.'}; },
   ()=>{ const nums=shuffle(Array.from({length:20},(_,i)=>i+1)).slice(0,4).sort((a,b)=>a-b);
     const askBig=Math.random()<.5, answer=askBig?nums.pop():nums.shift(), word=askBig?'biggest':'smallest';
     return mc('Which number is '+word.toUpperCase()+'?',String(answer),nums.map(String),answer+' is the '+word+' number here.',{kind:'kComp'}); },
@@ -6150,6 +6213,454 @@ const K8_BANKS={
  }
 };
 
+/* More for Kindergarten, 1st and 4th to 7th grade, in the same row format: question, right answer, three wrong ones, why, hint. */
+const K8_MORE={
+ 0:{
+  Reading:[
+   ['Which word starts with the same sound as BELL?','bus','cup','sun','dog','BELL and BUS both start with the /b/ sound.','Say BELL slowly. What do your lips do first?'],
+   ['Which word rhymes with RAIN?','train','rock','bus','bed','RAIN and TRAIN both end with -ain.','Listen to the end of RAIN.'],
+   ['Which word rhymes with HAT?','cat','hop','cup','sun','HAT and CAT both end with -at.','Listen to the end of HAT.'],
+   ['Which word ends with the same sound as STOP?','map','bus','red','sun','STOP and MAP both end with the /p/ sound.','Say the very last sound in STOP.'],
+   ['What is the opposite of HOT?','cold','wet','big','loud','HOT and COLD are opposites.','Think of ice.'],
+   ['What is the opposite of OPEN?','shut','wide','new','soft','A door is open or it is shut.','What do you do to a door when you leave?'],
+   ['Which letter makes the first sound in TUNNEL?','T','N','L','U','TUNNEL starts with the /t/ sound, so it starts with T.','Say TUNNEL. Your tongue taps behind your teeth.'],
+   ['Which letter makes the first sound in SIGNAL?','S','G','N','L','SIGNAL starts with the /s/ sound, so it starts with S.','It sounds like a snake.'],
+   ['Which word has the short /u/ sound, like in BUS?','cup','cake','kite','rope','BUS and CUP both have the short /u/ sound in the middle.','Listen to the middle of BUS.'],
+   ['Put these sounds together: /r/ /e/ /d/. What word is it?','red','rug','bed','run','/r/ + /e/ + /d/ makes RED.','Say the sounds slowly, then faster.'],
+   ['Put these sounds together: /s/ /u/ /n/. What word is it?','sun','sit','run','son','/s/ + /u/ + /n/ makes SUN.','It is bright in the sky.'],
+   ['Mia packed a snack for the train. What did Mia pack?','a snack','a book','a ball','a hat','The story says Mia packed a snack.','Read the first sentence again.'],
+   ['The dog ran to the barn to get dry. Why did the dog run?','to get dry','to eat','to play ball','to sleep','The story says the dog ran to get dry.','Look at the last words of the story.'],
+   ['How many words are in this sentence? THE TRAIN IS RED.','4','3','5','2','THE, TRAIN, IS, RED. That is 4 words.','Point to each word and count.'],
+   ['Which word names a color?','green','jump','spoon','happy','GREEN is a color.','A signal light can be this.'],
+   ['What goes at the end of a telling sentence?','a period','a comma','a star','a dash','A telling sentence ends with a period.','It is a little dot.']
+  ],
+  Science:[
+   ['Which animal has feathers?','a duck','a frog','a cat','a fish','Birds have feathers, and a duck is a bird.','Which one is a bird?'],
+   ['Which one does a plant need to grow?','water','toys','shoes','paint','Plants need water, light and air to grow.','What do you pour on a garden?'],
+   ['Which sense do you use to see a signal light?','sight','taste','smell','touch','You use your eyes, and that sense is called sight.','Which part of your body looks at things?'],
+   ['A baby cat is called a ___.','kitten','puppy','calf','chick','A baby cat is a kitten.','A puppy is a baby dog.'],
+   ['Which one is HOT?','a campfire','an ice cube','snow','a cold drink','Fire gives off heat.','Which one would you never touch?'],
+   ['What do you see in the sky on a clear night?','stars','the bright sun','a rainbow','fish','Stars shine in the night sky.','They look like tiny dots of light.'],
+   ['What happens to a snowman on a warm day?','it melts','it grows','it sings','it turns blue','Snow turns to water when it gets warm.','Snow is frozen water.'],
+   ['Which one can you push to make it roll?','a ball','a book','a brick','a pillow','Round things roll easily.','Which one is round?'],
+   ['Which animal lives in a nest up in a tree?','a robin','a whale','a cow','a crab','Robins are birds that build nests.','Which one can fly?'],
+   ['Which part of the body do you use to smell cookies?','your nose','your ears','your eyes','your toes','Your nose smells things.','It is in the middle of your face.'],
+   ['Which one is a tree part?','a branch','a wheel','a button','a wing','Branches grow out from the trunk of a tree.','Birds sit on it.'],
+   ['What do we call water when it freezes hard?','ice','steam','mud','sand','Water turns into ice when it gets very cold.','You put cubes of it in a drink.'],
+   ['When you drop a ball, which way does it go?','down','up','sideways','it stays still','Gravity pulls things down to the ground.','Think about what happens if you let go of a spoon.'],
+   ['What would you wear in the rain?','a raincoat','sunglasses','a swimsuit','sandals','A raincoat keeps you dry.','Which one keeps water off you?'],
+   ['Which season do leaves turn red and fall off?','fall','spring','summer','winter','Many trees lose their leaves in the fall.','The name of the season is a clue.'],
+   ['Which one is alive?','a worm','a rock','a rail','a cup','A worm moves, eats and grows, so it is alive.','Which one eats?']
+  ],
+  'History & Geography':[
+   ['Who teaches children at school?','a teacher','a pilot','a farmer','a firefighter','Teachers help children learn.','Who works in a classroom?'],
+   ['Who brings letters to your house?','a mail carrier','a chef','a dentist','an artist','Mail carriers bring letters and packages.','They carry a big bag or drive a mail truck.'],
+   ['Who grows the food we eat?','a farmer','a barber','a pilot','a singer','Farmers grow crops and raise animals.','They work in fields.'],
+   ['Who helps you when you are sick?','a doctor','a painter','a conductor','a coach','Doctors help sick people get well.','They may listen to your heart.'],
+   ['Which one is a place to borrow books?','a library','a gas station','a bakery','a farm','A library lends books to everyone.','It is a quiet place with many shelves.'],
+   ['What are the colors of the American flag?','red, white and blue','green and gold','black and orange','pink and purple','The American flag is red, white and blue.','It has stars and stripes.'],
+   ['Which one is round like a ball and shows the whole Earth?','a globe','a flag','a clock','a ticket','A globe is a round model of the Earth.','You can spin it.'],
+   ['On a map, what color is water most often?','blue','red','orange','pink','Most maps show oceans and lakes in blue.','Think of the color of a lake.'],
+   ['Which is a rule that keeps you safe near train tracks?','stay off the tracks','race the train','play on the rails','cover your eyes','Only cross where there is a crossing, and only when it is clear.','Trains are heavy and cannot stop fast.'],
+   ['What do we celebrate on the Fourth of July?','our country’s birthday','the first snow','the end of school','a new year','The United States declared its independence on July 4, 1776.','Many towns have fireworks.'],
+   ['Which one do you need to buy something at a store?','money','a map','a flag','a pillow','We trade money for things we want to buy.','Coins and bills are kinds of this.'],
+   ['Where would you see many boats?','at a harbor','in a desert','on a mountain top','in a library','Boats tie up in a harbor, by the water.','Boats need water.'],
+   ['Which one is something people did long ago to cook food?','cook over a fire','use a microwave','order on a phone','push a toaster button','Long ago people cooked over fires.','Which one needs no electricity?'],
+   ['Who checks the tickets on a train?','the conductor','the chef','the dentist','the farmer','The conductor takes care of the passengers and their tickets.','This person walks through the cars.'],
+   ['What does a green signal tell the engineer?','go ahead','stop now','go to sleep','turn off the lights','Green means the track ahead is clear.','It is the opposite of red.'],
+   ['Which one is a home for a family?','a house','a shoe','a tunnel','a wagon','Families live in houses and apartments.','Which one has a kitchen and beds?']
+  ],
+  Reasoning:[
+   ['What comes next: big, small, big, small, ___?','big','small','red','tall','The pattern goes big, small, big, small, big.','Say the pattern out loud.'],
+   ['What comes next: 1, 2, 3, 4, ___?','5','3','6','1','We count 1, 2, 3, 4, 5.','Count from the start.'],
+   ['What comes next: clap, clap, stomp, clap, clap, ___?','stomp','clap','jump','sit','Two claps, then a stomp. The pattern repeats.','Try it with your hands and feet.'],
+   ['Which one does NOT belong: cat, dog, cow, chair?','chair','cat','dog','cow','A chair is not an animal.','Three of these can walk around on their own.'],
+   ['Which one does NOT belong: red, blue, green, spoon?','spoon','red','blue','green','A spoon is not a color.','Three of these are colors.'],
+   ['Which one does NOT belong: sock, shoe, hat, apple?','apple','sock','shoe','hat','You wear a sock, a shoe and a hat. You eat an apple.','Three of these are things you wear.'],
+   ['Which one is the SMALLEST?','an ant','a dog','a horse','a truck','An ant is tiny.','Which one could sit on your finger?'],
+   ['Which one is the TALLEST?','a tree','a flower','a mug','a shoe','A tree grows much taller than the others.','Which one could you climb?'],
+   ['Bird is to fly as fish is to ___.','swim','walk','read','jump rope','Birds fly and fish swim.','How does a fish move?'],
+   ['What do you do FIRST?','put on your socks','put on your shoes','tie your shoes','walk outside','Socks go on before shoes.','Which one goes on under the others?'],
+   ['The red car is in front of the blue car. Which car is behind?','the blue car','the red car','both cars','no car','If red is in front, blue is behind it.','Picture the two cars in a line.'],
+   ['Ann has 2 cookies. Ben has 3 cookies. Who has more?','Ben','Ann','they have the same','nobody','3 is more than 2.','Count 1, 2, 3. Which number comes later?'],
+   ['What happens LAST at bedtime?','you fall asleep','you put on pajamas','you brush your teeth','you hear a story','First you get ready, and then you fall asleep.','What do you do after everything else?'],
+   ['It is dark and the moon is out. What time is it?','night','noon','morning','lunch time','The sky is dark at night.','When do you see the moon and stars?'],
+   ['All of the engines are black. This is one of the engines. What color is it?','black','red','green','white','If all of them are black, this one is black too.','Read the first sentence again.'],
+   ['Which one is the shape of a wheel?','a circle','a square','a triangle','a star','Wheels are round, like a circle.','Which shape has no corners?']
+  ]
+ },
+ 1:{
+  Reading:[
+   ['Which word starts with the /th/ sound?','thin','tin','fin','pin','THIN starts with TH.','Look for the letters T and H together.'],
+   ['Which word has a LONG E sound, like in TREE?','green','bed','hen','step','The EE in GREEN says the long E sound.','Listen for the letter E saying its own name.'],
+   ['Which word has a LONG I sound, like in LINE?','ride','sit','hill','pin','The silent E in RIDE makes the I say its name.','Listen for the letter I saying its own name.'],
+   ['Which word rhymes with LIGHT?','night','late','lot','list','LIGHT and NIGHT both end with -ight.','Listen to the end of LIGHT.'],
+   ['What is the plural (more than one) of BUS?','buses','buss','busies','bus’s','Words that end in S add -es: one bus, two buses.','Say "one bus, two..." out loud.'],
+   ['Which word means the same as HAPPY?','glad','sad','mad','tired','HAPPY and GLAD mean the same thing.','How do you feel on your birthday?'],
+   ['What is the opposite of EMPTY?','full','open','small','clean','A car with no freight is empty. A loaded car is full.','What is a glass after you fill it?'],
+   ['Which sentence is written correctly?','The train is late.','the train is late.','The train is late','the Train is late','A sentence starts with a capital letter and ends with a period.','Check the first letter and the end.'],
+   ['Which word is an ADJECTIVE (a describing word)?','noisy','sing','station','run','NOISY tells what something is like.','Which word could describe a whistle?'],
+   ['Yesterday the train ___ at noon.','stopped','stops','stop','stopping','YESTERDAY tells us it already happened, so we say STOPPED.','It already happened.'],
+   ['What two words make up CAN’T?','can not','can it','cat not','can to','CAN’T is a short way to write CAN NOT.','The little mark takes the place of missing letters.'],
+   ['Leo lost his ticket. He looked under the seat and there it was. How did Leo feel at the end?','relieved','angry','scared','sleepy','He found his ticket, so he could stop worrying.','How would you feel if you found something you lost?'],
+   ['Rosa put on boots and got her umbrella. What was the weather like?','rainy','sunny','very hot','foggy','Boots and an umbrella keep you dry in the rain.','When do you use an umbrella?'],
+   ['Which word comes FIRST in ABC order?','apple','boat','car','duck','A comes first in the alphabet.','Look at the first letter of each word.'],
+   ['Which word is spelled correctly?','said','sed','sayd','siad','SAID is a tricky word. It does not look the way it sounds.','You have to remember this one by how it looks.'],
+   ['The beaver used sticks and mud to build a dam. What did the beaver build?','a dam','a nest','a bridge','a boat','The sentence says the beaver built a dam.','Read to the end of the sentence.']
+  ],
+  Science:[
+   ['What do we call an animal that eats only plants?','an herbivore','a carnivore','a magnet','a mineral','Herbivores, like cows and rabbits, eat plants.','HERB is a word for a kind of plant.'],
+   ['Which one is a LIQUID?','milk','a rock','a spoon','air','A liquid can be poured and takes the shape of its cup.','Which one can you pour in a glass?'],
+   ['What makes a shadow?','something blocking the light','the wind','a loud sound','cold air','A shadow forms where an object blocks light.','What happens when you stand in front of a lamp?'],
+   ['Which part of the plant takes in most of the sunlight?','the leaves','the roots','the seeds','the soil','Leaves catch sunlight and use it to make food.','They are flat and green.'],
+   ['What does a caterpillar turn into?','a butterfly or a moth','a worm','a bird','a spider','A caterpillar changes inside a chrysalis or a cocoon.','It gets wings.'],
+   ['Which one would a magnet pick up?','a steel paper clip','a wooden block','a rubber ball','a paper cup','Magnets pull on iron and steel.','Which one is made of a metal like iron?'],
+   ['Why do many birds fly south for the winter?','to find food and warmer weather','to see the ocean','to get away from trains','to sleep all year','Moving with the seasons is called migration.','What is hard to find when snow covers the ground?'],
+   ['Which sound is LOUD?','a train horn','a whisper','a falling leaf','a cat walking','Big vibrations make loud sounds.','Which one could you hear from far away?'],
+   ['What is fog?','a cloud close to the ground','smoke from a fire','dust in the wind','frozen rain','Fog is made of tiny drops of water in the air near the ground.','It looks like something you see in the sky.'],
+   ['What covers most of the Earth?','water','sand','forests','cities','About seven tenths of the Earth is covered by water.','On a globe, which color do you see the most?'],
+   ['What do gills help a fish do?','breathe','see','hear','sleep','Gills take oxygen out of the water.','You use lungs to do this.'],
+   ['Which tool tells you how hot or cold it is?','a thermometer','a ruler','a scale','a clock','A thermometer measures temperature.','You might use one when you are sick.'],
+   ['A push or a pull is called a ___.','force','color','shadow','season','Forces make things start, stop or turn.','An engine uses one to move a train.'],
+   ['Which animal is a mammal?','a dog','a lizard','a goldfish','a robin','Mammals have hair or fur and feed milk to their babies.','Which one has fur?'],
+   ['What does the Moon do?','it goes around the Earth','it goes around a cloud','it stays in one place','it makes its own rain','The Moon goes around the Earth about once a month.','It is always moving.'],
+   ['Which one is a way to save water?','turn off the tap while you brush','leave the hose on','run the sink all day','take three baths','Turning off the tap keeps clean water from going to waste.','Which one uses the least water?']
+  ],
+  'History & Geography':[
+   ['Who was the first president of the United States?','George Washington','Abraham Lincoln','Benjamin Franklin','Thomas Edison','George Washington became the first president in 1789.','His face is on the one dollar bill.'],
+   ['What country is south of the United States?','Mexico','Canada','France','Japan','Mexico shares the southern border of the United States.','Canada is to the north.'],
+   ['What country is north of most of the United States?','Canada','Mexico','Brazil','Egypt','Canada shares the northern border of the United States.','There is a maple leaf on its flag.'],
+   ['Which one is a continent?','Africa','Texas','Paris','Canada','Africa is one of the seven continents.','A continent is bigger than a country.'],
+   ['Which one is an ocean?','the Pacific','the Mississippi','the Sahara','the Rockies','The Pacific is the largest ocean on Earth.','One is a river, one is a desert and one is a mountain range.'],
+   ['What does a map key (or legend) do?','it tells what the symbols mean','it opens a door','it gives the time','it tells who drew the map','The key explains the lines, colors and little pictures on a map.','Look for a small box in the corner of a map.'],
+   ['If you face north, which way is behind you?','south','east','west','north','South is the opposite of north.','It is the opposite of north.'],
+   ['Something you must have to live, like food or water, is a ___.','need','want','toy','treat','Needs are things we cannot live without.','Could you live without it?'],
+   ['Which one is a WANT, not a need?','a toy train','food','water','a safe home','A toy is fun, but you can live without it.','Which one could you do without?'],
+   ['A person who buys something is called a ___.','customer','producer','mayor','pilot','Customers buy goods and services.','Who stands in line at a store?'],
+   ['Abraham Lincoln was a ___.','president','baseball player','movie star','train robber','Lincoln was the 16th president of the United States.','His face is on the penny.'],
+   ['What is the Statue of Liberty holding up?','a torch','a flag','a sword','a lantern','The torch stands for the light of liberty.','It looks like it has a flame.'],
+   ['Which landform is much taller than the land around it?','a mountain','a lake','a plain','a valley','Mountains rise high above the land around them.','A train needs lots of power to climb it.'],
+   ['How did people send news far away before telephones?','with letters and telegraphs','with email','with video calls','with text messages','Railroads used the telegraph to send messages along the line.','Which way does not need a phone or a computer?'],
+   ['Where does the president of the United States live and work?','the White House','the Alamo','a lighthouse','the Capitol','Presidents have lived in the White House since 1800.','The color is a clue.'],
+   ['How do people in a town choose a mayor?','they vote','they race','they draw straws','they guess','In a democracy, people vote for their leaders.','What happens on Election Day?']
+  ],
+  Reasoning:[
+   ['Skip count by 10s: 10, 20, 30, 40, ___','50','41','45','60','Add 10 each time: 40 + 10 = 50.','Add 10 to 40.'],
+   ['Count backward: 9, 8, 7, 6, ___','5','7','4','10','Take away 1 each time: 6 - 1 = 5.','Go down by one.'],
+   ['What comes next: A, B, C, A, B, C, A, ___?','B','A','C','D','The letters A, B, C repeat, so B comes after A.','Say the letters out loud.'],
+   ['Puppy is to dog as kitten is to ___.','cat','cow','bird','mouse','A puppy grows up to be a dog, and a kitten grows up to be a cat.','What does a kitten grow into?'],
+   ['Glove is to hand as sock is to ___.','foot','arm','head','knee','A glove goes on a hand and a sock goes on a foot.','Where do you wear a sock?'],
+   ['Which one does NOT belong: circle, square, triangle, seven?','seven','circle','square','triangle','Seven is a number. The others are shapes.','Three of these are shapes.'],
+   ['Which one does NOT belong: Monday, Friday, July, Sunday?','July','Monday','Friday','Sunday','July is a month. The others are days of the week.','Three of these are days.'],
+   ['The mill is before the yard. The yard is before the tower. Which one comes LAST?','the tower','the mill','the yard','they are all the same','The order is mill, yard, tower.','Put the three places in a line.'],
+   ['Kim is older than Jay. Jay is older than Bo. Who is the OLDEST?','Kim','Jay','Bo','you cannot tell','The order from oldest to youngest is Kim, Jay, Bo.','Put the names in order.'],
+   ['All of the boxcars are full. Car 7 is a boxcar. What do we know?','Car 7 is full','Car 7 is empty','Car 7 is blue','Car 7 is lost','If all of the boxcars are full, Car 7 must be full.','Use the first sentence.'],
+   ['Today is Tuesday. What day is tomorrow?','Wednesday','Monday','Thursday','Friday','Wednesday comes right after Tuesday.','Say the days of the week in order.'],
+   ['There are 3 seats. 5 people want to sit. How many people must stand?','2','3','5','8','3 people sit, and 5 - 3 = 2 must stand.','How many are left after the seats are full?'],
+   ['I am thinking of a number. It is more than 6 and less than 8. What is it?','7','6','8','9','7 is the only whole number between 6 and 8.','Count: 6, then what, then 8?'],
+   ['Which one takes the LONGEST?','growing a tree','tying a shoe','eating a snack','singing a song','A tree takes years to grow.','Which one takes years?'],
+   ['What comes next: 1, 3, 5, 7, ___?','9','8','10','6','Add 2 each time: 7 + 2 = 9.','How far is it from 5 to 7?'],
+   ['A clock says 3:00. What will it say in one hour?','4:00','2:00','3:30','5:00','One hour after 3:00 is 4:00.','The short hand moves to the next number.']
+  ]
+ },
+ 4:{
+  Reading:[
+   ['The prefix "mis-" means wrongly. What does MISREAD mean?','read wrongly','read again','read before','read aloud','MIS- (wrongly) + READ = read wrongly.','Think of misspell and misplace.'],
+   ['The suffix "-less" means without. What does FEARLESS mean?','without fear','full of fear','fear again','a little afraid','FEAR + -LESS = without fear.','A cloudless sky has no clouds.'],
+   ['Which sentence uses ITS or IT’S correctly?','The engine blew its whistle.','The engine blew it’s whistle.','Its time to leave.','Its a long tunnel.','ITS shows ownership. IT’S is short for IT IS.','Try saying IT IS in its place.'],
+   ['Which word is a CONJUNCTION?','because','quickly','tunnel','bright','BECAUSE joins two parts of a sentence.','Which word hooks two ideas together?'],
+   ['Who is telling the story if the narrator says "he," "she" and "they"?','a third-person narrator','a first-person narrator','the reader','the main character','A third-person narrator stands outside the story.','First person uses I and we.'],
+   ['"Maya checked the clock again. She tapped her foot and stared down the empty track." How does Maya most likely feel?','impatient','sleepy','proud','bored with trains','Checking the clock and tapping her foot are clues that she is tired of waiting.','What do you do when something is late?'],
+   ['What is the MAIN IDEA of a passage?','what it is mostly about','its first word','its longest sentence','a small detail','The main idea is the most important point, and the details support it.','If you had one sentence to sum it up, what would you say?'],
+   ['"The thunder growled at the hikers." What figurative language is this?','personification','a simile','a rhyme','a fact','Thunder is given an action that belongs to an animal or a person.','Does it use LIKE or AS? If not, what is thunder doing?'],
+   ['Which word is an ANTONYM (opposite) of ANCIENT?','modern','old','huge','dusty','ANCIENT means very old, and MODERN means of the present day.','Find a word for something new.'],
+   ['Which sentence has the comma in the right place?','We saw a hawk, a deer and a fox.','We saw, a hawk a deer and a fox.','We saw a hawk a deer, and, a fox.','We, saw a hawk a deer and a fox.','Commas separate the things in a list.','Where would you pause between the things in the list?'],
+   ['In a nonfiction book, where would you look to find the meaning of a hard word?','the glossary','the cover','the table of contents','the page number','A glossary lists important words and what they mean.','It works like a small dictionary at the back.'],
+   ['The root "graph" means write. What is an AUTOGRAPH?','a person’s own signature','a photo of a car','a map of a city','a loud sound','AUTO (self) + GRAPH (write) = something you write yourself.','What might you ask a famous person to sign?'],
+   ['Which sentence states an OPINION?','Steam engines are the best trains.','Steam engines burn fuel.','A mile is 5,280 feet.','Water boils when it gets hot enough.','BEST is a judgment. People can disagree with it.','Which one could two people argue about?'],
+   ['Choose the word that fits: "The bridge was so ___ that only one car could cross at a time."','narrow','narrate','neighbor','natural','NARROW means not wide.','What kind of bridge has room for only one car?'],
+   ['What does a story’s CONFLICT mean?','the problem the characters face','the place it happens','the last page','the title','The conflict is the struggle that drives the story.','What does the main character have to deal with?'],
+   ['Which verb fits? "Each of the engines ___ a number."','has','have','are','were','EACH is singular, so it takes HAS.','Read it as: Each one ___ a number.']
+  ],
+  Science:[
+   ['Which part of the body carries messages between the brain and the rest of the body?','the nerves','the bones','the skin','the lungs','Nerves send signals to and from the brain.','What tells your hand to pull back from something hot?'],
+   ['What does the heart do?','pumps blood through the body','breaks down food','holds up the body','takes in air','The heart is a muscle that pushes blood to every part of the body.','You can feel it work after you run.'],
+   ['Which energy change happens in a flashlight?','chemical energy to electrical energy to light','light to chemical energy','sound to heat to motion','motion to sound','The battery stores chemical energy. It becomes electricity, and then light.','Start with what is inside the battery.'],
+   ['Which of these is a RENEWABLE source of energy?','wind','coal','oil','natural gas','Wind does not run out. Coal, oil and gas take millions of years to form.','Which one will never be used up?'],
+   ['Fossils of sea shells are found high on a mountain. What does that tell us?','the area was once under water','shells can climb','the mountain is made of shells','people carried them there','The rock formed under a sea and was later pushed up.','Where do animals with shells live?'],
+   ['Why can we see the Moon?','it reflects light from the Sun','it makes its own light','it is on fire','it reflects light from the stars','The Moon has no light of its own. Sunlight bounces off it.','Is the Moon a light, or a mirror?'],
+   ['Which rock forms from layers of sand, mud and shells pressed together?','sedimentary rock','igneous rock','lava','metamorphic rock','Sediment settles in layers and slowly hardens into rock.','Think of the word SEDIMENT.'],
+   ['A ball rolling on a carpet stops sooner than one on ice. Why?','carpet makes more friction','carpet is heavier','ice pushes the ball','the carpet has no gravity','Friction slows things down, and rough surfaces make more of it.','Which surface rubs more?'],
+   ['What do you call animals that eat both plants and animals?','omnivores','herbivores','carnivores','producers','OMNI means all. Bears and people are omnivores.','OMNI means all.'],
+   ['A straw in a glass of water looks bent. What causes that?','light bends as it passes from water to air','the water melts the straw','the glass squeezes the straw','the straw is moving','The bending of light is called refraction.','Is it the straw that bends, or the light?'],
+   ['Which of these is a slow change to the land?','a river carving a canyon','an earthquake','a landslide','a volcano erupting','A canyon can take millions of years to form.','Which one takes the longest?'],
+   ['What does pitch tell you about a sound?','how high or low it is','how loud it is','how long it lasts','how far away it is','Fast vibrations make a high pitch and slow ones make a low pitch.','Compare a bird’s song and a tuba.'],
+   ['Which part of a plant makes seeds?','the flower','the root','the stem','the bark','Flowers make seeds after they are pollinated.','Bees visit this part.'],
+   ['Heat moves on its own from ___.','hotter things to colder things','colder things to hotter things','small things to big things','metal to wood only','Heat always flows from hot to cold until both are the same.','What happens to a warm cup in a cold room?'],
+   ['What do all magnets have?','a north pole and a south pole','a battery','a wire','a light','Every magnet has two poles. Opposite poles attract.','The two ends of a magnet have names.'],
+   ['Where does the energy in most food chains begin?','the Sun','the soil','the ocean','the top predator','Plants use sunlight to make food, and animals eat the plants.','What do plants need to make food?']
+  ],
+  'History & Geography':[
+   ['Which mountain range runs through the WESTERN United States, from New Mexico up into Canada?','the Rocky Mountains','the Appalachian Mountains','the Andes','the Alps','The Rockies run about 3,000 miles through western North America.','Railroads had to climb these to reach the Pacific.'],
+   ['What is the capital of Texas?','Austin','Houston','Dallas','San Antonio','Austin has been the capital of Texas since Texas became a state.','It is not the biggest city in Texas.'],
+   ['What is the capital of the United States?','Washington, D.C.','New York City','Philadelphia','Boston','Washington, D.C. became the seat of government in 1800.','It is named for the first president.'],
+   ['Which imaginary line circles the Earth halfway between the North and South Poles?','the Equator','the Prime Meridian','the Arctic Circle','the International Date Line','The Equator is at 0 degrees latitude.','It splits the globe into north and south.'],
+   ['Who were the first people to live in North America?','Native Americans','the Pilgrims','Spanish explorers','the Vikings','Native peoples lived here for many thousands of years before Europeans came.','Who was already here when the ships arrived?'],
+   ['Which group sailed on the Mayflower and landed at Plymouth in 1620?','the Pilgrims','the Romans','the forty-niners','the Inca','The Pilgrims came to what is now Massachusetts looking for religious freedom.','Think of the first Thanksgiving story.'],
+   ['What drew thousands of people to California in 1849?','gold','oil','silk','coal','The Gold Rush followed a gold find at Sutter’s Mill in 1848.','They were called forty-niners.'],
+   ['Which branch of the US government decides what laws mean?','the judicial branch','the legislative branch','the executive branch','the military','Courts, led by the Supreme Court, make up the judicial branch.','Judges work here.'],
+   ['Which branch of the US government is led by the president?','the executive branch','the legislative branch','the judicial branch','the local branch','The executive branch carries out the laws.','EXECUTE can mean to carry out.'],
+   ['How many states are in the United States?','50','48','52','13','Alaska and Hawaii became the 49th and 50th states in 1959.','Count the stars on the flag.'],
+   ['Which state is made up entirely of islands?','Hawaii','Florida','Alaska','Rhode Island','Hawaii is a chain of volcanic islands in the Pacific Ocean.','You cannot drive there from another state.'],
+   ['Which five lakes lie along the border between the United States and Canada?','the Great Lakes','the Finger Lakes','the Salt Lakes','the Swan Lakes','Lake Michigan is the only Great Lake completely inside the United States.','Their first letters spell HOMES.'],
+   ['Which invention let people send coded messages over wires in the 1840s?','the telegraph','the telephone','the radio','the computer','Samuel Morse helped develop the telegraph and Morse code.','It used dots and dashes.'],
+   ['What is a tax used for?','to pay for things like roads and schools','to buy the president a house','to pay store owners','to stop people from trading','Taxes pay for services that everyone shares.','Who pays for the road in front of your house?'],
+   ['Who led many enslaved people to freedom on the Underground Railroad?','Harriet Tubman','Betsy Ross','Clara Barton','Sacagawea','Harriet Tubman escaped slavery and went back again and again to lead others out.','The Underground Railroad had no tracks. She was one of its "conductors."'],
+   ['Which river did Lewis and Clark follow for the first part of their trip west?','the Missouri River','the Hudson River','the Colorado River','the Rio Grande','They left near St. Louis in 1804 and traveled up the Missouri River.','It shares its name with a state.']
+  ],
+  Reasoning:[
+   ['What comes next: 50, 45, 40, 35, ___?','30','25','34','40','Each number is 5 less: 35 - 5 = 30.','How much does it go down each time?'],
+   ['What comes next: 1, 4, 9, 16, ___?','25','20','24','32','These are square numbers: 5 x 5 = 25.','1 x 1, 2 x 2, 3 x 3, 4 x 4...'],
+   ['Conductor is to train as captain is to ___.','ship','road','station','ticket','A conductor is in charge of a train, and a captain is in charge of a ship.','What does a captain command?'],
+   ['Leaf is to tree as petal is to ___.','flower','rock','root','garden','A leaf is part of a tree, and a petal is part of a flower.','What are petals part of?'],
+   ['Which one does NOT belong: 12, 18, 25, 30?','25','12','18','30','25 is odd. The others are even.','Which of these can you split into two equal groups?'],
+   ['Ana, Ben and Cal each like a different color: red, blue or green. Ana does not like red or blue. Ben does not like red. What does Cal like?','red','blue','green','you cannot tell','Ana likes green, so Ben must like blue. That leaves red for Cal.','Start with Ana.'],
+   ['If today is Thursday, what day will it be in 10 days?','Sunday','Saturday','Monday','Thursday','7 days brings you back to Thursday, and 3 more is Sunday.','A week is 7 days. How many are left?'],
+   ['A pattern goes red, red, blue, red, red, blue. What color is the 12th one?','blue','red','green','you cannot tell','Every 3rd one is blue, and 12 is a multiple of 3.','Which spots are blue: 3rd, 6th...?'],
+   ['Some engines are red. All red engines are fast. What MUST be true?','some engines are fast','all engines are fast','no engines are slow','all fast things are red','The red engines are fast, so at least some engines are fast.','Only talk about the engines you know about.'],
+   ['A 20-foot rope is cut into 4 equal pieces. How many cuts are needed?','3','4','5','2','Each cut adds one more piece. 3 cuts make 4 pieces.','Draw a line and cut it.'],
+   ['Five friends each shake hands once with every other friend. How many handshakes are there?','10','20','5','25','4 + 3 + 2 + 1 = 10.','The first friend shakes 4 hands. The next has 3 left.'],
+   ['I am a number between 20 and 30. I am a multiple of 6 and a multiple of 8. What am I?','24','28','26','22','24 = 6 x 4 and 24 = 8 x 3.','Count by 8s.'],
+   ['The yard clock is 15 minutes fast. It says 4:10. What is the real time?','3:55','4:25','4:00','3:45','A fast clock shows a later time, so take away 15 minutes: 3:55.','Is the real time earlier or later than the clock?'],
+   ['What comes next: 2, 3, 5, 8, 12, ___?','17','16','15','20','The jumps are 1, 2, 3, 4 and then 5: 12 + 5 = 17.','Look at how big each jump is.'],
+   ['There are 3 shirts and 4 pairs of pants. How many different outfits can you make?','12','7','34','10','Each shirt goes with 4 pairs of pants: 3 x 4 = 12.','How many outfits can you make with one shirt?'],
+   ['If no freight cars are green, and Car 9 is green, then Car 9 is ___.','not a freight car','a freight car','empty','the last car','If it were a freight car, it could not be green.','Use the rule on Car 9.']
+  ]
+ },
+ 5:{
+  Reading:[
+   ['The prefix "inter-" means between. What does INTERSTATE mean?','between states','inside one state','under a state','against a state','INTER- (between) + STATE = between states.','An interstate highway goes from one state to another.'],
+   ['The root "spect" means look. What does INSPECT mean?','look at closely','build quickly','speak softly','write down','IN + SPECT = look into something closely.','Think of spectator and spectacles.'],
+   ['What is the purpose of a TOPIC SENTENCE?','to tell what the paragraph is about','to end the story','to list the sources','to ask the reader for help','The rest of the paragraph supports the topic sentence.','It is often the first sentence.'],
+   ['"I’ve told you a million times to close the gate!" What figurative language is this?','hyperbole','a simile','alliteration','onomatopoeia','Hyperbole is a big exaggeration used to make a point.','Was it really a million times?'],
+   ['Which sentence uses the PERFECT tense?','The crew has finished the job.','The crew finishes the job.','The crew will finish the job.','The crew is finishing the job.','HAS + a past participle makes the present perfect.','Look for HAS or HAVE with a past verb.'],
+   ['"The museum was packed, yet you could hear a pin drop." What does the sentence mean?','the crowd was very quiet','someone dropped a pin','the museum was empty','the museum was loud','HEAR A PIN DROP is an idiom for silence.','How quiet would it have to be to hear a pin?'],
+   ['Which text structure tells why something happened and what came of it?','cause and effect','compare and contrast','a sequence of steps','a description','Cause and effect links a reason to its result.','Look for the word WHY in the question.'],
+   ['Which word best completes the sentence? "The evidence was so ___ that nobody argued."','convincing','confusing','missing','careless','CONVINCING evidence makes people believe something.','Why would nobody argue?'],
+   ['What is the difference between a summary and an opinion?','a summary retells, and an opinion judges','a summary is longer than an opinion','an opinion uses only proven facts','there is no real difference','A good summary leaves your own judgment out.','Which one has your own feelings in it?'],
+   ['"Dad’s hands were as rough as sandpaper." What does the simile tell you?','his hands were scratchy','his hands were yellow','he was building a house','his hands were wet','Sandpaper is rough and scratchy, so his hands felt that way.','What does sandpaper feel like?'],
+   ['Which sentence uses quotation marks correctly?','"All aboard!" shouted Mia.','"All aboard! shouted Mia."','All aboard! "shouted Mia."','"All aboard!" "shouted Mia."','Only the words that Mia speaks go inside the marks.','Which words came out of her mouth?'],
+   ['In a play, what do STAGE DIRECTIONS do?','tell actors how to move or speak','list the prices of seats','give the audience a map','name the writer','They are often printed in italics or in parentheses.','Who needs directions on a stage?'],
+   ['Which word is a PREPOSITION in "The cat slept under the bench"?','under','cat','slept','bench','UNDER shows where the cat is in relation to the bench.','Which word tells the position?'],
+   ['What does the word RELUCTANT mean in "Omar was reluctant to jump into the icy lake"?','not eager','very excited','too young','well trained','Someone who is reluctant does not really want to do something.','Would you want to jump into an icy lake?'],
+   ['A narrator says, "I had no idea what was behind the door." What point of view is this?','first person','second person','third person','no point of view','I and MY signal a first-person narrator.','Look at the pronoun at the start.'],
+   ['Which pair of words are HOMOPHONES?','brake and break','train and track','fast and slow','big and large','Homophones sound the same but have different spellings and meanings.','Say each pair out loud.']
+  ],
+  Science:[
+   ['What are the three states of matter you see every day?','solid, liquid and gas','hot, warm and cold','rock, wood and metal','big, medium and small','Water can be all three: ice, water and water vapor.','Think of ice, water and steam.'],
+   ['Which planet is closest to the Sun?','Mercury','Venus','Earth','Mars','Mercury goes around the Sun in only 88 days.','It is also the smallest planet.'],
+   ['Which is the largest planet in our solar system?','Jupiter','Saturn','Earth','Neptune','More than 1,000 Earths could fit inside Jupiter.','It has a Great Red Spot.'],
+   ['How long does it take Earth to go around the Sun once?','about 365 days','about 24 hours','about 30 days','about 10 years','One trip around the Sun is one year.','What do you count from one birthday to the next?'],
+   ['Why do we have seasons?','Earth’s axis is tilted','Earth moves closer to the Sun in summer','the Sun gets hotter and cooler','clouds move north and south','The tilt points each half of the Earth toward the Sun for part of the year.','When it is summer in the US, it is winter in Australia. Why?'],
+   ['In a food web, what do DECOMPOSERS such as fungi and bacteria do?','break down dead material','hunt large animals','make food from sunlight','carry pollen','They return nutrients to the soil.','What happens to fallen leaves over time?'],
+   ['Which is an example of a PHYSICAL change?','cutting paper','burning wood','rusting iron','baking a cake','The paper is still paper. No new substance forms.','In which one is no new substance made?'],
+   ['Which is a sign that a CHEMICAL change has happened?','a gas forms and the mixture fizzes','a block is cut in half','ice melts','a rock gets wet','New bubbles of gas mean that a new substance formed.','Think of baking soda and vinegar.'],
+   ['You mix sand and iron filings. What is the easiest way to separate them?','use a magnet','use a magnifying glass','freeze them','shake them','Iron is magnetic, and sand is not.','What property does iron have that sand does not?'],
+   ['What is most of the air we breathe made of?','nitrogen','oxygen','carbon dioxide','helium','Air is about 78 percent nitrogen and 21 percent oxygen.','It is not the gas that our bodies use.'],
+   ['Which body system breaks down food?','the digestive system','the nervous system','the skeletal system','the respiratory system','It includes the stomach and the intestines.','Where does food go after you swallow it?'],
+   ['Where is most of Earth’s water found?','in the oceans','in rivers','in lakes','in clouds','About 97 percent of Earth’s water is salt water in the oceans.','Is most of it fresh or salty?'],
+   ['You kick a ball harder than before. What happens to its motion?','it speeds up more','it speeds up less','nothing changes','it loses mass','A bigger force on the same mass makes a bigger change in motion.','Compare a tap with a big kick.'],
+   ['In a fair test, how many things should you change at a time?','one','two','as many as you can','none','If you change only one thing, you know what caused the result.','How would you know which change made the difference?'],
+   ['Why do stars look so much smaller than the Sun?','they are much farther away','they are all smaller than the Sun','they are cold','they are part of the Moon','Many stars are bigger than the Sun, but they are extremely far away.','How does a truck look from very far away?'],
+   ['What do plants take in from the air to make food?','carbon dioxide','oxygen','nitrogen','hydrogen','Plants use carbon dioxide, water and sunlight in photosynthesis.','It is the gas that we breathe out.']
+  ],
+  'History & Geography':[
+   ['What did colonists protest at the Boston Tea Party in 1773?','a tax on tea','the price of land','a new railroad','a shortage of ships','They objected to being taxed without having a vote in Parliament.','Think of "no taxation without representation."'],
+   ['Who wrote most of the Declaration of Independence?','Thomas Jefferson','George Washington','Abraham Lincoln','Paul Revere','Jefferson wrote the first draft in June of 1776.','He later became the third president.'],
+   ['How many original colonies became the first states?','13','50','10','21','The 13 stripes on the flag stand for the original colonies.','Count the stripes on the flag.'],
+   ['What was the Civil War mainly fought over?','slavery and whether states could leave the Union','a tax on tea','control of Canada','gold in California','The war lasted from 1861 to 1865 and ended with slavery abolished.','What did the North and South disagree about most?'],
+   ['What did the Emancipation Proclamation of 1863 do?','declared enslaved people in the Confederate states free','ended the Revolutionary War','gave women the vote','bought Alaska','President Lincoln issued it during the Civil War.','To EMANCIPATE means to set free.'],
+   ['Which country did the American colonies fight in the Revolutionary War?','Great Britain','France','Spain','Mexico','France helped the Americans win.','Who ruled the colonies?'],
+   ['Which rights does the First Amendment protect?','freedom of speech, religion and the press','the right to vote at 18','the right to own a railroad','the right to a free house','It also protects the right to gather peacefully and to petition the government.','Think about speaking your mind.'],
+   ['How many US senators does each state have?','2','1','it depends on population','10','Every state gets 2 senators, so there are 100 in all.','50 states and 100 senators.'],
+   ['Which ocean is off the west coast of the United States?','the Pacific Ocean','the Atlantic Ocean','the Indian Ocean','the Arctic Ocean','California, Oregon and Washington are on the Pacific.','Lewis and Clark reached it in 1805.'],
+   ['Which country gave the Statue of Liberty to the United States?','France','England','Italy','Germany','It was dedicated in New York Harbor in 1886.','The Eiffel Tower is in this country.'],
+   ['What is an IMPORT?','a good brought in from another country','a good sold to another country','a tax on houses','a kind of ship','Exports go out and imports come in.','IM- sounds like IN.'],
+   ['Why did many settlers travel the Oregon Trail in the 1840s?','to find farmland in the West','to reach New York','to escape a flood','to build a canal','The trail ran about 2,000 miles from Missouri to Oregon.','What would a farming family be looking for?'],
+   ['Which waterway, finished in 1825, linked the Hudson River to Lake Erie?','the Erie Canal','the Panama Canal','the Suez Canal','the Mississippi River','The canal cut the cost of moving goods to and from New York.','Its name matches the lake.'],
+   ['What is the name for land that is almost surrounded by water, like Florida?','a peninsula','an island','a plateau','a canyon','PENINSULA comes from Latin words that mean almost an island.','It is attached to land on one side.'],
+   ['Which workers built much of the Central Pacific line through the Sierra Nevada mountains?','Chinese immigrants','British soldiers','Texas ranchers','Navy sailors','Thousands of Chinese workers cut the tunnels and laid the track.','Many of them came across the Pacific.'],
+   ['What does it mean to have a budget?','a plan for spending and saving money','a kind of bank','a tax on food','a loan from a friend','A budget helps you decide how to use the money you have.','You make one before you spend.']
+  ],
+  Reasoning:[
+   ['What comes next: 81, 27, 9, 3, ___?','1','0','2','6','Each number is divided by 3: 3 / 3 = 1.','How do you get from 81 to 27?'],
+   ['What comes next: 1, 1, 2, 3, 5, 8, ___?','13','11','10','16','Each number is the sum of the two before it: 5 + 8 = 13.','Add the last two numbers.'],
+   ['Thermometer is to temperature as clock is to ___.','time','hands','numbers','weather','A thermometer measures temperature, and a clock measures time.','What does a clock measure?'],
+   ['Author is to book as sculptor is to ___.','statue','paint','museum','chisel','An author makes a book, and a sculptor makes a statue.','What does each person make?'],
+   ['Which one does NOT belong: 2, 3, 5, 9?','9','2','3','5','9 = 3 x 3, so it is not prime. The others are.','Which one can be split into equal groups?'],
+   ['You flip a fair coin and get heads 3 times in a row. What is the chance of heads on the next flip?','1/2','1/8','0','1','The coin has no memory. Each flip is a new 1/2 chance.','Does the coin remember the other flips?'],
+   ['A train has an engine, 3 boxcars and a caboose. The caboose is last and the engine is first. How many ways can you order the 3 different boxcars?','6','3','9','27','3 x 2 x 1 = 6.','How many choices are there for the first spot? The second?'],
+   ['Every member of the band can read music. Rosa cannot read music. What MUST be true?','Rosa is not in the band','Rosa is in the band','Rosa plays drums','only band members read music','If she were in the band, she could read music.','What would be true if Rosa were in the band?'],
+   ['A bat and a ball cost $11 together. The bat costs $10 more than the ball. How much is the ball?','$0.50','$1.00','$1.50','$2.00','$0.50 + $10.50 = $11.00, and the difference is $10.','Try $1.00 first. Does the total work?'],
+   ['Four teams each play every other team once. How many games are played?','6','12','8','4','3 + 2 + 1 = 6.','The first team plays 3 games. Do not count any game twice.'],
+   ['A bag has 4 red marbles and 6 blue marbles. What is the chance of picking a red one?','2/5','2/3','1/4','3/5','4 out of 10 is 4/10, which equals 2/5.','How many marbles are there in all?'],
+   ['A number is multiplied by 3, and then 4 is added. The result is 25. What was the number?','7','9','6','8','25 - 4 = 21, and 21 / 3 = 7.','Work backward from 25.'],
+   ['Engine A is faster than B. C is slower than B. D is faster than A. Which one is the SLOWEST?','C','B','A','D','The order from fastest to slowest is D, A, B, C.','Put them in a line from fast to slow.'],
+   ['Two trains start 100 miles apart and head toward each other. One goes 20 mph and the other goes 30 mph. When do they meet?','in 2 hours','in 5 hours','in 1 hour','in 4 hours','Together they close 50 miles each hour: 100 / 50 = 2.','How many miles do they close in one hour?'],
+   ['Which number is missing: 4, 7, ___, 13, 16?','10','9','11','12','Add 3 each time: 7 + 3 = 10.','How far is it from 4 to 7? From 13 to 16?'],
+   ['Which statement is the OPPOSITE of "All of the cars are full"?','at least one car is not full','all of the cars are empty','most of the cars are full','no cars exist','One car that is not full is enough to make the first statement false.','What is the least it takes to prove it wrong?']
+  ]
+ },
+ 6:{
+  Reading:[
+   ['The root "bene" means good. What does BENEFICIAL mean?','helpful','harmful','beautiful','expensive','BENE- (good) gives us benefit and beneficial.','Think of the word BENEFIT.'],
+   ['Which sentence has correct subject-verb agreement?','The box of tools is heavy.','The box of tools are heavy.','The boxes of tools is heavy.','The box of tools were heavy.','The subject is BOX, not TOOLS, so the verb is IS.','Cover up "of tools" and read it again.'],
+   ['What does it mean to make an INFERENCE?','use clues to work out what is not stated','copy a sentence exactly','guess with no clues','read the last page first','An inference joins clues in the text with what you already know.','The author does not say it directly.'],
+   ['"The classroom was a zoo." What kind of figurative language is this?','a metaphor','a simile','a hyperlink','an idiom about animals','A metaphor says that one thing is another, without LIKE or AS.','Is there a LIKE or an AS?'],
+   ['Which transition word shows CONTRAST?','however','also','therefore','first','HOWEVER signals a turn to a different idea.','Which one means about the same as BUT?'],
+   ['Which transition shows a RESULT?','therefore','although','meanwhile','for example','THEREFORE means for that reason.','Which one could you swap with SO?'],
+   ['In "Lena gave her brother the map," what is the INDIRECT object?','her brother','the map','Lena','gave','The indirect object tells who receives the direct object.','To whom was the map given?'],
+   ['A character refuses help all through the story, then asks a friend for it at the end. What does this show?','the character has changed','the setting has changed','the narrator is unreliable','the plot has no conflict','Growth like this is called character development.','Compare the start with the end.'],
+   ['Which phrase is an example of ALLITERATION?','seven silver signals','a bright red caboose','as quick as lightning','the wind howled','The same first sound repeats: seven, silver, signals.','Listen to the first sound of each word.'],
+   ['What is the author’s purpose in a set of repair instructions?','to inform','to entertain','to persuade','to confuse','Instructions explain how to do something.','Is it telling a story, selling an idea or explaining?'],
+   ['Which sentence is a COMPLETE sentence?','The bell rang twice.','Ringing the bell twice.','Because the bell rang.','The bell on the engine.','It has a subject (bell) and a verb (rang) and is a full thought.','Which one can stand alone?'],
+   ['Which pronoun is correct? "The conductor handed the tickets to Sam and ___."','me','I','myself','mine','After TO, use the object form: to me.','Take out "Sam and" and read it again.'],
+   ['What does AMBIGUOUS mean in "His ambiguous answer left us confused"?','having more than one meaning','very loud','completely clear','spoken quickly','Something ambiguous can be understood in more than one way.','Why would the answer confuse people?'],
+   ['"A hush fell over the station as the last lamp went out." What MOOD does the sentence create?','quiet and still','joyful and loud','angry','silly','Words like HUSH and LAST LAMP make a calm, still feeling.','How would it feel to stand there?'],
+   ['Which source would be MOST reliable for a report on earthquakes?','a government geology website','an advertisement','a friend’s blog comment','a science fiction film','A government science agency checks its facts with experts.','Who has experts to check the facts?'],
+   ['Which word has a NEGATIVE connotation?','stingy','careful','thrifty','sensible','STINGY and THRIFTY both mean careful with money, but STINGY is an insult.','Which one would hurt someone’s feelings?']
+  ],
+  Science:[
+   ['What is the job of the cell MEMBRANE?','to control what goes in and out of the cell','to store genetic information','to make energy','to make proteins','The membrane works like a gate around the cell.','Think of a fence with a gate.'],
+   ['Where is DNA found in a plant or animal cell?','mostly in the nucleus','only in the cell wall','only in the membrane','in the air around it','The nucleus holds the cell’s genetic instructions.','It is often called the control center.'],
+   ['How does heat from the Sun reach Earth?','radiation','conduction','convection','evaporation','Radiation can travel through empty space.','There is no air or metal between the Sun and Earth.'],
+   ['What are the layers of the Earth, from outside to inside?','crust, mantle, outer core, inner core','core, crust, mantle, shell','mantle, crust, inner core, outer core','crust, core, mantle, center','The thin crust is on the outside and the solid inner core is at the center.','What do we walk on?'],
+   ['An object has a mass of 20 g and a volume of 10 mL. What is its DENSITY?','2 g/mL','200 g/mL','0.5 g/mL','30 g/mL','Density = mass / volume = 20 / 10 = 2.','Divide the mass by the volume.'],
+   ['Why does oil float on water?','it is less dense','it is heavier','it is hotter','it has more mass','Less dense liquids float on top of denser ones.','Compare the same amount of each.'],
+   ['What is the pH of a neutral liquid such as pure water?','7','0','14','1','Below 7 is an acid and above 7 is a base.','It is right in the middle of the scale from 0 to 14.'],
+   ['Which part of the atom has a NEGATIVE charge?','the electron','the proton','the neutron','the nucleus','Electrons are negative, protons are positive and neutrons have no charge.','It moves around the nucleus.'],
+   ['What do the lungs trade with the blood?','oxygen in and carbon dioxide out','nitrogen in and oxygen out','water in and sugar out','carbon dioxide in and oxygen out','This gas exchange happens in tiny air sacs called alveoli.','What do you breathe in to live?'],
+   ['During a LUNAR eclipse, what is between the Sun and the Moon?','the Earth','Mars','a cloud','another moon','Earth’s shadow falls on the Moon.','Whose shadow covers the Moon?'],
+   ['A speed of 60 miles per hour for 30 minutes covers how far?','30 miles','60 miles','2 miles','120 miles','Distance = speed x time = 60 x 0.5 = 30.','30 minutes is what part of an hour?'],
+   ['What happens at a DIVERGENT plate boundary?','the plates move apart','the plates push together','the plates slide past each other','the plates stop','New crust forms as magma rises in the gap.','DIVERGE means to separate.'],
+   ['Which is an ABIOTIC (nonliving) part of an ecosystem?','sunlight','moss','insects','bacteria','Abiotic factors include light, water, soil and temperature.','A- means NOT and BIO means LIFE.'],
+   ['What makes the wind blow?','the Sun heating Earth’s surface unevenly','the Moon pulling on trees','Earth’s magnetic field','waves in the ocean','Warm air rises and cooler air moves in to take its place.','What happens when some air is warmer than other air?'],
+   ['A species of moth became darker over many years as birds ate the lighter ones. What is this called?','natural selection','photosynthesis','migration','hibernation','Moths that were harder to see survived and passed on their color.','Nature is "picking" which ones survive.'],
+   ['In an experiment, what is the DEPENDENT variable?','what you measure','what you change','what you keep the same','your guess','It depends on what you change, which is the independent variable.','It depends on something else.']
+  ],
+  'History & Geography':[
+   ['What kind of writing did the ancient Egyptians use?','hieroglyphics','cuneiform','the alphabet we use','Morse code','Hieroglyphics used pictures and symbols.','It had pictures of birds, eyes and people.'],
+   ['Why were the pyramids of Egypt built?','as tombs for pharaohs','as grain markets','as forts','as schools','The Great Pyramid at Giza was built for the pharaoh Khufu.','They held mummies and treasure.'],
+   ['Which document helped scholars read Egyptian hieroglyphics?','the Rosetta Stone','the Magna Carta','the Code of Hammurabi','the Dead Sea Scrolls','It had the same text in three scripts, including Greek.','It is a stone named for the town where it was found.'],
+   ['What was the Code of Hammurabi?','one of the earliest written sets of laws','a secret spy language','a map of Babylon','a Greek poem','It was carved in stone in Babylon around 1750 BC.','What does a king write down so that people know the rules?'],
+   ['Which wall was built to help protect China from invaders in the north?','the Great Wall','Hadrian’s Wall','the Berlin Wall','the Western Wall','Different dynasties built and joined sections over many centuries.','Its name tells you that it is big.'],
+   ['Which ancient civilization began the Olympic Games?','the Greeks','the Romans','the Egyptians','the Chinese','The first recorded games were at Olympia in 776 BC.','Olympia is in this country.'],
+   ['What was the Roman Republic’s Senate?','a group of leaders who advised and governed','a kind of theater','a legion of soldiers','a temple','The US Senate takes its name from Rome’s.','The United States has one too.'],
+   ['Who was the first Roman emperor?','Augustus','Julius Caesar','Nero','Constantine','Augustus ruled from 27 BC, after the Republic fell.','The month of August is named for him.'],
+   ['Which continent has the most people?','Asia','Africa','Europe','South America','More than half of the world’s people live in Asia.','China and India are both there.'],
+   ['Which is the largest hot desert in the world?','the Sahara','the Gobi','the Mojave','the Atacama','The Sahara covers much of North Africa.','It is in Africa.'],
+   ['What is the highest mountain above sea level?','Mount Everest','Mount Kilimanjaro','Denali','Mont Blanc','Everest is about 29,032 feet above sea level.','It is in the Himalayas.'],
+   ['Which religion began in ancient India and teaches about karma and dharma?','Hinduism','Judaism','Islam','Christianity','Hinduism is one of the world’s oldest religions.','Most people in India practice it today.'],
+   ['Buddhism began with the teachings of which person?','Siddhartha Gautama','Confucius','Alexander the Great','Asoka','He is known as the Buddha, which means the awakened one.','He was a prince who gave up his palace.'],
+   ['What does the term BC (or BCE) mean on a timeline?','years counted back before year 1','the birth of a city','the Bronze Civilization','years after the year 1000','The numbers get smaller as you move toward year 1.','Is 500 BC earlier or later than 100 BC?'],
+   ['Why did early farming villages grow near rivers?','water for crops and rich soil','more snow','to be far from trade','to avoid fish','Floods left fertile soil, and rivers gave water and a way to travel.','What do crops need?'],
+   ['What is a MONARCHY?','rule by a king or queen','rule by the people’s vote','rule by priests','rule by soldiers','MONO means one and ARCH means ruler.','MONO- means one.']
+  ],
+  Reasoning:[
+   ['What comes next: 100, 99, 97, 94, 90, ___?','85','86','84','89','The drops are 1, 2, 3, 4 and then 5: 90 - 5 = 85.','How much does it drop each time?'],
+   ['What comes next: 2, 6, 18, 54, ___?','162','108','72','216','Multiply by 3 each time: 54 x 3 = 162.','How do you get from 2 to 6, and from 6 to 18?'],
+   ['Drought is to water as famine is to ___.','food','money','rain','people','A drought is a lack of water, and a famine is a lack of food.','What is missing during a famine?'],
+   ['Which one does NOT belong: isosceles, scalene, equilateral, parallel?','parallel','isosceles','scalene','equilateral','The other three are kinds of triangles.','Three of these describe triangles.'],
+   ['The average of three numbers is 10. Two of them are 8 and 9. What is the third?','13','10','11','12','The total must be 30, and 30 - 17 = 13.','What must all three numbers add up to?'],
+   ['A map scale says 1 inch = 25 miles. Two cities are 3.5 inches apart. How far is that?','87.5 miles','75 miles','28.5 miles','100 miles','3.5 x 25 = 87.5.','3 inches is 75 miles. What is half an inch?'],
+   ['If it snows, the plow runs. The plow did NOT run. What MUST be true?','it did not snow','it snowed','the plow is broken','it rained','If it had snowed, the plow would have run.','What would have happened if it had snowed?'],
+   ['If it snows, the plow runs. The plow DID run. What can you say for certain?','nothing for certain about the snow','it snowed','it did not snow','it will snow tomorrow','The plow could run for another reason, such as a test.','Could the plow run for any other reason?'],
+   ['Two dice are rolled. How many different ways can they add up to 7?','6','7','3','12','1+6, 2+5, 3+4, 4+3, 5+2 and 6+1.','List them. 1+6 and 6+1 are different.'],
+   ['A tank is 1/4 full. After 30 gallons are added it is 3/4 full. How much does it hold?','60 gallons','40 gallons','90 gallons','120 gallons','30 gallons fill half of the tank, so the whole tank is 60.','What fraction of the tank did the 30 gallons fill?'],
+   ['Three crews paint a bridge in 8 days. At the same rate, how long would six crews take?','4 days','16 days','6 days','2 days','Twice the crews need half the time.','Would more crews take more time or less?'],
+   ['Which number is in the wrong place: 3, 6, 9, 13, 15?','13','6','9','15','Counting by 3s goes 3, 6, 9, 12, 15.','Count by 3s.'],
+   ['Ali is twice as old as Bea. In 5 years the sum of their ages will be 40. How old is Bea now?','10','15','20','12','Now the sum is 30, and 2B + B = 30, so B = 10.','How old are they together right now?'],
+   ['How many squares of ANY size are in a 2 by 2 grid?','5','4','6','8','There are 4 small squares and 1 big one.','Do not forget the big one.'],
+   ['A clock’s hands are at 3:00. What angle do they make?','90 degrees','60 degrees','45 degrees','120 degrees','Each hour is 30 degrees, and 3 x 30 = 90.','It looks like the corner of a square.'],
+   ['Every widget is a gadget. Some gadgets are gizmos. Is a widget always a gizmo?','not always','yes, always','no, never','only if it is large','The gadgets that are gizmos might not be widgets, so we cannot be sure.','Draw circles inside circles.']
+  ]
+ },
+ 7:{
+  Reading:[
+   ['The root "mal" means bad. What does MALFUNCTION mean?','to work badly or fail','to work quickly','to work together','to stop on purpose','MAL- (bad) + FUNCTION = to work badly.','Think of malnutrition.'],
+   ['An appeal to the audience’s EMOTIONS is called ___.','pathos','logos','ethos','irony','PATHOS is the root of sympathy and empathy.','Think of the word SYMPATHY.'],
+   ['An appeal to the speaker’s CREDIBILITY or character is called ___.','ethos','pathos','logos','satire','ETHOS is related to the word ETHICS.','Why should we trust this person?'],
+   ['Which sentence uses a COLON correctly?','Bring three things: a lamp, a map and water.','Bring: a lamp, a map and water.','Bring three: things a lamp, a map and water.','Bring three things a lamp: a map and water.','What comes before a colon should be a complete sentence.','Read only the part before the colon.'],
+   ['"Oh great, another flat tire," said Dad. What kind of irony is this?','verbal irony','dramatic irony','situational irony','no irony','He says the opposite of what he means.','Does Dad really think it is great?'],
+   ['A fire station burns down. What kind of irony is this?','situational irony','verbal irony','dramatic irony','a metaphor','What happens is the opposite of what you would expect.','Is it something said, or something that happened?'],
+   ['What is the EXPOSITION of a story?','the opening that introduces the characters and setting','the most exciting moment','the final sentence','the villain’s plan','Exposition sets up the background before the conflict builds.','To EXPOSE is to show.'],
+   ['What is the CLIMAX of a story?','the turning point with the most tension','the introduction','the list of characters','the moral','Events rise to the climax, and then they fall toward the resolution.','Picture the top of a mountain.'],
+   ['"She was not unhappy with the result." What does the sentence suggest?','she was fairly pleased','she was very sad','she did not know the result','she was angry','Two negatives (not + unhappy) make a careful positive.','NOT and UN- cancel each other out.'],
+   ['Which word means "to make something seem less important than it is"?','minimize','maximize','emphasize','analyze','MINIMIZE shares a root with MINIMUM.','Which one is related to MINIMUM?'],
+   ['Which sentence uses parallel structure?','She likes hiking, fishing and reading.','She likes hiking, to fish and reading.','She likes to hike, fishing and books.','She likes hikes, fishing and to read.','All of the items in the list have the same form.','Do all three items match?'],
+   ['Why might an author use a FLASHBACK?','to show an earlier event that explains the present','to end the story quickly','to list the characters','to describe the future','A flashback interrupts the story to go back in time.','Which way in time does it go?'],
+   ['What does the word SKEPTICAL mean in "Skeptical of the ad, Dana checked the facts"?','doubtful','excited','careless','grateful','A skeptical person wants proof before believing something.','Why would she check the facts?'],
+   ['Which is the best paraphrase of "The committee postponed the vote"?','The group put off voting until later.','The group voted early.','The group canceled the committee.','The group lost the vote.','POSTPONE means to move to a later time.','POST- means after.'],
+   ['In an argument, what is EVIDENCE?','facts and examples that support a claim','the writer’s name','a question to the reader','the title','A claim without evidence is only an opinion.','What would convince a careful reader?'],
+   ['Which word correctly completes the sentence? "The new schedule will ___ every passenger."','affect','effect','effects','afect','AFFECT is usually the verb. EFFECT is usually the noun.','You need a verb here.']
+  ],
+  Science:[
+   ['Newton’s Third Law says that for every action there is ___.','an equal and opposite reaction','a larger reaction in the same direction','a change in the mass of the object','a delay before anything moves','A rocket pushes gas down, and the gas pushes the rocket up.','Think of pushing off a wall on skates.'],
+   ['What is the difference between SPEED and VELOCITY?','velocity includes direction','speed includes direction','velocity is always faster','there is no difference','60 mph is a speed. 60 mph north is a velocity.','Which one would tell you where a train is headed?'],
+   ['A 10-newton force moves a box 5 meters. How much WORK is done?','50 joules','15 joules','2 joules','500 joules','Work = force x distance = 10 x 5 = 50 joules.','Multiply the force by the distance.'],
+   ['Which simple machine is a ramp?','an inclined plane','a lever','a pulley','a wheel and axle','A ramp lets you use less force over a longer distance.','INCLINED means sloped.'],
+   ['Where does PHOTOSYNTHESIS take place in a plant cell?','the chloroplasts','the mitochondria','the nucleus','the cell wall','Chloroplasts hold green chlorophyll that captures light.','CHLORO- means green.'],
+   ['How many chromosomes does a typical human body cell have?','46','23','48','92','There are 23 pairs, with one of each pair from each parent.','23 pairs.'],
+   ['Two parents are both Tt, where T is dominant. What fraction of their offspring are expected to be tt?','1/4','1/2','3/4','0','The square gives TT, Tt, Tt and tt.','Draw a Punnett square.'],
+   ['What does a CATALYST do in a chemical reaction?','speeds it up without being used up','stops it','adds mass','cools it to freezing','Enzymes in your body are catalysts.','It is still there at the end.'],
+   ['How many atoms are in one molecule of water, H2O?','3','2','1','4','Two hydrogen atoms and one oxygen atom make 3.','The small 2 belongs to the H.'],
+   ['Which blood cells help fight infection?','white blood cells','red blood cells','platelets','nerve cells','Red cells carry oxygen, and platelets help blood clot.','Red ones carry oxygen, so it is not those.'],
+   ['What does the law of conservation of energy say?','energy changes form but is not created or destroyed','energy is made by engines','energy always runs out','energy can only be heat','A steam engine changes chemical energy into heat and then into motion.','Where does the energy in the coal go?'],
+   ['Which layer of rock is usually the OLDEST in an undisturbed cliff?','the bottom layer','the top layer','the middle layer','they are all the same age','New layers settle on top of older ones.','Which layer was put down first?'],
+   ['What happens to the volume of a gas in a sealed balloon when it warms up?','it increases','it decreases','it stays the same','it becomes zero','Faster particles push outward harder.','What do the particles do when they get warmer?'],
+   ['A wave’s FREQUENCY tells you ___.','how many waves pass each second','how tall the wave is','how far it has traveled','what color the source is','Frequency is measured in hertz.','FREQUENT means often.'],
+   ['In the symbiosis between bees and flowers, both benefit. What is this called?','mutualism','parasitism','competition','predation','The bee gets food, and the flower gets pollinated.','MUTUAL means shared by both.'],
+   ['What is the role of a CONTROL group in an experiment?','a comparison that does not get the treatment','the group with the best results','the group that sets the rules','the largest group','It shows what happens without the change being tested.','How would you know the treatment did anything?']
+  ],
+  'History & Geography':[
+   ['What was the Magna Carta of 1215?','a document that limited the English king’s power','a map of the New World','a peace treaty with France','a list of saints','It said that even the king had to follow the law.','It means Great Charter.'],
+   ['What was the Black Death?','a plague that swept across Europe','a long war between England and France','a famine that struck Egypt','a fleet of pirate ships','It reached Europe in 1347 and spread along trade routes.','It was a disease.'],
+   ['Which empire did Genghis Khan found?','the Mongol Empire','the Ottoman Empire','the Roman Empire','the Aztec Empire','It became the largest connected land empire in history.','His riders came from the grasslands of Asia.'],
+   ['Which civilization built Machu Picchu in the Andes?','the Inca','the Aztec','the Maya','the Olmec','The Inca ruled a huge empire along the west coast of South America.','The Andes are in South America.'],
+   ['Which city was the Aztec capital, built on an island in a lake?','Tenochtitlan','Cusco','Tikal','Cahokia','Mexico City stands there today.','It was in what is now Mexico City.'],
+   ['Which kingdom became rich from trading gold and salt across the Sahara?','Mali','Sparta','Babylon','Prussia','Its ruler Mansa Musa was famous for his wealth.','Mansa Musa ruled it.'],
+   ['What did Martin Luther’s Ninety-Five Theses of 1517 help begin?','the Protestant Reformation','the Crusades','the French Revolution','the Renaissance','Luther criticized the selling of indulgences by the Church.','He wanted to REFORM the Church.'],
+   ['What was the Columbian Exchange?','the spread of plants, animals and diseases across the Atlantic','a stock market where explorers traded shares','a peace treaty between Spain and Portugal','a yearly trade fair held in Mexico City','Potatoes and corn went to Europe, and horses and wheat came to the Americas.','What crossed the ocean after 1492?'],
+   ['Who developed a model with the SUN at the center of the solar system in the 1500s?','Copernicus','Ptolemy','Aristotle','Columbus','Galileo later gathered evidence for it with a telescope.','He was a Polish astronomer.'],
+   ['What is a CONSTITUTIONAL MONARCHY?','a government where a king or queen’s power is limited by law','rule by one person with no limits','a government with no leader','rule by the army','The United Kingdom is one today.','What does a constitution do to a ruler’s power?'],
+   ['Which idea did John Locke argue for?','people have natural rights to life, liberty and property','kings rule because God chose them','only landowners are people','governments should have no laws','His ideas shaped the Declaration of Independence.','It sounds like a line in the Declaration.'],
+   ['What usually happens to the PRICE of a good when supply goes up and demand stays the same?','it falls','it rises','it stays the same','it doubles','Sellers lower prices to sell the extra goods.','What does a store do with too many of something?'],
+   ['What did James Watt improve in the 1760s and 1770s?','the steam engine','the printing press','the telescope','the cotton gin','His separate condenser made the engine use far less fuel.','His name is on light bulbs as a unit of power.'],
+   ['Which country is also a continent?','Australia','Greenland','India','Brazil','Australia is the smallest continent.','Kangaroos live there.'],
+   ['Which strait separates Europe from Africa at the mouth of the Mediterranean?','the Strait of Gibraltar','the Bering Strait','the English Channel','the Strait of Magellan','It is only about 9 miles wide at its narrowest point.','It is by southern Spain.'],
+   ['What was the feudal lord’s duty to his vassals?','to give them land and protection','to teach them to read','to pay them wages in gold','to give them a vote','In return, vassals owed loyalty and military service.','What did knights get for their service?']
+  ],
+  Reasoning:[
+   ['What comes next: 1, 8, 27, 64, ___?','125','100','81','128','These are cubes: 5 x 5 x 5 = 125.','1 x 1 x 1, 2 x 2 x 2...'],
+   ['What comes next: 5, 10, 9, 18, 17, 34, ___?','33','68','35','32','The pattern is double, then subtract 1: 34 - 1 = 33.','There are two steps that take turns.'],
+   ['A shirt costs $40. It is marked down 25 percent, and then another 10 percent off the new price. What is the final price?','$27','$26','$30','$24','$40 becomes $30, and 10 percent off $30 is $27.','Do one discount at a time.'],
+   ['A price goes up 50 percent and then down 50 percent. Compared with the start, it is now ___.','lower','the same','higher','zero','$100 becomes $150, and half of that is $75.','Try it with $100.'],
+   ['A train is 200 meters long and moves at 20 meters per second. How long does it take to pass a signal?','10 seconds','20 seconds','5 seconds','100 seconds','200 / 20 = 10.','The whole train has to go by.'],
+   ['A 200-meter train moving at 20 meters per second crosses a 300-meter bridge. How long until ALL of it is across?','25 seconds','15 seconds','10 seconds','30 seconds','It must travel 300 + 200 = 500 meters, and 500 / 20 = 25.','How far does the front go before the back is off?'],
+   ['Which conclusion is VALID? "No reptiles have fur. All snakes are reptiles."','no snakes have fur','all reptiles are snakes','some snakes have fur','all animals without fur are snakes','Snakes are reptiles, so the rule covers them.','Put snakes inside the reptile circle.'],
+   ['"Every time I wash the car, it rains. So washing the car causes rain." What is wrong with this argument?','two things happening together does not prove one causes the other','the car is not real','rain cannot be measured','nothing is wrong','Correlation is not causation.','Can a wash really change the weather?'],
+   ['How many diagonals does a pentagon have?','5','10','3','8','Each corner connects to 2 corners that are not next to it: 5 x 2 / 2 = 5.','Draw one. It makes a star.'],
+   ['In a class of 30, 18 play soccer, 15 play chess and 8 play both. How many play NEITHER?','5','3','8','7','18 + 15 - 8 = 25, and 30 - 25 = 5.','Do not count the kids who play both twice.'],
+   ['A code turns CAT into DBU. What does it turn DOG into?','EPH','CNF','FQI','EOH','Each letter moves forward one place.','How do you get from C to D, and from A to B?'],
+   ['A bag has 3 red and 2 blue marbles. You take two without putting any back. What is the chance that both are red?','3/10','9/25','3/5','1/3','3/5 x 2/4 = 6/20 = 3/10.','After the first red one, how many are left?'],
+   ['If 5 machines make 5 parts in 5 minutes, how long do 100 machines take to make 100 parts?','5 minutes','100 minutes','20 minutes','1 minute','Each machine makes one part in 5 minutes.','How long does ONE machine take to make one part?'],
+   ['The sum of two numbers is 20 and their difference is 6. What is the LARGER number?','13','14','10','7','13 + 7 = 20 and 13 - 7 = 6.','Half of 20 is 10. Move the same amount up and down.'],
+   ['Which number does NOT belong: 121, 144, 150, 169?','150','121','144','169','121, 144 and 169 are perfect squares.','11 x 11 = 121.'],
+   ['Hypothesis is to experiment as claim is to ___.','evidence','title','opinion','author','An experiment tests a hypothesis, and evidence supports or tests a claim.','What do you use to back up a claim?']
+  ]
+ }
+};
+for(const g in K8_MORE) for(const s in K8_MORE[g]) K8_BANKS[g][s].push(...K8_MORE[g][s]);
 function makeK8Q(g,subj){
   if(subj==='Bible'){ const q=finishQ(QK.bible(2),'bible'); q.subject='Bible'; q.lvl=g; trimChoices(q); return q; }
   if(g===8){
@@ -9502,7 +10013,7 @@ let drag=null, vtT=0;
 function menuShow(on){ if(on&&(G.menu||LIM.locked||shopOpen||G.busy)) return; const m=$('moreMenu'); $('moreBtn').setAttribute('aria-expanded',String(on)); if(m.hidden===!on) return; m.hidden=!on; if(on){ letGo(); m.scrollTop=0; $('bRev').disabled=Math.abs(G.v)>=.4; $('bRev').textContent=G.dir>0?'Reverse':'Forward'; } }
 function viewTag(){ const t=$('viewTag'); if(!t.firstChild){ const b=document.createElement('b'); t.append(b); for(let i=0;i<VIEWS.length;i++) t.append(document.createElement('i')); }
   t.firstChild.textContent=VIEWS[viewI].n+' view'; for(let i=0;i<VIEWS.length;i++) t.children[i+1].className=i===viewI?'on':''; t.classList.add('show'); clearTimeout(vtT); vtT=setTimeout(()=>t.classList.remove('show'),1400); }
-canvas.addEventListener('pointerdown',e=>{ if(!$('moreMenu').hidden){ menuShow(false); drag=null; return; } if(drag){ drag=null; return; } drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mouse:e.pointerType==='mouse'}; });
+canvas.addEventListener('pointerdown',e=>{ if(photoOn) return; if(!$('moreMenu').hidden){ menuShow(false); drag=null; return; } if(drag){ drag=null; return; } drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mouse:e.pointerType==='mouse'}; });
 canvas.addEventListener('pointerup',e=>{ const d=drag; if(!d||d.id!==e.pointerId) return; drag=null; const dx=e.clientX-d.x, dy=e.clientY-d.y;
   if(Math.abs(dx)>=36&&Math.abs(dx)>Math.abs(dy)*1.3){ nextView(dx<0?1:-1); hapt(6); } else if(Math.hypot(dx,dy)<14&&performance.now()-d.t<450){ nextView(1); if(!d.mouse) hapt(6); } });
 canvas.addEventListener('pointercancel',()=>{ drag=null; });
@@ -9676,8 +10187,18 @@ function emit(x,y,z,k,vx,vy,vz,dark){ const p=smoke[smokeI++%smoke.length]; stac
   }
 }
 const FW_Q=[];
+/* Fireworks: ten shells of sparks in one draw call. The graphics card works out where each spark is from its age, so a burst costs the game loop nothing after it goes off. */
+const SHELL={N:10,M:150,T:4,i:0,t:0,end:0};
+{ const {N,M,T:K}=SHELL, n=N*M*K, dir=new Float32Array(n*3), org=new Float32Array(n*4), col=new Float32Array(n*4), g=new T.BufferGeometry(); org.fill(-99);
+  for(let s=0;s<N;s++) for(let m=0;m<M;m++){ const y=1-2*(m+.5)/M, a=m*2.39996+s, q=Math.sqrt(1-y*y), j=.86+.14*Math.sin(m*12.9+s*4.1); for(let k=0;k<K;k++){ const i=(s*M+m)*K+k; dir[i*3]=Math.cos(a)*q*j; dir[i*3+1]=y*j; dir[i*3+2]=Math.sin(a)*q*j; col[i*4+3]=k; } }
+  g.setAttribute('position',new T.BufferAttribute(dir,3)); g.setAttribute('org',SHELL.org=new T.BufferAttribute(org,4)); g.setAttribute('tint',SHELL.col=new T.BufferAttribute(col,4));
+  SHELL.mat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uT:{value:0},uPx:{value:600}},
+    vertexShader:'attribute vec4 org,tint; uniform float uT,uPx; varying vec3 vC; void main(){ float k=tint.w, age=uT-org.w-k*.055, life=2.1; if(age<0.0||age>life||org.w<-50.0){ gl_Position=vec4(2.0,2.0,2.0,1.0); gl_PointSize=0.0; return; } float u=age/life, d=(1.0-exp(-2.3*age))*12.5; vec3 p=org.xyz+position*d; p.y-=1.5*age*age; vec4 mv=viewMatrix*vec4(p,1.0); float tw=.72+.28*sin(age*38.0+position.x*90.0+position.z*70.0); float a=(1.0-u*u)*(1.0-k*.21)*mix(1.0,tw,smoothstep(.45,.8,u)); vC=mix(vec3(1.0),tint.rgb,smoothstep(.0,.16,u)+.0)*a; gl_PointSize=clamp(uPx*(.62-.1*k)/max(1.0,-mv.z),2.0,uPx*.03); gl_Position=projectionMatrix*mv; }',
+    fragmentShader:'varying vec3 vC; void main(){ float d=length(gl_PointCoord-.5)*2.0, c=smoothstep(1.0,.0,d); gl_FragColor=vec4(vC*c*1.5,1.0); }'});
+  const p=SHELL.pts=new T.Points(g,SHELL.mat); p.frustumCulled=false; p.visible=false; p.renderOrder=3; scene.add(p); }
+function shellBurst(x,y,z,hex){ const {M,T:K,org,col}=SHELL, s=SHELL.i++%SHELL.N, c=new T.Color(hex), two=s%3===2; for(let i=s*M*K;i<(s+1)*M*K;i++){ org.array[i*4]=x; org.array[i*4+1]=y; org.array[i*4+2]=z; org.array[i*4+3]=SHELL.t; const w=two&&(i/K|0)%2===0; col.array[i*4]=w?1:c.r; col.array[i*4+1]=w?.86:c.g; col.array[i*4+2]=w?.55:c.b; } org.needsUpdate=col.needsUpdate=true; SHELL.end=SHELL.t+2.4; SHELL.pts.visible=true; }
 function launchFireworks(count){ const n=count||5, pals=[0xff3b5c,0xffd426,0x2ee6ff,0x64ff59,0xd06bff,0xff8624];
-  for(let i=0;i<n;i++){ const d=i*.24+Math.random()*.12; FW_Q.push({t:d,ox:(Math.random()-.5)*22,oy:12+Math.random()*9,oz:(Math.random()-.5)*22,col:pals[i%pals.length]}); playFireworkPop(d); } }
+  for(let i=0;i<n;i++){ const d=i*.34+Math.random()*.12; FW_Q.push({t:d,ox:(Math.random()-.5)*2,oy:20+Math.random()*13,oz:34+Math.random()*16,col:pals[i%pals.length]}); playFireworkPop(d); } }
 /* Shadow throttle: only redraw when real scene geometry moved, capped at 30Hz while driving at 60 FPS, and never forced every frame just for waving flags or parked jitter. */
 let shSig=0, shN=0, shSkip=0;
 function shadowTick(){
@@ -9943,9 +10464,9 @@ function step(dt){
   hornWas=hornNow;
   // 8. Kid Adventure Extras: 3D Sky Fireworks, Mooing Cows, Waving Brontosaurus, Red Biplane, Breaching Whale, Erupting Volcano!
   for(let i=FW_Q.length-1;i>=0;i--){ const fw=FW_Q[i]; fw.t-=dt; if(fw.t<=0){ FW_Q.splice(i,1);
-    const fx=loco.position.x+fw.ox, fy=loco.position.y+fw.oy, fz=loco.position.z+fw.oz;
-    for(let k=0;k<22;k++){ const a=k/22*PI*2, el=(Math.random()-.35)*1.4, spd=6+Math.random()*9;
-      emitW(fx,fy,fz,FWORK,Math.cos(a)*Math.cos(el)*spd,Math.sin(el)*spd+3.2,Math.sin(a)*Math.cos(el)*spd,.85,k%4===0?0xffffff:fw.col); } } }
+    camera.getWorldDirection(tmp); const h=Math.hypot(tmp.x,tmp.z)||1, ax=tmp.x/h, az=tmp.z/h, wide=Math.min(30,16*camera.aspect+4), fx=loco.position.x+ax*fw.oz-az*fw.ox*wide, fy=loco.position.y+fw.oy, fz=loco.position.z+az*fw.oz+ax*fw.ox*wide;   /* behind the train from wherever you are looking, so a burst reads as a burst */
+    shellBurst(fx,fy,fz,fw.col); } }
+  if(SHELL.pts.visible){ SHELL.t+=dt; SHELL.mat.uniforms.uT.value=SHELL.t; SHELL.mat.uniforms.uPx.value=canvas.height*.5/Math.tan(camera.fov*PI/360); if(SHELL.t>SHELL.end) SHELL.pts.visible=false; }
   { KID_FX.reactCD=Math.max(0,KID_FX.reactCD-dt);
     const onMain=!BR.on&&!MT.on, blowK=hornNow&&!locked;
     // Cows in pasture (s=310): moo & hop + 5 XP!
@@ -9993,10 +10514,11 @@ function step(dt){
     scene.fog.density=Math.min(lerp(scfg.fogD,.0105,m),G.fp?1:.42/Math.max(1,cam.dist))+tun*.0045;
     scene.fog.color.setRGB(lerp(horizon.r,.9,m)*(1-tun*.85),lerp(horizon.g,.92,m)*(1-tun*.85),lerp(horizon.b,.94,m)*(1-tun*.85));
     CLOUD.on=Math.hypot(camera.position.x-CLOUD.x,camera.position.z-CLOUD.z)<1500; }
+  holTick(dt);
   sky.position.copy(camera.position);
   if(SKY.stars.visible){ SKY.stars.position.copy(camera.position); SKY.moon.position.set(camera.position.x+1600,camera.position.y+1150,camera.position.z+1500); SKY.moon.lookAt(camera.position); }
   /* Texel-snap the shadow target to 1m grid increments so shadows never shimmer when moving. */
-  frame(G.s-(isSteam?42:34),F); sun.target.position.set(Math.round(F.p.x),Math.round(F.p.y),Math.round(F.p.z)); sun.position.copy(sun.target.position).addScaledVector(sunDir,280);
+  frame(G.s-(isSteam?42:34),F); sun.target.position.set(Math.round(F.p.x),Math.round(F.p.y),Math.round(F.p.z)); sun.position.copy(sun.target.position).addScaledVector(lightDir,280);
   updateAudio(dt); updateHUD(); if(G.started) updateMiniMap(dt);
   saveT+=dt; if(saveT>5){ saveT=0; if(G.started&&!G.busy&&!shopOpen) saveGame(); }
 }
@@ -10013,10 +10535,10 @@ try{ (function(){ const gl2=renderer.capabilities.isWebGL2;
   const mBlur=mat('uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c=texture2D(t,vUv).rgb*.227; c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316; c+=(texture2D(t,vUv+d*3.231).rgb+texture2D(t,vUv-d*3.231).rgb)*.07; gl_FragColor=vec4(c,1.0); }',{t:{value:null},d:{value:new T.Vector2()}});
   const mFinal=mat(['uniform sampler2D t; uniform sampler2D bl; uniform vec2 res; uniform float time; varying vec2 vUv;',
     'void main(){ vec3 c=texture2D(t,vUv).rgb+texture2D(bl,vUv).rgb*.5;',
-    ' float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,.94);',
+    ' float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,1.07);',
     ' c=mix(c,c*c*(3.0-2.0*c),.2);',
     ' c+=vec3(-.010,.0,.014)*(1.0-l)+vec3(.016,.005,-.012)*l;',
-    ' vec2 q=vUv-.5; c*=1.0-dot(q,q)*.42;',
+    ' vec2 q=vUv-.5; c*=1.0-dot(q,q)*.3;',
     ' c+=(fract(sin(dot(vUv*res+time,vec2(12.9898,78.233)))*43758.5453)-.5)*.011;',
     ' gl_FragColor=vec4(clamp(c,0.0,1.0),1.0); }'].join('\n'),{t:{value:null},bl:{value:null},res:{value:new T.Vector2()},time:{value:0}});
   const pass=(m,target)=>{ quad.material=m; renderer.setRenderTarget(target); renderer.render(qs,qc); };
@@ -10059,7 +10581,7 @@ function limitShow(){ const el=$('lockIn'); el.textContent=LIM.entry.replace('-'
 /* Unlock problem: a two-digit number times a one-digit number. Too hard for a young child, quick for an adult by hand. Typed answer, no choices to guess from. */
 function limitProblem(){ let a=ri(12,29), b=ri(3,9); if(a%10===0) a+=ri(1,9); if(a===LIM.a&&b===LIM.b) b=b<9?b+1:3; LIM.a=a; LIM.b=b;
   LIM.ans=a*b; LIM.entry=''; $('lockQ').textContent=(Math.random()<.5?a+' × '+b:b+' × '+a)+' = ?'; $('lockNote').textContent=''; limitShow(); }
-function limitLock(){ menuShow(false); tellClose(); if(LIM.gift) giftClose(); lockDefault(); minsView(false); LIM.locked=true; LIM.used=LIMIT_S; limitSave(); letGo(); drag=null;
+function limitLock(){ photoClose(); menuShow(false); tellClose(); if(LIM.gift) giftClose(); lockDefault(); minsView(false); LIM.locked=true; LIM.used=LIMIT_S; limitSave(); letGo(); drag=null;
   try{ if(canSpeak) speechSynthesis.cancel(); }catch(_){}
   if(A) A.master.gain.setTargetAtTime(0,AC.currentTime,.3); audioPark(); musicTick();
   if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
@@ -10146,12 +10668,12 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden){ letGo();
 addEventListener('pagehide',()=>{ try{ saveGame(); }catch(_){} });
 const FRAME_MS=1000/30;   // at 30 a second, frames that arrive sooner are skipped; at 60 only frames that arrive much too soon are (a 120 Hz screen)
 function loop(now){ requestAnimationFrame(loop); if(glLost){ last=now; return; } const gap=now-last;
-  const idle=(Math.abs(G.v)<.08&&!input.power&&!G.anim&&!cam.free&&!shopOpen);
+  const idle=(Math.abs(G.v)<.08&&!input.power&&!G.anim&&!cam.free&&!shopOpen&&!photoOn);
   const effHz=(PERF.hz===60&&!idle)?60:30;
   if(gap<(effHz===60?12:FRAME_MS-2)) return;
   const dt=Math.max(0,Math.min(.05,gap/1000)); if(!(H.pauseClock&&document.body.classList.contains('quizzing'))) limitTick(Math.min(1,gap/1000));
   const veiled=document.body.classList.contains('quizzing')||LIM.locked||!!G.menu; if(!veiled&&!idle) perfTick(gap/1000); last=now; const w0=performance.now();
-  try{ resize(); step(dt); if(!veiled) draw(); else if((veilT+=gap)>=10*FRAME_MS-4){ veilT=0; draw(); } if(loopErr){ loopErr=0; glNote(''); } }
+  try{ resize(); if(photoOn) photoStep(dt); else step(dt); if(!veiled) draw(); else if((veilT+=gap)>=10*FRAME_MS-4){ veilT=0; draw(); } if(loopErr){ loopErr=0; glNote(''); } }
   catch(e){ if(++loopErr===1){ try{ console.error('frame skipped:',e&&e.stack||e); }catch(_){} } if(loopErr===150){ try{ saveGame(); }catch(_){} glNote('Something went wrong with the picture. Your game is saved.',true); } }
   PERF.work+=(performance.now()-w0-PERF.work)*.05; }
 window.__game={SIGNALS,WHIS,H,syncPad,RAIL_FACTS,get glLost(){return glLost},get loopErr(){return loopErr},MT,PERF,renderer,BR,terrainH,LIM,get LIMIT_S(){return LIMIT_S},limitTick,lofi:LOFI_API,audio:()=>A&&{state:AC.state,keys:Object.keys(A).length,clack:A.clackBuf.duration,joint:A.joint},G,ST,cam,input,L,P,LOCOS,LOCO_META,caboose,cars,ensureLoco,addXP,setView,makeQ,QK,openQuiz,step,saveGame,applyLook,steam,answer,SKY,setSky,CROSSINGS,TUNNEL,AI_TRAIN,WILDLIFE,craneRig,launchFireworks,KID_FX,openTrainPick,closeTrainPick,cycleLoco,IXL,frame,framePass};
@@ -10457,6 +10979,105 @@ P.log=lgFresh();
   animDone=function(type){ if(type==='unload'&&P.log){ const si=clamp(G.target|0,0,ST.length-1); P.log.del[si]=(P.log.del[si]|0)+1; if(!P.log.sky.includes(SKY.mode)) P.log.sky.push(SKY.mode); } return anim0(type); }; }
 Object.assign(window.__game,{bpOpen,bpClose,bpShow,lgOpen,lgClose,lgTick,lgRender,lgFresh,lgClean,STAMPS,ST_STAMPS,BPS,animDone,GRADES,setGrade,gradeInfo});
 /* ====================== end of LEARN ====================== */
+/* ====================== HOLIDAY LIGHTS ======================
+   Strings of coloured bulbs on the engine, the cars, the caboose and the five stations. They come on by themselves from December 1 to January 6, and the menu has a switch for any time of year.
+   A string has to fit every engine in the shop, so nothing is placed by hand: each engine's own triangles are cut every half metre, and each bulb sits on the outermost point of that slice. */
+const HOL={on:false,groups:[],t:0,mat:null,world:null,season(d){ d=d||new Date(); const m=d.getMonth(), n=d.getDate(); return m===11||(m===0&&n<=6); }};
+const HOL_PAL=[[1,.12,.08],[.1,.95,.28],[.14,.42,1],[1,.62,.08],[1,.2,.62]], HOL_WARM=[1,.76,.38];
+HOL.mat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
+  uniforms:{uT:{value:0},uPx:{value:600},uGlow:{value:.5},uTw:{value:1}},
+  vertexShader:['attribute vec4 bulb; uniform float uT,uPx,uTw; varying vec3 vC; varying float vA;','void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); float px=uPx*bulb.w*1.15/max(.5,-mv.z); vA=clamp(px/3.0,.25,1.0); gl_PointSize=clamp(px,3.0,uPx*.085);',
+    ' float f=fract(sin(dot(position.xz+position.y,vec2(12.98,78.23)))*4375.5); vC=bulb.rgb*(1.0-uTw*.55*smoothstep(.35,.95,sin(uT*(1.1+f*1.7)+f*40.0)));',
+    ' vec4 p=projectionMatrix*mv, q=projectionMatrix*(mv+vec4(0.0,0.0,.3,0.0)); gl_Position=vec4(p.xy,q.z/q.w*p.w,p.w); }'].join('\n'),
+  fragmentShader:['uniform float uGlow; varying vec3 vC; varying float vA;','void main(){ float d=length(gl_PointCoord-.5)*2.0; if(d>1.0) discard; float core=1.0-smoothstep(.13,.2,d), hot=1.0-smoothstep(0.0,.12,d), halo=pow(1.0-d,2.6)*uGlow;',
+    ' gl_FragColor=vec4((vC*(core+halo)+vec3(.75)*hot*(.4+.6*max(vC.r,max(vC.g,vC.b))))*vA,core*vA); }'].join('\n')});
+function holPoints(list,parent){ const n=list.length, p=new Float32Array(n*3), b=new Float32Array(n*4), g=new T.BufferGeometry(); list.forEach((q,i)=>{ p.set(q.p,i*3); b.set(q.c,i*4); b[i*4+3]=q.s||1; });
+  g.setAttribute('position',new T.BufferAttribute(p,3)); g.setAttribute('bulb',new T.BufferAttribute(b,4)); const m=new T.Points(g,HOL.mat); m.renderOrder=2; m.userData.hol=1; m.visible=HOL.on; parent.add(m); HOL.groups.push(m); return m; }
+/* the outline of an engine: for every slice, how far out its skin is at a few angles above the horizontal, on both sides; and the flattest round patch on its nose for the wreath */
+function holOutline(root,step,angs){ root.updateMatrixWorld(true); const inv=new T.Matrix4().copy(root.matrixWorld).invert(), mx=new T.Matrix4(), tris=[], v=new V3(); let x0=1e9,x1=-1e9,top=0; const ud=root.userData;
+  const walk=o=>{ if(!o.visible&&o!==root||o===ud.flags||o===ud.fpOnly||o===DRV||o.userData.hol||(ud.beams&&ud.beams.includes(o))) return;
+    if(o.isMesh&&!o.isInstancedMesh&&o.geometry&&o.geometry.attributes.position&&o.material&&!o.material.transparent){ mx.multiplyMatrices(inv,o.matrixWorld); const a=o.geometry.attributes.position, ix=o.geometry.index, n=a.count, w=new Float32Array(n*3);
+      for(let i=0;i<n;i++){ v.fromBufferAttribute(a,i).applyMatrix4(mx); w[i*3]=v.x; w[i*3+1]=v.y; w[i*3+2]=v.z; if(v.x<x0) x0=v.x; if(v.x>x1) x1=v.x; if(v.y>top) top=v.y; } tris.push([w,ix?ix.array:null,ix?ix.count:n]); }
+    for(const c of o.children) walk(c); };
+  walk(root); if(x1<x0) return null; const n=Math.max(2,Math.round((x1-x0-.5)/step)), xs=[], y0=Math.min(2.5,top*.5), R=[]; for(let i=0;i<=n;i++) xs.push(x0+.25+(x1-x0-.5)*i/n);
+  const dirs=[]; for(const zs of [1,-1]) for(const a of angs) dirs.push([Math.sin(a),zs*Math.cos(a)]); for(let i=0;i<=n;i++) R.push(new Float32Array(dirs.length));
+  const cand=[]; for(let y=Math.max(1.2,top*.3);y<top-.7;y+=.2) cand.push(y); const ring=[]; for(let k=0;k<8;k++) ring.push([Math.sin(k*PI/4)*.5,Math.cos(k*PI/4)*.5]); const FX=cand.map(()=>new Float32Array(8).fill(-1e9)), dx=(x1-x0-.5)/n, hit=[0,0,0,0];
+  for(const [w,ix,cnt] of tris) for(let t=0;t<cnt;t+=3){ const a=(ix?ix[t]:t)*3, b=(ix?ix[t+1]:t+1)*3, c=(ix?ix[t+2]:t+2)*3, ax=w[a],bx=w[b],cx=w[c], lo=Math.min(ax,bx,cx), hi=Math.max(ax,bx,cx);
+    for(let i=Math.max(0,Math.ceil((lo-xs[0])/dx));i<=n&&xs[i]<=hi;i++){ const X=xs[i]; let h=0; for(const [p,q] of [[a,b],[b,c],[c,a]]){ const d0=w[p]-X, d1=w[q]-X; if((d0<0)===(d1<0)||h>1) continue; const u=d0/(d0-d1); hit[h*2]=w[p+1]+(w[q+1]-w[p+1])*u-y0; hit[h*2+1]=w[p+2]+(w[q+2]-w[p+2])*u; h++; }
+      if(h<2) continue; for(let k=0;k<dirs.length;k++){ const [dy,dz]=dirs[k], s0=hit[0]*dz-hit[1]*dy, s1=hit[2]*dz-hit[3]*dy; if((s0<0)===(s1<0)) continue; const u=s0/(s0-s1), r=(hit[0]+(hit[2]-hit[0])*u)*dy+(hit[1]+(hit[3]-hit[1])*u)*dz; if(r>R[i][k]) R[i][k]=r; } }
+    if(hi>x1-7){ const ay=w[a+1],az=w[a+2],by=w[b+1],bz=w[b+2],cy=w[c+1],cz=w[c+2], D=(bz-cz)*(ay-cy)+(cy-by)*(az-cz); if(Math.abs(D)<1e-7) continue; const mn=Math.min(ay,by,cy)-.5, mxy=Math.max(ay,by,cy)+.5; if(Math.min(az,bz,cz)>.5||Math.max(az,bz,cz)<-.5) continue;
+      for(let j=0;j<cand.length;j++){ if(cand[j]<mn||cand[j]>mxy) continue; for(let k=0;k<8;k++){ const y=cand[j]+ring[k][0], z=ring[k][1], l1=((bz-cz)*(y-cy)+(cy-by)*(z-cz))/D, l2=((cz-az)*(y-cy)+(ay-cy)*(z-cz))/D; if(l1<0||l2<0||l1+l2>1) continue; const X=l1*ax+l2*bx+(1-l1-l2)*cx; if(X>FX[j][k]) FX[j][k]=X; } } } }
+  let nose=null; cand.forEach((y,j)=>{ const mn=Math.min(...FX[j]), mxx=Math.max(...FX[j]); if(mn<-1e8) return; const s=(mxx-mn)+Math.abs(y-top*.62)*.12; if(!nose||s<nose.s) nose={y,x:mxx,s,flat:mxx-mn}; });
+  return {xs,R,dirs,y0,nose:nose&&nose.flat<.45?nose:null}; }
+function holDress(root,front){ const A=[.42,.52,.62,.72], o=holOutline(root,.5,A), L2=[]; if(!o) return null; const n=o.xs.length, na=A.length;
+  for(let s=0;s<2;s++) for(let i=0;i<n;i++){ const sw=Math.abs(Math.sin(i*PI/6)), k=s*na+Math.round((1-sw)*(na-1)), r0=o.R[i][k]; if(!r0) continue; const ra=i?o.R[i-1][k]:r0, rb=i<n-1?o.R[i+1][k]:r0, r=Math.max(r0,Math.min(ra,rb))+.07, d=o.dirs[k]; L2.push({p:[o.xs[i],o.y0+d[0]*r,d[1]*r],c:HOL_PAL[(i+s*2)%5]}); }
+  const m=holPoints(L2,root); m.userData.engine=1; if(front&&o.nose) holWreath(m,o.nose.x+.07,o.nose.y); return m; }
+let mFir=null, mBow=null;
+function holWreath(parent,x,y){ if(!mFir){ mFir=std({color:0x1c5a2c,roughness:.95,metalness:0}); mBow=std({color:0xd01522,roughness:.5,metalness:.05}); }
+  const g=new T.Group(), q=new T.Mesh(new T.TorusGeometry(.42,.11,7,26),mFir); q.rotation.y=PI/2; g.add(q); { const a=q.geometry.attributes.position; for(let i=0;i<a.count;i++){ const f=1+.05*Math.sin(i*12.9898); a.setXYZ(i,a.getX(i)*f,a.getY(i)*f,a.getZ(i)*(1+.5*Math.sin(i*7.1))); } q.geometry.computeVertexNormals(); }
+  for(const s of [-1,1]){ const w=new T.Mesh(new T.ConeGeometry(.13,.3,8),mBow); w.position.set(.1,-.4,s*.15); w.rotation.x=s*PI/2; g.add(w); const r=new T.Mesh(new T.BoxGeometry(.03,.34,.09),mBow); r.position.set(.1,-.6,s*.09); r.rotation.x=-s*.35; g.add(r); }
+  const kn=new T.Mesh(new T.SphereGeometry(.075,10,8),mBow); kn.position.set(.13,-.4,0); g.add(kn); g.position.set(x,y,0); parent.add(g); const b=[]; for(let i=0;i<9;i++){ const a=i*PI*2/9+.35; b.push({p:[.12,Math.cos(a)*.42,Math.sin(a)*.42],c:HOL_WARM,s:.6}); } const p=holPoints(b,g); p.visible=true; HOL.groups.pop(); }
+/* bulbs along a straight edge, hung in shallow loops */
+function holEdge(out,x0,x1,y,z,off,sag){ const n=Math.max(2,Math.round(Math.abs(x1-x0)/.6)); for(let i=0;i<=n;i++) out.push({p:[lerp(x0,x1,i/n),y-(sag||0)*Math.abs(Math.sin(i*PI/5)),z],c:HOL_PAL[(i+(off||0))%5]}); }
+function holCars(){ for(let i=0;i<cars.length;i++){ const c=cars[i], sill=[]; for(const z of [-1.5,1.5]) holEdge(sill,-7.8,7.8,1.17,z,i,.16); holPoints(sill,c);
+    const bx=[], ct=[]; for(const z of [-1,1]){ holEdge(bx,-7.8,7.8,3.2,z*1.62,i+2,.18); holEdge(ct,-6,6,1.27,z*1.29,i+2,.18); } holPoints(bx,c.userData.boxcar); holPoints(ct,c.userData.box); }
+  const k=[]; for(const z of [-1,1]){ holEdge(k,-5,5,3.5,z*1.56,0,.16); holEdge(k,-6.3,6.3,1.24,z*1.47,2,.14); holEdge(k,-1.2,1.2,4.32,z*1.48,1,0); } for(const x of [-5.02,5.02]) for(let i=1;i<5;i++) k.push({p:[x,3.55+.3*Math.sin(i*PI/5),-1.45+i*.58],c:HOL_PAL[i%5]}); holPoints(k,caboose); }
+/* two lit trees on every platform and warm strings between the light masts */
+function holStations(){ const g=new T.Group(), b=new Builder(), bulbs=[], p=new V3(), put=(m,x,y,z,c,s)=>{ p.set(x,y,z).applyMatrix4(m); bulbs.push({p:[p.x,p.y,p.z],c,s}); };
+  if(!mFir){ mFir=std({color:0x1c5a2c,roughness:.95,metalness:0}); mBow=std({color:0xd01522,roughness:.5,metalness:.05}); } const mFirT=mFir.clone(); snowy(mFirT,.8,.25,.7);
+  for(const st of ST){ for(const o of [-84,-31,19]){ const m=at(st.s+o,-7.9,1.0), k=kit(b,m); k.cyl(mBow,.42,.5,'y',0,.25,0,12,.5); k.cyl(mFrame,.1,.8,'y',0,.7,0,8);
+      for(let j=0;j<5;j++){ const r=1.55-j*.28; k.geo(new T.ConeGeometry(r,1.35,14,1),mFirT,0,1.45+j*.78,0); const nb=Math.round(r*7); for(let i=0;i<nb;i++){ const a=i/nb*PI*2+j*.7; put(m,Math.cos(a)*r*.97,.84+j*.78,Math.sin(a)*r*.97,HOL_PAL[(i+j)%5],.95); } }
+      put(m,0,5.45,0,HOL_WARM,2.4); }
+    const mast=[-104,-52,4,42]; for(let q=0;q<3;q++){ const n=Math.round((mast[q+1]-mast[q])/1.15); for(let i=1;i<n;i++){ const u=i/n; put(at(st.s+lerp(mast[q],mast[q+1],u),-9.2),0,9.4-4*u*(1-u)*2.3,.3,HOL_WARM,.9); } } }
+  b.build(g,true,false); scene.add(g); HOL.world=g; const m=holPoints(bulbs,g); m.frustumCulled=false; HOL.groups.pop(); m.visible=true; g.visible=HOL.on; }
+function holWant(){ return H.lightsSet?H.lights:HOL.season(); }
+/* called whenever the train's look or the switch changes; the first time each engine is seen with the lights on, it gets its own string */
+function holSync(){ const on=holWant(); HOL.on=on; if(on){ if(!HOL.world){ holCars(); holStations(); } const l=LC;
+    if(l&&l.grp&&!l.grp.userData.holDone){ const r=l.grp, k=r.position.clone(), q=r.rotation.clone(); r.position.set(0,0,0); r.rotation.set(0,0,0); try{ r.userData.holDone=holDress(r,true)||true; }catch(e){ r.userData.holDone=true; } r.position.copy(k); r.rotation.copy(q); }
+    const td=l&&(l.grp===steam.eng?steam.tender:l.tender&&l.tender.grp); if(td&&!td.userData.holDone){ const vis=td.visible, k=td.position.clone(), q=td.rotation.clone(); td.visible=true; td.position.set(0,0,0); td.rotation.set(0,0,0); try{ td.userData.holDone=holDress(td,false)||true; }catch(e){ td.userData.holDone=true; } td.position.copy(k); td.rotation.copy(q); td.visible=vis; } }
+  if(HOL.world) HOL.world.visible=on; for(const m of HOL.groups) m.visible=on; shDirty=true; const b=$('litBtn'); if(b){ b.textContent='Lights: '+(on?'on':'off'); b.setAttribute('aria-pressed',String(on)); } }
+function holTick(dt){ if(!HOL.on) return; HOL.t+=dt; const u=HOL.mat.uniforms, c=SKY.mode; u.uT.value=HOL.t; u.uTw.value=calm?0:1; u.uGlow.value=c===2?.95:c===1?.75:c===3?.42:.35; u.uPx.value=canvas.height*.5/Math.tan(camera.fov*PI/360); const d=LC&&LC.grp&&LC.grp.userData.holDone; if(d&&d.isPoints) d.visible=!G.fp; }
+$('litBtn').addEventListener('click',()=>{ const on=!holWant(); H.lightsSet=true; H.lights=on; holSync(); if(on) ding(); saveGame(); menuShow(false); toast(on?'Holiday lights on!':'Holiday lights off'); });
+
+/* ====================== PHOTO MODE ======================
+   Everything stops where it is and the camera is yours: drag to walk round the train, pinch or scroll to come closer. The picture is made on this device and goes nowhere unless you save or share it. */
+const PH={yaw:2.5,pitch:.1,dist:28,ty:2.4,cy:0,cp:0,cd:0,ct:0,pts:new Map(),gap:0,url:'',blob:null};
+function photoOpen(){ if(!G.started||G.busy||G.menu||shopOpen||LIM.locked||photoOn) return; menuShow(false); if((TUNNEL.mix||0)>.2){ toast('Too dark for pictures in here. Try again outside the tunnel.'); return; }
+  letGo(); PH.fp=G.fp; if(G.fp) setView(false); photoOn=true; document.body.classList.add('photo'); $('photoBar').hidden=false; $('photoTip').hidden=false; const nar=1-sstep(.5,1.48,camera.aspect), base=LC.bigSteam?30:Math.max(15,(LC.cam||27)*.86);
+  PH.cy=Math.atan2(Math.sin(cam.yaw),Math.cos(cam.yaw)); PH.cp=cam.pitch; PH.cd=cam.dist; PH.ct=cam.ty??LC.tgt[1]; PH.yaw=lerp(2.5,2.86,nar); PH.pitch=lerp(.1,.16,nar); PH.dist=base*(1+.68*nar); PH.ty=LC.tgt[1]; if(calm){ PH.cy=PH.yaw; PH.cp=PH.pitch; PH.cd=PH.dist; PH.ct=PH.ty; }
+  if(A&&!muted) A.master.gain.setTargetAtTime(.1,AC.currentTime,.2); photoLabels(); $('phShoot').focus({preventScroll:true}); }
+function photoClose(){ if(!photoOn) return; photoOutClose(); photoOn=false; PH.pts.clear(); document.body.classList.remove('photo'); $('photoBar').hidden=true; $('photoTip').hidden=true; cam.yaw=PH.cy; cam.pitch=PH.cp; cam.dist=PH.cd; if(PH.fp) setView(true); if(A&&!LIM.locked) A.master.gain.setTargetAtTime(muted?0:.7,AC.currentTime,.1); last=performance.now(); }
+function photoLabels(){ $('phSky').querySelector('span').textContent=SKY.names[SKY.mode]; $('phLit').querySelector('span').textContent=HOL.on?'Lights on':'Lights off'; $('phLit').setAttribute('aria-pressed',String(HOL.on)); }
+function photoStep(dt){ const k=1-Math.exp(-dt*(calm?20:5)); PH.cy+=(PH.yaw-PH.cy)*k; PH.cp+=(PH.pitch-PH.cp)*k; PH.cd+=(PH.dist-PH.cd)*k; PH.ct+=(PH.ty-PH.ct)*k;
+  const psi=loco.rotation.y, a=psi+PI+PH.cy, c=Math.cos(PH.cp), tx=LC.tgt[0]; tmp.set(loco.position.x+Math.cos(psi)*tx,loco.position.y+PH.ct,loco.position.z-Math.sin(psi)*tx);
+  camera.position.set(tmp.x+Math.cos(a)*c*PH.cd,tmp.y+Math.sin(PH.cp)*PH.cd,tmp.z-Math.sin(a)*c*PH.cd); const gh=Math.max(terrainH(camera.position.x,camera.position.z),-2)+.7; if(camera.position.y<gh) camera.position.y=gh; camera.up.set(0,1,0); camera.lookAt(tmp);
+  sky.position.copy(camera.position); if(SKY.stars.visible){ SKY.stars.position.copy(camera.position); SKY.moon.position.set(camera.position.x+1600,camera.position.y+1150,camera.position.z+1500); SKY.moon.lookAt(camera.position); } if(SKY.snowPts.visible) SKY.snowPts.position.set(0,0,0);
+  holTick(dt); }
+const phZoom=f=>{ PH.dist=clamp(PH.dist*f,Math.max(5,(LC.half||6)*.7),70); };
+canvas.addEventListener('pointerdown',e=>{ if(!photoOn) return; PH.pts.set(e.pointerId,[e.clientX,e.clientY]); PH.gap=0; try{ canvas.setPointerCapture(e.pointerId); }catch(_){} $('photoTip').hidden=true; });
+canvas.addEventListener('pointermove',e=>{ const p=photoOn&&PH.pts.get(e.pointerId); if(!p) return; const dx=e.clientX-p[0], dy=e.clientY-p[1]; p[0]=e.clientX; p[1]=e.clientY;
+  if(PH.pts.size===1){ PH.yaw-=dx*.0062; PH.pitch=clamp(PH.pitch+dy*.0045,-.12,1.35); } else { const [a,b]=[...PH.pts.values()], g=Math.hypot(a[0]-b[0],a[1]-b[1]); if(PH.gap) phZoom(PH.gap/Math.max(20,g)); PH.gap=g; PH.ty=clamp(PH.ty+dy*.004*PH.dist*.12,.6,9); } });
+for(const ev of ['pointerup','pointercancel']) canvas.addEventListener(ev,e=>{ PH.pts.delete(e.pointerId); PH.gap=0; });
+canvas.addEventListener('wheel',e=>{ if(!photoOn) return; e.preventDefault(); phZoom(Math.exp(clamp(e.deltaY,-120,120)*.0016)); $('photoTip').hidden=true; },{passive:false});
+function photoPlace(){ let b=null, bd=1e9; for(const st of ST){ const d=Math.abs(wrap(G.s-st.s)); if(d<bd){ bd=d; b=st; } } return BR.on&&G.s>BR.a&&G.s<BR.b?'On the lake bridge':MT.on&&G.s>MT.a&&G.s<MT.b?'On the mountain line':(bd<90?'At ':'Near ')+b.name; }
+/* the picture is what is on the screen, with a caption underneath, at up to 2160 pixels on its long side */
+function photoCanvas(){ draw(); const w=canvas.width, h=canvas.height, k=Math.min(1,2160/Math.max(w,h)), W=Math.round(w*k), Hh=Math.round(h*k), u=Math.min(W,Hh)/100, bar=Math.round(u*11), c=document.createElement('canvas'); c.width=W; c.height=Hh+bar; const x=c.getContext('2d');
+  x.drawImage(canvas,0,0,W,Hh); x.fillStyle='#0b1a24'; x.fillRect(0,Hh,W,bar); x.fillStyle='#f0b03c'; x.fillRect(0,Hh,W,Math.max(2,Math.round(u*.5))); const y=Hh+bar*.55, nm=(LOCO_META[P.sel.loco]||['','Full Steam Quest'])[1], ff=getComputedStyle(document.body).getPropertyValue('--display')||'sans-serif'; x.textBaseline='middle';
+  x.font='700 '+Math.round(u*4.6)+'px '+ff; x.fillStyle='#fff6e2'; x.fillText(nm,u*3.4,y-u*1.3); x.font='600 '+Math.round(u*2.6)+'px '+ff; x.fillStyle='#a9c3ce'; x.fillText(photoPlace(),u*3.4,y+u*2.6); x.textAlign='right'; x.font='700 '+Math.round(u*3.1)+'px '+ff; x.fillStyle='#f0b03c'; x.fillText('fullsteamquest.com',W-u*3.4,y+u*.4); return c; }
+function photoShoot(){ if(!photoOn||!$('photoOut').hidden) return; let c; try{ c=photoCanvas(); }catch(_){ toast('That picture did not work. Try again.'); return; }
+  if(!calm){ const f=$('photoFlash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); } if(!muted){ tone(1900,0,.03,'square',.05); tone(900,.06,.04,'square',.05); }
+  c.toBlob(b=>{ if(!b||!photoOn) return; PH.blob=b; if(PH.url) URL.revokeObjectURL(PH.url); PH.url=URL.createObjectURL(b); $('photoImg').src=PH.url; let can=false; try{ can=!!(navigator.canShare&&navigator.canShare({files:[photoFile()]})); }catch(_){} $('phShare').hidden=!can; $('photoOut').hidden=false; (can?$('phShare'):$('phSave')).focus({preventScroll:true}); },'image/jpeg',.93); }
+const photoFile=()=>new File([PH.blob],'full-steam-quest.jpg',{type:'image/jpeg'});
+function photoOutClose(){ $('photoOut').hidden=true; }
+function photoSave(){ if(!PH.url) return; const a=document.createElement('a'); a.href=PH.url; a.download='full-steam-quest.jpg'; document.body.append(a); a.click(); a.remove(); $('phNote').textContent='Saved to this device.'; setTimeout(()=>{ $('phNote').textContent=''; },4000); }
+$('photoBtn').addEventListener('click',photoOpen); $('phX').addEventListener('click',photoClose); $('phShoot').addEventListener('click',photoShoot);
+$('phSky').addEventListener('click',()=>{ setSky(SKY.mode+1,true); saveGame(); photoLabels(); }); $('phLit').addEventListener('click',()=>{ H.lightsSet=true; H.lights=!holWant(); holSync(); saveGame(); photoLabels(); });
+$('phSave').addEventListener('click',photoSave); $('phAgain').addEventListener('click',photoOutClose); $('phShare').addEventListener('click',()=>{ try{ navigator.share({files:[photoFile()],title:'Full Steam Quest'}).catch(()=>{}); }catch(_){ photoSave(); } });
+/* while the camera is out, the keys belong to it */
+addEventListener('keydown',e=>{ if(!photoOn){ if(e.code==='KeyP'&&!e.repeat&&!LIM.locked&&$('quiz').hidden) photoOpen(); return; } if(LIM.locked) return; if(e.code==='Tab') return; e.stopImmediatePropagation(); const out=!$('photoOut').hidden;
+  if(e.code==='Escape'||e.code==='KeyP'){ out?photoOutClose():photoClose(); return; } if((e.code==='Enter'||e.code==='Space')&&e.target.closest&&e.target.closest('button')) return; if(out) return;
+  if(e.code==='Enter'||e.code==='Space'){ e.preventDefault(); photoShoot(); } else if(e.code==='ArrowLeft') PH.yaw-=.16; else if(e.code==='ArrowRight') PH.yaw+=.16; else if(e.code==='ArrowUp') PH.pitch=clamp(PH.pitch+.08,-.12,1.35); else if(e.code==='ArrowDown') PH.pitch=clamp(PH.pitch-.08,-.12,1.35); else if(e.code==='Equal') phZoom(.88); else if(e.code==='Minus') phZoom(1.14); else if(e.code==='KeyT') $('phSky').click(); },true);
+Object.assign(window.__game,{HOL,holSync,holWant,PH,photoOpen,photoClose,photoStep,photoShoot,photoCanvas}); Object.defineProperty(window.__game,'photoOn',{get:()=>photoOn});
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot) hot.snapshot(()=>snapshot());
 applyHelp();
@@ -10467,7 +11088,8 @@ function warmGPU(){ if(glLost) return; const off=[], cull=[]; try{ resize(); sce
 function boot(data){ $('boot').hidden=true; $('go').disabled=false; const sv=(data&&data.v?data:null)||readSave(); applyLook();
   if(sv&&applySave(sv)){ syncGradeUI(P.grade); applyHelp();
     document.querySelector('#start .sA .label').textContent=(G.loaded?'Deliver to ':'Pick up at ')+ST[G.target].name;
-    $('go').textContent='Continue your run'; $('newGame').hidden=false; } else { freshGame=true; syncGradeUI(2); applyHelp(); }
+    $('go').textContent='Continue your run'; $('newGame').hidden=false; } else { freshGame=true; syncGradeUI(2); applyHelp(); if(HOL.season()) SKY.mode=3; }
+  { const g=/[?&]grade=([0-8])\b/.exec(location.search); if(g) syncGradeUI(+g[1]); if(/[?&]ride=1\b/.test(location.search)){ H.justRide=true; applyHelp(); } }   // a link can choose the grade, or start with the questions off
   setSky(SKY.mode,true); warmGPU(); } // The opaque title needs no simulation or rendering until begin().
 if(hot&&hot.ready) hot.ready(boot); else boot((hot&&hot.data)||{});
 })();

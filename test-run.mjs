@@ -1,5 +1,7 @@
 // Motion soak test: drives the built game in headless Chrome on a virtual clock and fails on any jerk, jump or train-on-train contact.
-// Usage: CHROME=/path/to/chrome CDP_PORT=9335 node test-run.mjs [path/to/play.html] [--quick | --full] [--only=text] [--json=out.json]
+// Usage: CHROME=/path/to/chrome CDP_PORT=9335 node test-run.mjs [path/to/play.html] [--quick | --full] [--only=text] [--part=1/4] [--json=out.json]
+// --part=2/4 runs every fourth scenario starting at the second, so four runs with their own CDP_PORT cover everything side by side.
+// The drawn-for-real scenario measures frame cost, so it stays out of the parts: run it by itself with --only=drawn.
 //
 // The page's requestAnimationFrame, performance.now and timers are replaced before the game loads, so the game's own loop() runs
 // frame by frame under the test's control (16.7 ms frames, the 30 FPS mode, 120 Hz, jittery frames and 100-250 ms hitches) and far
@@ -16,7 +18,8 @@
 //   - the freight brakes or speeds up harder than a train can, stays stopped with nothing in its way, or holds crossing gates down while stopped
 //   - the game logs a JS error
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import os from 'node:os';
-const args=process.argv.slice(2), flag=n=>args.find(a=>a.startsWith('--'+n)), QUICK=!!flag('quick'), FULL=!!flag('full'), ONLY=(flag('only=')||'').slice(7), JSON_OUT=(flag('json=')||'').slice(7);
+const args=process.argv.slice(2), flag=n=>args.find(a=>a.startsWith('--'+n)), QUICK=!!flag('quick'), FULL=!!flag('full'), ONLY=(flag('only=')||'').slice(7), JSON_OUT=(flag('json=')||'').slice(7), PART=(flag('part=')||'').slice(7).split('/').map(Number);
+if(flag('part')&&!(PART.length===2&&PART[0]>=1&&PART[0]<=PART[1])){ console.error('--part wants i/n, like --part=2/4'); process.exit(2); }
 const FILE=path.resolve(args.find(a=>!a.startsWith('--'))||path.join(path.dirname(new URL(import.meta.url).pathname),'docs','play.html')), ROOT=path.dirname(FILE);
 if(!fs.existsSync(FILE)){ console.error('not found: '+FILE+' (run python3 build.py first)'); process.exit(2); }
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2'};
@@ -239,7 +242,8 @@ try{
   add({name:'drawn for real: top speed past the freight (frame cost)',loco:LONG,sel:MAXSEL,s:BRa-250,v:25,ai:BRa+700,frames:60*25,speed:'top',turbo:true,draw:true,branch:'BR'});
 
   const groups=new Map(); let worstJump=0, minClear=1e9, clearAt='', worstFrame=0, totalSteps=0, kinds={};
-  for(const sp of S){ if(ONLY&&!sp.name.includes(ONLY)) continue; sp.frames=Math.ceil(sp.frames);
+  const turn=S.filter(s=>!s.draw);
+  for(const sp of S){ if(ONLY&&!sp.name.includes(ONLY)) continue; if(PART.length===2&&(sp.draw||turn.indexOf(sp)%PART[1]!==PART[0]-1)) continue; sp.frames=Math.ceil(sp.frames);
     const r=await ev(`__T.run(${JSON.stringify(sp)})`); r.errs.push(...errs.splice(0)); if(r.errs.length){ r.viol['JS error']=r.errs.length; r.list.push(...r.errs.slice(0,2).map(e=>'JS error: '+String(e).slice(0,300))); }
     out.scenarios.push(r); totalSteps+=r.steps; worstJump=Math.max(worstJump,r.maxJump); if(r.minClear<minClear){ minClear=r.minClear; clearAt=r.clearAt+' ['+sp.name+']'; } worstFrame=Math.max(worstFrame,r.work);
     const nv=Object.values(r.viol).reduce((a,b)=>a+b,0); for(const k in r.viol) kinds[k]=(kinds[k]||0)+r.viol[k]; if(nv) failed++;
@@ -250,7 +254,7 @@ try{
   for(const [nm,G0] of groups) console.log((G0.bad?'  FAIL ':'  ok   ')+`${nm}: ${G0.n} runs, ${G0.bad} failed, ${(G0.dist/1000).toFixed(1)} km, ${G0.steps} steps, max jump ${(G0.jump*100).toFixed(1)} cm, min clearance ${G0.minClear>1e8?'n/a':G0.minClear.toFixed(2)+' m'}, freight stops ${G0.stops} (${G0.wait.toFixed(0)} s waiting), freight max accel ${G0.acc.toFixed(2)} m/s2`+(G0.lock?`, switch found locked in ${G0.lock} runs`:'')+(G0.red?`, player held at a red for ${G0.red.toFixed(0)} s while backing`:''));
 
   // 9. a saved game that reopens partway along a branch, beside where the freight starts
-  if(!ONLY){ await load({v:2,P:{},d:1,s:690,loaded:false,phase:'pickup',target:4,dir:1}); const r=await ev(`__T.run(${JSON.stringify({name:'saved game reopened at s=690 beside the freight',s:690,ai:690+40,frames:60*30,speed:'top'})})`); r.errs.push(...errs.splice(0)); const nv=Object.values(r.viol).reduce((a,b)=>a+b,0)+r.errs.length; if(nv) failed++; out.scenarios.push(r); minClear=Math.min(minClear,r.minClear);
+  if(!ONLY&&!(PART.length===2&&PART[0]!==1)){ await load({v:2,P:{},d:1,s:690,loaded:false,phase:'pickup',target:4,dir:1}); const r=await ev(`__T.run(${JSON.stringify({name:'saved game reopened at s=690 beside the freight',s:690,ai:690+40,frames:60*30,speed:'top'})})`); r.errs.push(...errs.splice(0)); const nv=Object.values(r.viol).reduce((a,b)=>a+b,0)+r.errs.length; if(nv) failed++; out.scenarios.push(r); minClear=Math.min(minClear,r.minClear);
     console.log((nv?'  FAIL ':'  ok   ')+`${r.name}: clearance ${r.minClear.toFixed(2)} m, max jump ${(r.maxJump*100).toFixed(1)} cm`); for(const l of r.list.slice(0,4)) console.log('         '+l); }
 
   const dist=out.scenarios.reduce((a,r)=>a+r.dist,0);

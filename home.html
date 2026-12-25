@@ -5,170 +5,153 @@
 <title>Full Steam Quest: a free 3D train learning game, built by a dad</title>
 <meta name="description" content="{{DESC}}">
 <link rel="canonical" href="{{BASE}}">
-<meta name="theme-color" content="#0d0f10">
+<meta name="theme-color" content="#07151e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Full Steam Quest">
 <meta property="og:title" content="Full Steam Quest">
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{BASE}}">
-<meta property="og:image" content="{{BASE}}og.png">
+<meta property="og:image" content="{{BASE}}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%82%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero-tall.webp" media="(max-width:760px)">
 <link rel="stylesheet" href="fonts.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Full Steam Quest","url":"{{BASE}}","description":"{{DESC}}","genre":["Educational","Simulation"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","audience":{"@type":"PeopleAudience","suggestedMinAge":5,"suggestedMaxAge":14},"author":{"@type":"Person","name":"Nick Murphy"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{BASE}}og.png"}</script>
+<link rel="stylesheet" href="daily.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Full Steam Quest","url":"{{BASE}}","description":"{{DESC}}","genre":["Educational","Simulation"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","audience":{"@type":"PeopleAudience","suggestedMinAge":5,"suggestedMaxAge":14},"author":{"@type":"Person","name":"Nick Murphy"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{BASE}}og.jpg"}</script>
 {{ANALYTICS}}<style>
-:root{color-scheme:dark;--bg:#0d0f10;--panel:#16191b;--ink:#ece8df;--dim:#a9a498;--line:rgba(236,232,223,.14);--amber:#f0b03c;--go:#73c079;
+:root{color-scheme:dark;--bg:#07151e;--panel:#0f2431;--ink:#f4efe4;--dim:#a9bcc4;--line:#294350;--amber:#f0b03c;--go:#73c79a;
   --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--body:'Barlow','Helvetica Neue',Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:var(--amber)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.eyebrow{font:600 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,46px);font-weight:700;margin-bottom:14px}
-h3{font-size:23px;font-weight:600;letter-spacing:.02em;margin-bottom:6px}
-p{margin:0 0 12px;max-width:62ch}
-.dim{color:var(--dim)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 30px;border-radius:10px;background:var(--amber);color:#17130a;
-  font:700 22px var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 0 #a8741a,0 12px 26px rgba(0,0,0,.45);transition:transform .08s,box-shadow .08s,filter .12s}
-.btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a8741a,0 6px 14px rgba(0,0,0,.45)}
-.btn.ghost{background:rgba(13,15,16,.55);color:var(--ink);border:1px solid rgba(236,232,223,.45);box-shadow:none;font-size:18px}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto} a{color:var(--amber)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(36px,5.4vw,62px);letter-spacing:-.005em} h3{font-size:27px;font-weight:600;line-height:1.1}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty} .dim{color:var(--dim)} .big{font-size:clamp(19px,2vw,22px);line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:5px;background:var(--amber);color:#17130a;font:700 23px/1.1 var(--display);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:#ffc659} .btn:active{transform:translateY(2px)} .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #6d8692;font-size:20px} .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--amber)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-
-header{position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(14px + env(safe-area-inset-top,0px)) 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+header{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mark{font:700 22px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
-.mark i{width:26px;height:6px;background:var(--amber);display:block}
-header nav{display:flex;gap:6px}
-header nav a{font:600 15px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:12px 12px;min-height:44px;display:flex;align-items:center}
-header nav a:hover{color:var(--amber)}
-
-.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;background:#0d0f10 url(img/hero.jpg) 0 45%/max(118vw,calc(min(92vh,820px)*1.78)) auto no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,16,.86) 0,rgba(13,15,16,.6) 30%,rgba(13,15,16,0) 58%),linear-gradient(180deg,rgba(13,15,16,.7) 0,rgba(13,15,16,0) 20%,rgba(13,15,16,0) 62%,rgba(13,15,16,.8) 88%,var(--bg) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:48px}
-.hero .eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.9)}
-h1{font-size:clamp(44px,6.4vw,84px);font-weight:700;letter-spacing:.005em;max-width:9ch;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.lede{font-size:clamp(18px,2.2vw,22px);line-height:1.4;max-width:36ch;margin:16px 0 24px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.facts li{background:var(--panel);padding:16px 18px;color:var(--dim);font-size:15px;line-height:1.35}
-.facts b{display:block;font:600 21px var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
-section{padding:72px 0 0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px;counter-reset:step}
-.step{counter-increment:step;border-top:3px solid var(--amber);padding-top:14px}
-.step h3::before{content:counter(step);display:inline-block;width:1.5em;color:var(--amber)}
-.step p{color:var(--dim);font-size:16px}
-.shots{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:30px;align-items:start}
-figure{margin:0}
-figure img{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5);width:100%}
-figcaption{font-size:14px;color:var(--dim);margin-top:8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.subj{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
-.subj li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}
-.subj b{font:600 19px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
-.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-.rules li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--go);border-radius:8px;padding:12px 16px;font-size:16px;color:var(--dim)}
-.rules b{color:var(--ink);font-weight:600}
-.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
-.engines figure img{aspect-ratio:16/10;object-fit:cover}
-.engines figcaption{font:600 17px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.engines figcaption span{display:block;font:400 14px var(--body);letter-spacing:0;text-transform:none;color:var(--dim)}
-.grown{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 30px 26px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
-.grown ul{margin:0;padding-left:1.1em;color:var(--dim);font-size:16px} .grown li{margin:6px 0}
-.last{text-align:center;padding:84px 0 72px}
-.last h2{font-size:clamp(34px,6vw,60px)} .last p{margin:12px auto 26px;color:var(--dim)}
-footer{border-top:1px solid var(--line);padding:26px 0 calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
-footer a{color:var(--ink);padding:12px 0;display:inline-block;margin-right:20px;min-width:44px}
-.more{display:inline-block;padding:11px 0}
-code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(236,232,223,.1);padding:1px 5px;border-radius:4px;color:var(--ink)}
-.story p{font-size:18px} .story .sig{font:600 22px var(--display);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 0}
-.aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 14px}
-.aside ul{margin:10px 0 8px;padding-left:1.1em;color:var(--dim);font-size:16px} .aside li{margin:8px 0}
-.check{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:chk}
-.check li{counter-increment:chk;position:relative;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:12px 16px 12px 46px;font-size:16px;color:var(--dim)}
-.check li::before{content:counter(chk);position:absolute;left:16px;top:9px;font:700 22px var(--display);color:var(--amber)}
-.check b{color:var(--ink);font-weight:600}
-.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.way{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 10px}
-.way p{color:var(--dim);font-size:16px;margin-bottom:4px}
-@media (max-width:1000px){
-  /* picture on top, words underneath it */
-  .hero{--hh:clamp(250px,46vw,430px);min-height:0;background:var(--bg)}
-  .hero::after{content:"";position:absolute;top:0;left:0;right:0;height:var(--hh);background:url(img/hero.jpg) 55% 70%/cover no-repeat}
-  .hero::before{z-index:1;background:linear-gradient(180deg,rgba(13,15,16,.6) 0,rgba(13,15,16,0) 70px,rgba(13,15,16,0) calc(var(--hh) - 110px),var(--bg) var(--hh))}
-  .hero .wrap{padding-top:calc(var(--hh) - 30px);padding-bottom:30px}
-  h1{max-width:none} .lede{max-width:44ch}
-}
-@media (max-height:520px) and (min-width:521px) and (max-width:1000px){
-  /* a phone on its side: words over the picture, so Play now is on the first screen */
-  .hero{min-height:100vh;min-height:100svh}
-  .hero::after{height:100%;background-position:70% 60%}
-  .hero::before{background:linear-gradient(90deg,rgba(13,15,16,.92) 0,rgba(13,15,16,.74) 46%,rgba(13,15,16,.12) 82%),linear-gradient(180deg,rgba(13,15,16,0) 72%,var(--bg) 100%)}
-  .hero .wrap{padding-top:calc(60px + env(safe-area-inset-top,0px));padding-bottom:14px}
-  .hero .eyebrow{margin-bottom:6px}
-  h1{font-size:clamp(30px,5.2vw,44px);line-height:1.05;margin-bottom:8px;max-width:18ch}
-  .lede{font-size:16px;line-height:1.4;max-width:48ch;margin-bottom:12px}
-}
-@media (max-width:860px){
-  .facts{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr;gap:18px} .shots,.two,.grown{grid-template-columns:1fr;gap:26px} .ways{grid-template-columns:1fr 1fr}
-  .engines{grid-template-columns:1fr 1fr} section{padding-top:56px} .grown{padding:22px 20px} .aside{padding:22px 20px 10px}
-  header nav .n1{display:none}
-  .subj li{grid-template-columns:1fr;gap:2px}
-}
-@media (max-width:520px){
-  .wrap{padding:0 16px} .engines,.ways{grid-template-columns:1fr} .btn{width:100%} header nav .n2{display:none} .wrap.last{padding:64px 16px 56px}
-  .mark{font-size:19px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.mark{font:700 25px var(--display);color:#fff;text-decoration:none;display:flex;align-items:center;min-height:44px;text-shadow:0 1px 10px #0009}
+header nav{display:flex;gap:4px} header nav a{font:600 18px var(--display);color:#fff;text-decoration:none;padding:0 12px;min-height:44px;min-width:44px;display:flex;align-items:center;text-shadow:0 1px 10px #000a} header nav a:hover{color:var(--amber)}
+.hero{position:relative;min-height:min(94svh,860px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:var(--bg)}
+.hero video,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07151e99 0,#07151e00 22%,#07151e00 44%,#07151ee0 86%,var(--bg) 100%)}
+.hero .wrap{width:100%;padding-top:140px;padding-bottom:44px}
+h1{font-size:clamp(50px,7.2vw,104px);line-height:.92;letter-spacing:-.01em;text-shadow:0 4px 34px #000a}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.42;max-width:44ch;margin:20px 0 24px;text-shadow:0 1px 12px #000c}
+#still{position:absolute;right:24px;bottom:22px;z-index:2;min-height:44px;padding:0 14px;border:1px solid #ffffff55;border-radius:5px;background:#07151ebb;color:#fff;font:600 16px var(--display);cursor:pointer}
+.plain{display:flex;flex-wrap:wrap;gap:6px 34px;margin:0;padding:18px 0 0;list-style:none;color:var(--dim);font-size:17px} .plain b{color:var(--ink);font-weight:600}
+section{padding:clamp(72px,9vw,124px) 0 0} .lead{display:grid;gap:14px;max-width:760px;margin-bottom:34px} .lead p{margin:0}
+.run{display:grid;grid-template-columns:1.35fr 1fr;gap:26px 44px;align-items:center} .run+.run{margin-top:60px;grid-template-columns:1fr 1.35fr} .run+.run>img{order:2}
+.run img{border-radius:6px;width:100%} .run p{color:var(--dim);margin:12px 0 0}
+.skies{position:relative;overflow:hidden;aspect-ratio:16/8;min-height:380px;width:100%} .skies img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s} .skies img.on{opacity:1}
+.skybar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0} .skybar button{min-height:48px;padding:0 20px;border:1px solid #45606d;border-radius:5px;background:none;color:var(--ink);font:600 19px var(--display);cursor:pointer} .skybar button[aria-pressed=true]{background:var(--ink);color:#07151e;border-color:var(--ink)} .skybar button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1.8fr 1fr;gap:44px;align-items:start;margin-top:64px} .pair img{border-radius:6px;width:100%} .pair figure{margin:0} .pair figure:last-child img{max-width:300px;margin:0 auto} figcaption{margin-top:16px;color:var(--dim)} figcaption h3{color:var(--ink);margin-bottom:6px}
+.yard{display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,400px);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(24px,calc((100vw - 1132px)/2)) 18px;scrollbar-color:#45606d transparent} .yard figure{margin:0;scroll-snap-align:center} .yard img{border-radius:6px;width:100%} .yard figcaption{margin-top:10px;font:600 23px/1.15 var(--display);color:var(--ink)} .yard span{display:block;font:400 16px/1.4 var(--body);color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.rows{list-style:none;margin:24px 0 0;padding:0} .rows li{padding:14px 0;border-top:1px solid var(--line);color:var(--dim);font-size:17px} .rows b{color:var(--ink);font-weight:600}
+.story{display:grid;grid-template-columns:1fr 1.5fr;gap:56px} .story p{font-size:20px;line-height:1.55} .sig{font:600 27px var(--display)!important;margin-top:20px}
+.grown{background:#f4efe4;color:#14242d;margin-top:clamp(72px,9vw,124px);padding:clamp(48px,7vw,84px) 0} .grown a:not(.btn){color:#7a4a00} .grown .dim,.grown .rows li{color:#40545e} .grown .rows b{color:#14242d} .grown .rows li{border-color:#cfc7b6}
+details{border-top:1px solid var(--line)} details:last-of-type{border-bottom:1px solid var(--line)} summary{min-height:60px;padding:16px 0;font:600 25px/1.15 var(--display);cursor:pointer} summary:hover{color:var(--amber)} summary:focus-visible{outline:3px solid var(--amber)} details>div{padding:0 0 22px;color:var(--dim)} details li{margin:8px 0;max-width:70ch}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#1a3544;padding:1px 5px;border-radius:3px;color:var(--ink)}
+.last{text-align:center;padding:clamp(80px,11vw,150px) 24px clamp(70px,9vw,120px)} .last h2{font-size:clamp(50px,9vw,120px)} .last p{margin:16px auto 28px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:16px} footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center} footer a{color:var(--ink);padding:11px 0;display:inline-block;margin-right:20px;min-width:44px} .more{display:inline-block;padding:11px 0}
+@media (max-width:860px){.run,.run+.run,.pair,.two,.story{grid-template-columns:1fr;gap:22px}.run+.run>img{order:0}.run+.run{margin-top:44px}.two{gap:52px}header nav .n1{display:none}.pair{gap:44px}}
+@media (max-width:520px){.wrap{padding:0 18px}header nav .n2,header nav .n3{display:none}.hero .wrap{padding-bottom:30px}.hero .btn{flex:1}#still{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px));right:18px}}
+@media (max-height:520px) and (min-width:521px){.hero{min-height:100svh}.hero .wrap{padding-top:60px;padding-bottom:18px}h1{font-size:clamp(38px,7vw,60px);max-width:none}.lede{font-size:17px;margin:10px 0 14px;max-width:56ch}.hero::after{background:linear-gradient(180deg,#07151e99,#07151e55 30%,#07151ee8 90%)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.skies img{transition:none}}
 </style>
 </head><body>
 <header><div class="wrap">
-  <a class="mark" href="./"><i></i>Full Steam Quest</a>
-  <nav aria-label="Site"><a class="n1" href="#how">How it works</a><a class="n2" href="#story">The story</a><a class="n2" href="parents.html">For grown-ups</a><a href="https://github.com/nicholaskmurphy/full-steam-quest" rel="noopener">GitHub</a></nav>
+  <a class="mark" href="./">Full Steam Quest</a>
+  <nav aria-label="Site"><a href="today.html">Today's five</a><a class="n1" href="#story">The story</a><a class="n2" href="parents.html">For grown-ups</a><a class="n3" href="https://github.com/nicholaskmurphy/full-steam-quest" rel="noopener">GitHub</a></nav>
 </div></header>
 
 <main>
-<div class="hero"><div class="wrap">
-  <p class="eyebrow">Free, open-source 3D train game &middot; grades K to 8</p>
-  <h1>Drive the train. Earn the freight.</h1>
-  <p class="lede">I'm a dad. My second grader loves trains and wanted screen time, so I built him this. One rule: nothing gets loaded until you answer the question.</p>
-  <div class="cta"><a class="btn" href="play.html">Play now</a><a class="btn ghost" href="parents.html">For grown-ups</a></div>
-</div></div>
-
-<div class="wrap" style="margin-top:8px">
-  <ul class="facts">
-    <li><b>Free, no ads</b>Nothing to buy, now or later. I have nothing to sell you.</li>
-    <li><b>No tracking</b>No account, no cookies, no analytics. The game sends nothing anywhere.</li>
-    <li><b>One file, all public</b>Every question your kid can be asked is in it as plain text.</li>
-    <li><b>10-minute timer</b>Then it stops until a grown-up unlocks more.</li>
-  </ul>
+<div class="hero">
+  <picture><source media="(max-width:760px)" srcset="img/hero-tall.webp"><img class="still" src="img/hero.webp" width="1280" height="720" alt="A long black steam engine strung with colored lights, rolling through snow. This is the game itself, not an illustration" fetchpriority="high"></picture>
+  <div class="wrap">
+    <h1>Drive the train.<br>Earn the freight.</h1>
+    <p class="lede">I'm a dad. My second grader loves trains and wanted screen time, so I built him this. One rule: nothing gets loaded until you answer the question.</p>
+    <div class="cta"><a class="btn" href="play.html">Play now</a><a class="btn ghost" href="#five">Try today's five</a></div>
+  </div>
+  <button id="still" type="button" hidden>Pause video</button>
 </div>
 
+<div class="wrap"><ul class="plain">
+  <li><b>Free.</b> No ads, nothing to buy.</li><li><b>Kindergarten to 8th grade.</b></li><li><b>Nothing to install or sign up for.</b></li><li><b>Stops after 10 minutes</b> until a grown-up says more.</li>
+</ul></div>
+
+<section id="five" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap"><div class="five" data-five="home"><h2>Today's five</h2><p>Five questions a day, one from each subject. This part needs JavaScript.</p></div></div></section>
+
 <section id="how"><div class="wrap">
-  <p class="eyebrow">How it works</p>
-  <h2>One question, one load of freight</h2>
-  <div class="steps">
-    <div class="step"><h3>Drive to the platform</h3><p>Hold Go, watch the signals and sound the crossing whistle. Hold Brake to stop at the station.</p></div>
-    <div class="step"><h3>Answer to load</h3><p>One question loads the freight. A wrong tap gets a hint and another try, never a buzzer.</p></div>
-    <div class="step"><h3>Deliver and earn</h3><p>Haul it to the next station for XP, then spend it on new engines, paint, horns and smoke.</p></div>
+  <div class="lead"><h2>One question, one load of freight</h2></div>
+  <div class="run"><img src="img/drive.webp" width="1280" height="800" loading="lazy" alt="The game screen: a black steam engine rolling through a valley, with the station name and distance at the top and Go and Brake buttons on the right"><div><h3>Drive to the platform</h3><p>Hold Go, watch the signals and sound the whistle at the crossing. Then hold Brake and try to stop at the station. A loaded train takes longer.</p></div></div>
+  <div class="run"><img src="img/quiz.webp" width="1280" height="800" loading="lazy" alt="A dispatch order at Cedar Mill asks how many more logs are needed. Two loaded cars and one empty car show the problem."><div><h3>Answer to load it</h3><p>Miss one and you get a hint and another try, never a buzzer. Get it and the crane loads your cars. Deliver them to earn new engines, paint, horns and smoke.</p></div></div>
+</div></section>
+
+<section id="skies">
+  <div class="wrap"><div class="lead"><h2>Same valley, four skies</h2><p class="big dim">Change it any time from the menu. Pick Snow and it settles on the trees, the roofs and the ties.</p></div></div>
+  <div class="skies"><img class="on" src="img/sky-day.webp" width="1200" height="675" loading="lazy" alt="The Titan steam engine by the grain elevator in daylight"><img src="img/sky-sunset.webp" width="1200" height="675" loading="lazy" alt="The same place at sunset under a pink sky"><img src="img/sky-night.webp" width="1200" height="675" loading="lazy" alt="The same place at night with the headlight on"><img src="img/sky-snow.webp" width="1200" height="675" loading="lazy" alt="The same place covered in snow"></div>
+  <div class="wrap"><div class="skybar" role="group" aria-label="Sky"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Sunset</button><button type="button" aria-pressed="false">Night</button><button type="button" aria-pressed="false">Snow</button></div>
+  <div class="pair">
+    <figure><img src="img/lights.webp" width="1200" height="675" loading="lazy" alt="The Titan at a station at night with colored lights along its boiler and strings of warm bulbs over the platform"><figcaption><h3>Holiday lights</h3>On every engine, every car and all five stations. They come on by themselves from December 1 to January 6, and the menu has a switch for the rest of the year.</figcaption></figure>
+    <figure><img src="img/photo.webp" width="520" height="1125" loading="lazy" alt="Photo mode on a phone: a framed picture of the train with Share, Save picture and Take another buttons"><figcaption><h3>Photo mode</h3>Stop the train mid-run, walk the camera around it and take a picture. It stays on your device unless you share it.</figcaption></figure>
+  </div></div>
+</section>
+
+<section id="engines">
+  <div class="wrap"><div class="lead"><h2>24 engines, each with its own sound</h2><p class="big dim">You start on the Titan, a giant articulated steam engine. Deliveries earn the rest. Here are twelve of them.</p></div></div>
+  <div class="yard" tabindex="0" role="region" aria-label="Twelve of the engines">
+  <figure><img src="img/e-sunrise.webp" width="640" height="400" loading="lazy" alt="A red, orange and black streamlined steam engine at sunset"><figcaption>Sunrise 4449<span>A streamlined 4-8-4 in red, orange and black</span></figcaption></figure>
+  <figure><img src="img/e-trex.webp" width="640" height="400" loading="lazy" alt="A green T. rex riding a flatcar"><figcaption>T. rex Express<span>It roars instead of blowing a horn</span></figcaption></figure>
+  <figure><img src="img/e-skydart.webp" width="640" height="400" loading="lazy" alt="A white and blue bullet train"><figcaption>Sky Dart<span>An electric bullet train</span></figcaption></figure>
+  <figure><img src="img/e-buckaroo.webp" width="640" height="400" loading="lazy" alt="A green and red 1850s steam engine with a red cow catcher"><figcaption>The Buckaroo, 1855<span>A Wild West 4-4-0 with a balloon stack</span></figcaption></figure>
+  <figure><img src="img/e-pirate.webp" width="640" height="400" loading="lazy" alt="A wooden pirate ship on rails flying a skull and crossbones"><figcaption>Blackbeard’s Ship<span>Yes, a pirate ship on rails</span></figcaption></figure>
+  <figure><img src="img/e-canyon.webp" width="640" height="400" loading="lazy" alt="A long black articulated steam engine at night"><figcaption>Canyon 4104<span>Articulated steam, sixteen drivers</span></figcaption></figure>
+  <figure><img src="img/e-dragon.webp" width="640" height="400" loading="lazy" alt="A red dragon engine breathing orange smoke at night"><figcaption>Dragon Flyer<span>Breathes fire out of the stack</span></figcaption></figure>
+  <figure><img src="img/e-sunbeam.webp" width="640" height="400" loading="lazy" alt="A small yellow steam engine from the 1830s with a tall white chimney"><figcaption>The Sunbeam<span>What trains looked like around 1830</span></figcaption></figure>
+  <figure><img src="img/e-diesel.webp" width="640" height="400" loading="lazy" alt="A red six-axle freight diesel"><figcaption>Diesel 8884<span>A six-axle road diesel</span></figcaption></figure>
+  <figure><img src="img/e-unicorn.webp" width="640" height="400" loading="lazy" alt="A white and pink engine with a unicorn on the front and rainbow smoke"><figcaption>Unicorn Express<span>Rainbow smoke</span></figcaption></figure>
+  <figure><img src="img/e-northern.webp" width="640" height="400" loading="lazy" alt="A black and white streamlined diesel in the snow"><figcaption>Northern Star<span>A bulldog-nose cab unit</span></figcaption></figure>
+  <figure><img src="img/e-kettle.webp" width="640" height="400" loading="lazy" alt="A tiny green engine with an upright boiler at sunset"><figcaption>Little Kettle<span>Smallest engine in the yard</span></figcaption></figure>
   </div>
-  <div class="shots">
-    <figure><img src="img/drive.jpg" width="1280" height="800" loading="lazy" alt="The game screen: a black steam engine and tender approaching Cedar Mill station, with a slim top status strip, Go and Brake buttons on the right, and a horn button on the left"><figcaption>Hold Go to speed up. Let go to coast. Hold Brake to stop. Tap the scenery to change views.</figcaption></figure>
-    <figure><img src="img/quiz.jpg" width="1280" height="800" loading="lazy" alt="A dispatch order at Cedar Mill asks how many more logs are needed. Two loaded cars and one empty car illustrate the problem."><figcaption>Cedar Mill needs 15 logs. Two cars have five each. How many more should you load?</figcaption></figure>
+</section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>What kids practice</h2>
+    <p class="dim" style="margin-top:14px">Pick any grade from Kindergarten through 8th. Subjects a player misses come up more often.</p>
+    <ul class="rows">
+      <li><b>Math.</b> Counting and place value up through fractions, percents, algebra and slope.</li>
+      <li><b>Reading.</b> Phonics, short passages, vocabulary, word roots and grammar. Yes, there are conjunction questions.</li>
+      <li><b>Science.</b> Weather, forces, magnets, cells, chemistry, Earth and space.</li>
+      <li><b>History and geography.</b> Maps, the United States, the ancient world and how government works.</li>
+      <li><b>Logic.</b> Patterns, analogies and working things out step by step.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Rules real crews follow</h2>
+    <p class="dim" style="margin-top:14px">The train behaves like a train, so the driving teaches something too.</p>
+    <ul class="rows">
+      <li><b>Signals.</b> Red, yellow and green mean what they mean on a real line.</li>
+      <li><b>The crossing whistle.</b> Long, long, short, long, started at the W post.</li>
+      <li><b>Weight.</b> The air brakes take a moment to set, and a loaded train needs more room.</li>
+      <li><b>Firing.</b> On a steam engine you stoke the fire too, or the pressure drops.</li>
+      <li><b>A run report.</b> Up to three stars for each delivery, and one real railroad fact.</li>
+    </ul>
   </div>
 </div></section>
 
-<section id="story"><div class="wrap two">
-  <div class="story">
-    <p class="eyebrow">The story</p>
-    <h2>I built this for one kid</h2>
+<section id="story"><div class="wrap story">
+  <h2>I built this for one kid</h2>
+  <div>
     <p>My son is in second grade. He loves trains, and he wanted screen time. I was tired of kids' games that wind a kid up and teach him nothing.</p>
     <p>I still remember Conjunction Junction from Schoolhouse Rock, so I know a screen can teach a kid something and he can like it anyway. I wanted that, with trains.</p>
     <p>So the deal is built into the game. You drive to the platform and stop. Nothing gets loaded until you answer a question. Get it wrong and you get a hint and another try. Then you haul the freight to the next station.</p>
@@ -177,116 +160,64 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
     <p>I'm sharing it because if it works for my kid it might work for yours. There are no ads and nothing to buy. All the code is public, so you don't have to take my word for any of this.</p>
     <p class="sig">Nick Murphy</p>
   </div>
-  <div class="aside">
-    <h3>If you write code</h3>
-    <ul>
-      <li>The game is one HTML file, about 9,000 lines of plain JavaScript on top of three.js r128. No framework, no bundler, no package manager.</li>
-      <li>Every engine is built from shapes in code, every train sound and lo-fi track is synthesized with the Web Audio API, and each engine blueprint is drawn live from the 3D model. There are no model files and no audio files.</li>
-      <li><code>python3 build.py</code> writes the site. Automated Node scripts drive headless Chrome through the game across eight screen sizes, 139 motion and collision runs, and audio level checks.</li>
-      <li>MIT licensed. Pull requests are welcome, and so is telling me what I got wrong.</li>
-    </ul>
-    <p><a class="more" href="https://github.com/nicholaskmurphy/full-steam-quest/blob/main/game.html" rel="noopener">Read game.html on GitHub</a></p>
-  </div>
 </div></section>
 
-<section><div class="wrap two">
+<div class="grown"><div class="wrap two">
   <div>
-    <p class="eyebrow">What kids practice</p>
-    <h2>Five subjects, grades K to 8</h2>
-    <p class="dim">Pick any grade from Kindergarten through 8th grade on the start screen or in Helpers. Questions match the grade you choose, from counting and phonics in Kindergarten up through algebra, slope, chemistry, and civics in 8th grade, and the subjects a player misses come up more often.</p>
-    <ul class="subj">
-      <li><b>Math</b>Mental math, place value, multiplying and dividing, fractions, area and perimeter, time and money, word problems.</li>
-      <li><b>Reading</b>Short passages, spelling, vocabulary, word parts and grammar.</li>
-      <li><b>Science</b>Matter and heat, forces and simple machines, magnets, weather, Earth and space.</li>
-      <li><b>History and geography</b>Maps and compass directions, continents, United States history and the ancient world.</li>
-      <li><b>Logic (Reasoning)</b>Patterns, sequences, analogies and working things out step by step.</li>
-    </ul>
-  </div>
-  <div>
-    <p class="eyebrow">Real railroading</p>
-    <h2>The rules real crews follow</h2>
-    <p class="dim">The train behaves like a train, so the driving teaches something too.</p>
-    <ul class="rules">
-      <li><b>Signals.</b> Three-light signals before each station: red, yellow and green mean what they mean on a real line.</li>
-      <li><b>The crossing whistle.</b> Long, long, short, long, started at the W post.</li>
-      <li><b>Weight.</b> A loaded train takes longer to stop than an empty one, and the air brakes take a moment to set.</li>
-      <li><b>Firing.</b> On a steam engine the player is the fireman too: stoke the fire to keep boiler pressure up.</li>
-      <li><b>A run report.</b> Up to three stars after each delivery, and one real railroad fact.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <p class="eyebrow">The roundhouse</p>
-  <h2>24 engines to earn</h2>
-  <p class="dim">Every game starts on the Titan, a giant articulated steam engine. Deliveries earn the rest, from an 1830s teakettle to a bullet train, each with its own sound.</p>
-  <div class="engines">
-    <figure><img src="img/eng-streamliner.jpg" width="900" height="560" loading="lazy" alt="A red, orange and black streamlined steam engine"><figcaption>Sunrise Streamliner 4449<span>Streamlined 4-8-4 passenger steam</span></figcaption></figure>
-    <figure><img src="img/eng-canyon.jpg" width="900" height="560" loading="lazy" alt="A long black articulated steam engine with sixteen driving wheels"><figcaption>Silver Canyon 4104<span>Articulated steam, sixteen drivers</span></figcaption></figure>
-    <figure><img src="img/eng-diesel.jpg" width="900" height="560" loading="lazy" alt="A red six-axle diesel freight engine"><figcaption>Diesel road unit<span>Six-axle freight diesel</span></figcaption></figure>
-    <figure><img src="img/eng-northern.jpg" width="900" height="560" loading="lazy" alt="A black and white streamlined diesel with a rounded nose"><figcaption>Northern Star 4271<span>Streamlined cab unit</span></figcaption></figure>
-    <figure><img src="img/eng-buckaroo.jpg" width="900" height="560" loading="lazy" alt="A green and red 1850s steam engine with a balloon stack and cow catcher"><figcaption>The Buckaroo, 1855<span>Wild West 4-4-0</span></figcaption></figure>
-    <figure><img src="img/eng-skydart.jpg" width="900" height="560" loading="lazy" alt="A white and blue electric bullet train"><figcaption>Sky Dart Bullet<span>Electric high-speed train</span></figcaption></figure>
-  </div>
-</div></section>
-
-<section><div class="wrap"><div class="grown">
-  <div>
-    <p class="eyebrow">For grown-ups</p>
     <h2>Built to be handed to a kid</h2>
-    <p class="dim">{{PRIVACY_SHORT}}</p>
-    <p><a class="more" href="parents.html">Read the grown-up guide: timer, privacy, devices and settings</a></p>
+    <p class="big" style="margin-top:18px">{{PRIVACY_SHORT}}</p>
+    <p><a class="more" href="parents.html">Read the grown-up guide</a></p>
   </div>
-  <ul>
-    <li>Play stops after 10 minutes. Unlocking more takes a multiplication problem, so a kid can't tap past it.</li>
-    <li>Calm mode, bigger text and fewer choices for kids who need them.</li>
-    <li>Two-player mode: a kid and a grown-up take turns. The grown-up gets 8th grade questions, so brace yourself.</li>
-    <li>Progress saves on the device, with nothing to log in to.</li>
+  <ul class="rows" style="margin-top:0">
+    <li><b>A real stopping point.</b> Play stops after 10 minutes. Unlocking more takes a multiplication problem, so a kid can't tap past it.</li>
+    <li><b>Settings for kids who need them.</b> Calm mode, bigger text and fewer choices.</li>
+    <li><b>Two players.</b> A kid and a grown-up take turns. The grown-up gets 8th grade questions, so brace yourself.</li>
+    <li><b>Just ride.</b> Questions off, for the days you only want to drive.</li>
+    <li><b>For teachers.</b> <a href="today.html">Today's five</a> prints as a one-page warm-up with an answer key.</li>
   </ul>
-</div></div></section>
+</div></div>
 
 <section id="open"><div class="wrap">
-  <p class="eyebrow">Check it yourself</p>
-  <h2>Don't take my word for it</h2>
-  <p class="dim">Every kids' app says it respects your privacy. This one you can check. It takes about 30 seconds on a laptop.</p>
-  <div class="two" style="margin-top:6px">
-    <ol class="check">
-      <li><b>Open the game and view the page source.</b> Ctrl+U on Windows or a Chromebook, Cmd+Option+U on a Mac. That one page is the whole game, apart from the open-source 3D library it draws with.</li>
-      <li><b>Search it for the word <code>fetch</code>.</b> That is how a web page sends data somewhere. You get zero results. Same for <code>XMLHttpRequest</code>, <code>sendBeacon</code> and <code>WebSocket</code>.</li>
-      <li><b>Search it for <code>cookie</code>.</b> The hits are a code comment saying there aren't any, and a few questions about the kind you eat.</li>
-      <li><b>Or watch it run.</b> Open the developer tools, click Network and play. Every request goes to this site: the page, the 3D library, the fonts. Nothing goes anywhere else.</li>
-    </ol>
-    <ul class="rules">
-      <li><b>Every question is in that file as plain text.</b> If you want to know what your kid will be asked, you can read all of it. That includes the Bible verse questions, which stay off unless you turn them on.</li>
-      <li><b>The source is <a href="https://github.com/nicholaskmurphy/full-steam-quest/blob/main/game.html" rel="noopener">game.html</a> on GitHub.</b> The build script turns it into the page you play, and swaps its two outside links (a font and the 3D library) for copies served from here.</li>
-      <li><b>One switch, and it is off.</b> The build script can turn on cookie-free, anonymous play counts. I have it off. The README lists exactly what it would send.</li>
-      <li><b>The tests enforce it.</b> They fail if the built site sets a cookie or makes a request to any other site.</li>
-      <li><b>MIT licensed.</b> Copy it, change it, host it yourself.</li>
-    </ul>
-  </div>
+  <div class="lead"><h2>Don't take my word for it</h2><p class="big dim">Every kids' app says it respects your privacy. This one you can check. It takes about 30 seconds on a laptop.</p></div>
+  <details><summary>Check that it sends nothing</summary><div><ol>
+    <li><b>Open the game and view the page source.</b> Ctrl+U on Windows or a Chromebook, Cmd+Option+U on a Mac. That one page is the whole game, apart from the open-source 3D library it draws with.</li>
+    <li><b>Search it for the word <code>fetch</code>.</b> That is how a web page sends data somewhere. You get zero results. Same for <code>XMLHttpRequest</code>, <code>sendBeacon</code> and <code>WebSocket</code>.</li>
+    <li><b>Search it for <code>cookie</code>.</b> The hits are a code comment saying there aren't any, and a few questions about the kind you eat.</li>
+    <li><b>Or watch it run.</b> Open the developer tools, click Network and play. Every request goes to this site: the page, the 3D library, the fonts. Nothing goes anywhere else.</li></ol></div></details>
+  <details><summary>Read every question</summary><div><p>They are all in <a href="https://github.com/nicholaskmurphy/full-steam-quest/blob/main/game.html" rel="noopener">game.html</a> as plain text. That includes the Bible verse questions, which stay off unless you turn them on.</p></div></details>
+  <details><summary>How it's made</summary><div><ul>
+    <li>The game is one HTML file, about 10,000 lines of plain JavaScript on top of three.js r128. No framework, no bundler, no package manager.</li>
+    <li>Every engine is built from shapes in code, and every train sound and lo-fi track is synthesized in the browser. There are no model files and no audio files.</li>
+    <li>Automated tests drive the game through eight screen sizes and 139 motion and collision runs. They fail if the site sets a cookie or makes a request to any other site.</li>
+    <li>The build script can turn on cookie-free, anonymous play counts. I have it off. The README lists exactly what it would send.</li>
+    <li>MIT licensed. Copy it, change it, host it yourself.</li></ul></div></details>
+  <details id="help"><summary>Help make it better</summary><div><ul>
+    <li><b>Add a question.</b> A question is a row of plain text. <a href="https://github.com/nicholaskmurphy/full-steam-quest/blob/main/CONTRIBUTING.md" rel="noopener">Here is how</a>.</li>
+    <li><b>Report a wrong answer.</b> A kid shouldn't be marked wrong because of my mistake. <a href="https://github.com/nicholaskmurphy/full-steam-quest/issues/new/choose" rel="noopener">Tell me on GitHub</a>.</li>
+    <li><b>Star the repo.</b> A star helps other people find this. That is the entire marketing plan.</li>
+    <li><b>Tell another parent,</b> or your kid's teacher. There is no referral code, because there is nothing to sign up for.</li></ul></div></details>
 </div></section>
 
-<section id="help"><div class="wrap">
-  <p class="eyebrow">Help out</p>
-  <h2>Four ways to make it better</h2>
-  <p class="dim">I'm one person, so help is welcome. The first three need a free GitHub account. None of them needs you to be a programmer.</p>
-  <div class="ways">
-    <div class="way"><h3>Add a question</h3><p>A question is a row of plain text: the question, the right answer, three wrong ones, a hint and a one-line why. Write one and send it in.</p><a class="more" href="https://github.com/nicholaskmurphy/full-steam-quest/blob/main/CONTRIBUTING.md" rel="noopener">How to add a question</a></div>
-    <div class="way"><h3>Report a wrong answer</h3><p>If a question is wrong, confusing or too hard for its level, tell me. A kid shouldn't be marked wrong because of my mistake.</p><a class="more" href="https://github.com/nicholaskmurphy/full-steam-quest/issues/new/choose" rel="noopener">Report it on GitHub</a></div>
-    <div class="way"><h3>Star the repo</h3><p>A star helps other people find this. That is the entire marketing plan.</p><a class="more" href="https://github.com/nicholaskmurphy/full-steam-quest" rel="noopener">Star it on GitHub</a></div>
-    <div class="way"><h3>Tell another parent</h3><p>Or your kid's teacher. Send them fullsteamquest.com. There is no referral code, because there is nothing to sign up for.</p></div>
-  </div>
-</div></section>
-
-<div class="wrap last">
+<div class="last">
   <h2>All aboard</h2>
-  <p>Runs in a browser tab on a Chromebook, laptop, tablet or phone. Nothing to install.</p>
+  <p>Runs in a browser tab on a Chromebook, laptop, tablet or phone.</p>
   <a class="btn" href="play.html">Play Full Steam Quest</a>
 </div>
 </main>
 
 <footer><div class="wrap">
   <span>The railroads and engines in the game are made up. The dad is real.</span>
-  <span><a href="play.html">Play</a><a href="parents.html">For grown-ups</a><a href="#story">The story</a><a href="https://github.com/nicholaskmurphy/full-steam-quest" rel="noopener">Source on GitHub</a></span>
+  <span><a href="play.html">Play</a><a href="today.html">Today's five</a><a href="parents.html">For grown-ups</a><a href="https://github.com/nicholaskmurphy/full-steam-quest" rel="noopener">Source on GitHub</a></span>
 </div></footer>
+<script>
+(function(){
+  // the moving picture at the top: only when motion is welcome and the visitor is not saving data
+  var c=navigator.connection, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm&&!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))){ var v=document.createElement('video'), b=document.getElementById('still'), pic=document.querySelector('.hero picture'); v.muted=v.loop=v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.src=innerWidth<=760?'img/hero-tall.mp4':'img/hero.mp4'; v.style.opacity=0; v.style.transition='opacity .5s';
+    v.addEventListener('playing',function(){ v.style.opacity=1; b.hidden=false; }); pic.after(v); var p=v.play(); if(p) p.catch(function(){}); b.addEventListener('click',function(){ if(v.paused){ v.play(); b.textContent='Pause video'; } else { v.pause(); b.textContent='Play video'; } });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ if(b.textContent==='Play video') return; if(e[0].isIntersecting){ var q=v.play(); if(q) q.catch(function(){}); } else v.pause(); }).observe(v); }
+  var im=document.querySelectorAll('.skies img'), bt=document.querySelectorAll('.skybar button'); bt.forEach(function(x,i){ x.addEventListener('click',function(){ im.forEach(function(m,j){ m.loading='eager'; m.classList.toggle('on',i===j); }); bt.forEach(function(y,j){ y.setAttribute('aria-pressed',String(i===j)); }); }); });
+})();
+</script>
+<script src="daily.js"></script>
 </body></html>

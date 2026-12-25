@@ -16,6 +16,8 @@ It was supposed to be a small thing for one kid. It grew:
 - Questions in math, reading, science, history and geography, and logic, with a K to 8 grade picker on the start screen and in Helpers (Kindergarten counting and phonics up through 8th grade algebra, slope, chemistry, and civics).
 - Dispatch questions use the station you are headed to. Count freight cars, work out a missing load or use a clue from a station diary. The diagrams and numbers change as you play.
 - Real railroad rules: three-light signals, the long-long-short-long crossing whistle, loaded trains that brake slower, steam engines that need firing.
+- Four skies, holiday lights on every engine and station from December 1 to January 6 (or whenever you switch them on), and a photo mode that stops the world so you can walk the camera around the train and keep the picture.
+- [Today's five](https://fullsteamquest.com/today): one question from each subject, new every day, for each grade. It prints as a one-page sheet with an answer key.
 - A 10-minute play timer that only a grown-up can unlock, and focus settings like calm mode, bigger text and fewer choices.
 
 I built it with a lot of help from AI coding tools (Claude). I decided what goes in it and I'm the one who answers for it, so if something is wrong, [tell me](https://github.com/nicholaskmurphy/full-steam-quest/issues/new/choose).
@@ -48,11 +50,14 @@ You do not need to be a programmer. [CONTRIBUTING.md](CONTRIBUTING.md) has the d
 ## Working on it
 
 - `game.html` is the game source (also published as a Claude artifact).
-- `home.html` is the home page source.
+- `home.html` is the home page source. `today.html` is the Today's five page, and `daily.js` and `daily.css` are the widget both pages use.
+- `node tools/make-daily.mjs` writes `docs/daily/`, the questions Today's five picks from. They come out of the built game, so run it after `build.py` whenever questions change.
 - `python3 build.py [base-url]` writes the site to `docs/`: `index.html` (home page), `play.html` (the game), `404.html`, `robots.txt` and `sitemap.xml`. Screenshots for the home page live in `docs/img/`.
 - `node test.mjs file://$PWD/docs/play.html` runs a headless Chrome smoke test, checks that the simulation waits at the title and samples 300 questions per grade.
 - `node test-devices.mjs [screenshot-dir]` serves `docs/` on a local port and checks it at Chromebook (1366x768), iPad landscape (1024x768), iPad portrait (768x1024), iPhone portrait (390x844), iPhone landscape (844x390), small phone portrait (360x640), small phone landscape (667x375), and tiny phone portrait (320x568) sizes with touch input: 0 JS errors, nothing clipped or overlapping on the start, driving and quiz views, 44px touch targets, all 24 engines build, no cookies, and no requests leaving the site. The touch checks also open Helpers, Train Picker, Blueprint, Logbook and Shop, verify which panel receives the tap, and swipe through paint options.
 - `node test-run.mjs` is the motion soak test. It drives the built game on a virtual clock over the whole loop and both branches, forward and in reverse, at 60 and 30 frames a second and with dropped frames, and starts the passing freight at every spacing so the two trains meet at each diamond. It fails if any vehicle or the camera jumps, cars stretch or bunch, speed snaps, or the player's train comes within 0.25 m of the freight. `--quick` runs a shorter pass and `--full` a denser one.
+- Both suites can run side by side. Give each run its own `CDP_PORT` and a share of the work: `DEVICE='iPad landscape,iPad portrait' node test-devices.mjs`, or `node test-run.mjs --part=2/4`. The parts leave out the one scenario that measures drawing cost, so finish with `node test-run.mjs --only=drawn` by itself.
+- `node tools/look.mjs` and `node tools/page.mjs` take pictures of the game and the site pages for checking by eye.
 - `node tools/music-levels.mjs 14 /tmp/full-steam-audio` renders the music and both starter engines in Chrome. Listen to `titan.wav` and `diesel.wav` for idle, horn, acceleration, coasting and braking. The test checks peak levels, music balance and whether each engine moved.
 - The test scripts use Google Chrome by default. Set `CHROME=/path/to/chrome-headless-shell` to run them in another Chromium build, for example when Chrome is busy.
 - `docs/parents.html` is hand-written. `build.py` only rewrites its privacy paragraph (`<p id="privacy">`) and canonical link.
@@ -106,6 +111,7 @@ Engine and shop items are saved by position, never by name, so display names can
 - `T`: Change sky and weather
 - `M`: Mute or unmute sound
 - `F`: Sky fireworks (when Arcade extras is on)
+- `P`: Photo mode
 - `1` to `4`: Pick a quiz answer
 - You can also hold the Go and Brake buttons with a mouse.
 

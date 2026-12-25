@@ -6,6 +6,7 @@
 // On touch devices it plays the way a kid would, with real touch events only (CDP Input.dispatchTouchEvent): tap Start,
 // hold Go, release to coast, tap or swipe to change cameras, use the horn with Go, reverse,
 // open the Shop, and hold Brake until the dock question opens.
+// To run devices side by side, give each run some of them and its own port: DEVICE='iPad landscape,iPad portrait' CDP_PORT=9341 node test-devices.mjs
 // It also measures how much of the driving picture is covered by painted controls and holds it to a budget:
 // under 20% on a phone held upright, under 15% on a phone held sideways (measured the same way, the old button pad and panels covered 40% to 68% on these phones).
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import os from 'node:os';
@@ -20,6 +21,8 @@ const DEVICES=[
   {name:'Small phone landscape',w:667,h:375,dpr:2,touch:true},
   {name:'Tiny phone portrait',w:320,h:568,dpr:2,touch:true},
 ];
+const PICK=(process.env.DEVICE||'').split(',').map(s=>s.trim()).filter(Boolean), RUN=PICK.length?DEVICES.filter(d=>PICK.includes(d.name)):DEVICES;
+if(PICK.length&&RUN.length!==PICK.length){ console.error('unknown device in DEVICE: '+PICK.join(', ')); process.exit(2); }
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer((q,r)=>{ let p=decodeURIComponent(q.url.split('?')[0]); if(p.endsWith('/')) p+='index.html';
   const f=path.join(ROOT,p); if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ r.writeHead(404); r.end('not found'); return; }
@@ -85,7 +88,7 @@ try{
   const freshTab=async()=>{ const t=await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`,{method:'PUT'})).json(); await openTab(t); await fetch(`http://127.0.0.1:${CDP}/json/close/${tabId}`); tabId=t.id;
     await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable'); await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.FSQ_ANALYTICS={provider:'debug'};"}); };
 
-  for(const d of DEVICES){ const tag=d.name.toLowerCase().replace(/\W+/g,'-'); errs=[]; offsite=[];
+  for(const d of RUN){ const tag=d.name.toLowerCase().replace(/\W+/g,'-'); errs=[]; offsite=[];
     await freshTab();
     console.log(`\n${d.name} (${d.w}x${d.h}${d.touch?', touch':''})`);
     const reduced=d.name==='Small phone landscape';
@@ -214,7 +217,7 @@ try{
         })()`);
         check(result.panels.join()===id&&!result.bad.length&&!result.overflow,id+' alone with reachable controls '+JSON.stringify(result));
       };
-      await tap('#moreBtn'); await panel('moreMenu',['shopBtn','locoNow','helpBtn','bpBtn','lgBtn','tellBtn']);
+      await tap('#moreBtn'); await panel('moreMenu',['shopBtn','locoNow','helpBtn','bpBtn','lgBtn','tellBtn','photoBtn','litBtn']);
       await tap('#locoNow'); await panel('trainPick',['tpClose','tpToShop','tpBlue']);
       await tap('#tpBlue'); await panel('bpVeil',['bpClose','bpNext','bpPrev']);
       await tap('#bpClose'); await tap('#moreBtn'); await sleep(180); await tap('#lgBtn');
@@ -255,6 +258,18 @@ try{
     check(await ev("document.cookie===''"),'no cookies set');
     check(!offsite.length,'no requests leave the site'+(offsite.length?': '+offsite.slice(0,3).join(', '):''));
 
+    // holiday lights and photo mode
+    const lit=await ev("(()=>{const g=window.__game,b=document.getElementById('litBtn');if(b.getAttribute('aria-pressed')==='true')b.click();const off=b.getAttribute('aria-pressed');b.click();const on=b.getAttribute('aria-pressed');return {off,on,saved:g.H.lights}})()");
+    check(lit.off==='false'&&lit.on==='true'&&lit.saved,'the menu switches the holiday lights off and on '+JSON.stringify(lit));
+    await send('Page.navigate',{url:BASE+'parents.html'}); await sleep(400); await ev('localStorage.clear()'); await send('Page.navigate',{url:BASE+'play.html?photo'}); ready=false; for(let i=0;i<120&&!ready;i++){ await sleep(250); try{ ready=await ev("!!document.getElementById('go')&&!document.getElementById('go').disabled&&!!window.__game"); }catch{} }
+    await press('#go',60,d.touch); await sleep(1000); await ev("window.__game.photoOpen()"); await sleep(700); const s0=await ev('window.__game.G.s');
+    p=await layout(['#photoBar'],{need:['#photoBar'],targets:['#photoBar button']}); check(!p.length,'photo mode controls fit'+(p.length?': '+p.join('; '):''));
+    await press('#phShoot',70,d.touch); const took=await until("!document.getElementById('photoOut').hidden&&document.getElementById('photoImg').naturalWidth>300",5000);
+    p=await layout(['#photoImg'],{need:['#photoImg'],targets:['#photoOut button']}); check(took&&!p.length,'a picture is taken and its buttons are reachable'+(p.length?': '+p.join('; '):'')); await shot(tag+'-3b-photo');
+    check(await ev('window.__game.G.s')===s0,'the train holds still in photo mode');
+    await press('#phAgain',70,d.touch); await sleep(200); await press('#phX',70,d.touch); await sleep(300);
+    check(await ev("!window.__game.photoOn&&document.getElementById('photoBar').hidden&&document.getElementById('photoOut').hidden"),'Drive leaves photo mode');
+
     // the play-time lock still lets go of the controls and covers the screen
     await ev("window.__game.input.power=true;window.__game.LIM.used=window.__game.LIMIT_S-.05"); const lockOn=await until("!document.getElementById('lock').hidden",3000);
     check(lockOn&&await ev("window.__game.LIM.locked&&!window.__game.input.power&&document.getElementById('lockPad').children.length===12"),'when play time runs out the lock covers the game and the controls let go');
@@ -263,12 +278,22 @@ try{
     p=await layout(d.h<600&&d.w<400?['.mark','h1']:['.mark','h1','.hero .btn'],{need:['.mark','h1','.hero .btn'],targets:['.btn','header a','footer a','.more'],scrolls:true});
     check(!p.length,'home page fits'+(p.length?': '+p.join('; '):''));
     check(await ev("[...document.images].every(i=>i.complete&&i.naturalWidth>0)||new Promise(r=>setTimeout(()=>r([...document.images].filter(i=>i.loading!=='lazy').every(i=>i.naturalWidth>0)),1500))"),'home page images load'); await shot(tag+'-0-home');
+    // today's five, played through: a miss first, then the right answers
+    await send('Page.navigate',{url:BASE+'today.html'}); await sleep(900);
+    check(await until("document.querySelectorAll('.five-choices button').length>1",5000),"today's five shows a question");
+    p=await layout(['.mark'],{need:['.mark'],targets:['.five button','.btn','header a','footer a'],scrolls:true}); check(!p.length,"today's five fits"+(p.length?': '+p.join('; '):'')); await shot(tag+'-5-today');
+    const five=await ev(`(async()=>{ const nap=ms=>new Promise(r=>setTimeout(r,ms)), seen=new Set(); let clicks=0;
+      while(clicks<40){ const q=document.querySelector('.five-q'); if(!q||document.querySelector('.five-card.done')) break; seen.add(q.textContent); const b=[...document.querySelectorAll('.five-choices button:not(:disabled)')][0];
+        if(b){ b.click(); clicks++; } else { const n=document.querySelector('.five-card>.btn'); if(!n) break; n.click(); } await nap(60); }
+      return {seen:seen.size,clicks,text:document.querySelector('.five-card').textContent.slice(0,90)}; })()`);
+    check(five.seen===5&&/first try|all five/.test(five.text),'five questions play through to the result '+JSON.stringify(five));
+    await send('Page.reload'); await sleep(900); check(await until("/first try|all five/.test(document.querySelector('.five-card')?.textContent||'')",4000),'a finished set stays finished after a reload');
     // grown-ups page
     await send('Page.navigate',{url:BASE+'parents.html'}); await sleep(900);
     p=await layout([],{targets:['.btn','main a'],scrolls:true});
     check(!p.length,'grown-ups page fits'+(p.length?': '+p.join('; '):'')); await shot(tag+'-4-parents');
     check(!errs.length,'0 JS errors'+(errs.length?': '+errs.slice(0,5).join(' | '):''));
   }
-  console.log(failed?`\n${failed} check(s) FAILED`:'\nAll device checks passed');
+  console.log(failed?`\n${failed} check(s) FAILED`:`\nAll device checks passed (${RUN.length} of ${DEVICES.length} devices)`);
 } finally { chrome.kill(); server.close(); }
 process.exit(failed?1:0);
