@@ -2,3 +2,9 @@ live.html
 cleanup.py
 shot-*.png
 .DS_Store
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/keystore/
+android/*.apk
